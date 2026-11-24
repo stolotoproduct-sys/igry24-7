@@ -12028,7 +12028,7 @@ const ri=(k,ico,t,cls='')=>`<button type="button" class="${cls}" data-dr="${k}" 
 let railSig='';
 function railBuild(){if(rail.children.length)return;
  rail.innerHTML=ri('toggle',I.menu,'Меню','dr-tog')+ri('profile','<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5c.6-4 4-6.3 8-6.3s7.4 2.3 8 6.3"/></svg>','Профиль')+ri('games',I.games,'Главная')+ri('akc',I.akc,'Акции')+ri('codes',I.codes,'Промокоды')+ri('level',I.loyal,'Мой уровень')+ri('wheel',sv('wheel'),'Колесо удачи')
-  +'<i class="dr-sp"></i>'+ri('notif',sv('gear'),'Настройки уведомлений')+ri('more',sv('info'),'Дополнительно');
+  +'<hr>'+ri('stoloto',I.st,'Лотереи Столото')+'<i class="dr-sp"></i>'+ri('notif',sv('gear'),'Настройки уведомлений')+ri('more',sv('info'),'Дополнительно');
  railSync()}
 function railSync(){if(!rail.children.length)return;const act=bar.dataset.act;const lob=act==='games';
  $$('button[data-dr]',rail).forEach(b=>{const k=b.dataset.dr;const on=k==='profile'?!!document.querySelector('#scr>.pf.show,#acc.show,#avp.show'):k==='more'?(document.getElementById('dkx')||{}).classList?.contains('show'):k==='notif'?!!document.querySelector('#ntset.show'):k==='games'?lob&&cur==='lobby'&&!document.querySelector('#dkx.show,#scr>.nt.show,#acc.show,#avp.show'):k==='level'?cur==='lossback':k===act;b.classList.toggle('on',on)})}
