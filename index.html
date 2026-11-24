@@ -12157,6 +12157,19 @@ document.addEventListener('click',e=>{
  if(k.startsWith('buy:')){const [,kind,id]=k.split(':'),pr=(kind==='av'?PRICE_AV:PRICE_FR)[id];S.wagerBal-=pr;try{renderHeaderBalances()}catch(_){}V.own.push(id);if(kind==='av')V.av=id;else V.fr=id;save();shClose();render();upd();toast(`${kind==='av'?'Аватар':'Рамка'} куплен${kind==='av'?'':'а'} и выбран${kind==='av'?'':'а'} · −${fmt(pr)} Б`)}},true);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(SH.classList.contains('show')){shClose();e.stopImmediatePropagation()}else if(P.classList.contains('show')){close();e.stopImmediatePropagation()}},true);
 })();
+
+/* бонусы: вместо буквы «Б» — иконка бонусов, везде */
+(function(){const SVG='<svg class="bi-svg" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M4.9 7.7H2.45C1.87 7.7 1.4 8.17 1.4 8.75s.47 1.05 1.05 1.05H4.2v1.75c0 .58.47 1.05 1.05 1.05s1.05-.47 1.05-1.05v-9.1C6.3 1.1 7.4 0 8.75 0S11.2 1.1 11.2 2.45v.35h.35C12.9 2.8 14 3.9 14 5.25S12.9 7.7 11.55 7.7H9.1V6.3h2.45c.58 0 1.05-.47 1.05-1.05s-.47-1.05-1.05-1.05H9.8V2.45c0-.58-.47-1.05-1.05-1.05S7.7 1.87 7.7 2.45v9.1C7.7 12.9 6.6 14 5.25 14S2.8 12.9 2.8 11.55v-.35h-.35C1.1 11.2 0 10.1 0 8.75S1.1 6.3 2.45 6.3H4.9z"/><path fill="currentColor" d="M14 8.4c0 1.55-1.25 2.8-2.8 2.8 0 1.55-1.25 2.8-2.8 2.8v-1.4c.77 0 1.4-.63 1.4-1.4V9.8h1.4c.77 0 1.4-.63 1.4-1.4zM5.6 1.4c-.77 0-1.4.63-1.4 1.4v1.4H2.8c-.77 0-1.4.63-1.4 1.4H0c0-1.55 1.25-2.8 2.8-2.8C2.8 1.25 4.05 0 5.6 0z"/></svg>';
+ const RE=/(\d)[\s ]?Б(?![А-Яа-яЁёA-Za-z])/;const RG=/(\d)[\s ]?Б(?![А-Яа-яЁёA-Za-z])/g;
+ const skip=n=>{const e=n.parentElement;return !e||e.closest('script,style,textarea,input,select,svg,.bal-bi,[contenteditable]')};
+ function fix(root){if(!root)return;if(root.nodeType===3){one(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode())if(RE.test(n.nodeValue))a.push(n);a.forEach(one)}
+ function one(t){if(!RE.test(t.nodeValue)||skip(t))return;const parts=t.nodeValue.split(RG);const f=document.createDocumentFragment();
+  // split with capture yields [pre,digit,pre,digit,...]
+  for(let i=0;i<parts.length;i++){if(i%2===0){if(parts[i])f.append(parts[i])}else{f.append(parts[i]);const s=document.createElement('i');s.className='bal-bi';s.setAttribute('aria-label','бонусов');s.innerHTML=SVG;f.append(s)}}
+  t.replaceWith(f)}
+ let q=new Set(),sch=false;const flush=()=>{sch=false;const a=[...q];q.clear();a.forEach(x=>{if(x.isConnected)fix(x)})};
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')q.add(m.target);else m.addedNodes.forEach(x=>q.add(x))}if(!sch){sch=true;requestAnimationFrame(flush)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+ fix(document.body)})();
 </script>
 
 </body>
