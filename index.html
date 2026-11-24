@@ -12031,7 +12031,7 @@ function railBuild(){if(rail.children.length)return;
   +'<i class="dr-sp"></i>'+ri('notif',sv('gear'),'Настройки уведомлений')+ri('more',sv('info'),'Дополнительно');
  railSync()}
 function railSync(){if(!rail.children.length)return;const act=bar.dataset.act;const lob=act==='games';
- $$('button[data-dr]',rail).forEach(b=>{const k=b.dataset.dr;const on=k==='profile'?!!document.querySelector('#scr>.pf.show,#acc.show,#avp.show'):k==='more'?(document.getElementById('dkx')||{}).classList?.contains('show'):k==='notif'?!!document.querySelector('#ntset.show'):k==='games'?lob&&cur==='lobby'&&!document.querySelector('#dkx.show,#ntset.show,#acc.show,#avp.show'):k==='level'?cur==='lossback':k===act;b.classList.toggle('on',on)})}
+ $$('button[data-dr]',rail).forEach(b=>{const k=b.dataset.dr;const on=k==='profile'?!!document.querySelector('#scr>.pf.show,#acc.show,#avp.show'):k==='more'?(document.getElementById('dkx')||{}).classList?.contains('show'):k==='notif'?!!document.querySelector('#ntset.show'):k==='games'?lob&&cur==='lobby'&&!document.querySelector('#dkx.show,#scr>.nt.show,#acc.show,#avp.show'):k==='level'?cur==='lossback':k===act;b.classList.toggle('on',on)})}
 document.addEventListener('click',e=>{
  const v=e.target.closest('.vsw [data-view]');if(v){setView(v.dataset.view);return}
  const b=e.target.closest('[data-dr]');if(!b)return;const k=b.dataset.dr;const H=document.documentElement;
