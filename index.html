@@ -9797,8 +9797,8 @@ document.addEventListener('focusout',e=>{const P=e.target.closest('#ape');if(!P|
  if(n==='nick'){const er=PE.nick!==AC.nick?nickErr(PE.nick):'';if(er){PE.err.nick=er;peRender()}}
  if(n==='birth'&&!locked()){const er=PE.birth!==AC.birth?bdErr(PE.birth):'';if(er){PE.err.birth=er;peRender()}}});
 /* ---------- разметка ---------- */
-$('#scr').insertAdjacentHTML('beforeend',`<div class="ac" id="acc" role="dialog" aria-modal="true" aria-label="Личные данные" aria-hidden="true">
- <div class="ac-head"><button class="ac-back" type="button" data-ac="close" aria-label="Назад">${I.back}</button><h2>Личные данные</h2></div><div class="ac-body"></div></div>
+$('#scr').insertAdjacentHTML('beforeend',`<div class="ac" id="acc" role="dialog" aria-modal="true" aria-label="Профиль" aria-hidden="true">
+ <div class="ac-head"><button class="ac-back" type="button" data-ac="close" aria-label="Назад">${I.back}</button><h2>Профиль</h2></div><div class="ac-body"></div></div>
 <div class="ac ape" id="ape" role="dialog" aria-modal="true" aria-label="Редактирование профиля" aria-hidden="true">
  <div class="ac-head"><button class="ac-back" type="button" data-pe="close" aria-label="Назад">${I.back}</button><h2>Профиль</h2></div><div class="ac-body"></div></div>
 <div class="acf" id="acf" role="dialog" aria-modal="true" aria-label="Подтверждение" aria-hidden="true">
