@@ -12078,8 +12078,7 @@ function dkxHTML(){return `<div class="dkx-in">
  <h3 class="sm-h">Документы</h3>
  <div class="sm-card">${mrow('doc','Правила игр и акций','rules')}${mrow('shield','Политика конфиденциальности','privacy')}</div>
  <h3 class="sm-h">Поддержка и контакты</h3>
- <div class="sm-card">${mrow('chat','Помощь и поддержка','support','Чат 24/7, частые вопросы')}${mrow('info','Контакты','contacts','8 800 200-00-00 · info@stoloto.ru')}</div>
- <p class="sm-legal">Игры 24/7 — тиражные лотереи Столото. 18+</p></div>`}
+ <div class="sm-card">${mrow('chat','Помощь и поддержка','support','Чат 24/7, частые вопросы')}${mrow('info','Контакты','contacts','8 800 200-00-00 · info@stoloto.ru')}</div></div>`}
 function dkxOpen(){$('.pf-body',dkx).innerHTML=dkxHTML();dkx.classList.add('show');dkx.setAttribute('aria-hidden','false');$('.pf-body',dkx).scrollTop=0}
 function dkxClose(){dkx.classList.remove('show');dkx.setAttribute('aria-hidden','true')}
 dkx.addEventListener('click',e=>{if(e.target.closest('[data-dkx-close]')){dkxClose();setTimeout(()=>{sync();railSync();dkModal()},0);return}
