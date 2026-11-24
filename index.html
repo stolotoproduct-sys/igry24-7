@@ -9347,7 +9347,7 @@ function close(){const P=$('#notif');P.classList.remove('show');P.setAttribute('
 $('#scr').insertAdjacentHTML('beforeend',`<div class="nt" id="notif" role="dialog" aria-modal="true" aria-label="Уведомления" aria-hidden="true">
  <div class="nt-head"><button class="nt-back" type="button" data-nt-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 5-7 7 7 7"/></svg></button><h2>Уведомления</h2><button class="nt-readall" type="button" data-nt-readall>Прочитать все</button></div>
  <div class="nt-chips" role="tablist"></div><div class="nt-list"></div>
- ${MANUAL?'':'<button type="button" class="nt-foot" data-ns-open>Настроить: каналы, темы, частота</button>'}</div>`);
+ </div>`); /* настройки уведомлений — MVP 2 */
 /* ---------- экран настроек уведомлений ---------- */
 const sw=(on,attr)=>`<button type="button" class="ns-sw" role="switch" aria-checked="${on}" ${attr}><i></i></button>`;
 function nsSummary(){
@@ -9888,7 +9888,7 @@ function render(){const B=$('#npr .npr-body');if(!B)return;
   <div class="npr-slot npr-freq"><span>Push — раз в неделю</span><div class="ns-nums" role="radiogroup" aria-label="Push: раз в неделю">${[1,2,3,5].map(n=>`<button type="button" role="radio" aria-checked="${freq===n}" class="ns-num${freq===n?' on':''}" data-np-f="${n}">${n}</button>`).join('')}</div><small>Не больше одного в день. Результаты тиражей — сразу</small></div>
   ${emailRow()}
   <div class="npr-btns"><button type="button" class="pf-btn primary" data-np="enable">Включить</button>
-   <div class="npr-links"><button type="button" class="npr-link" data-np="more">Настроить подробнее</button><button type="button" class="npr-link dim" data-np="later">Не сейчас</button></div></div>`}
+   <div class="npr-links"><button type="button" class="npr-link dim" data-np="later">Не сейчас</button></div></div>`}
 function emailRow(){if(!window.ACC||ACC.emailOk())return '';return `<button type="button" class="npr-mail" data-np="email"><span>${MAIL}</span><b>Чеки и результаты — на почту</b><em>Добавить</em></button>`}
 
 function open(from){mount();src=from||'bell';view=NPS.perm==='denied'?'denied':'prime';
@@ -9911,7 +9911,7 @@ document.addEventListener('click',e=>{
  else if(a==='os-allow'){osShow(false);grant('granted');close();if(src==='settings'){toast('Push включены');return}toast(src==='purchase'?'Готово. Первое уведомление — результат этого тиража':'Готово. Уведомления включены')}
  else if(a==='os-deny'){osShow(false);grant('denied');if(src==='settings'){toast('Push не разрешены — остаются e-mail и колокольчик');return}view='denied';render()}
  else if(a==='more'){apply();close();if(typeof nsOpen==='function')nsOpen()}
- else if(a==='later'){close();toast('Хорошо. Настроить можно в профиле → Уведомления')}
+ else if(a==='later'){close()}
  else if(a==='close')close();
  else if(a==='phone')toast('Демо: здесь откроются настройки телефона');
  else if(a==='email'){close();window.ACC&&ACC.flow('email-add')}
@@ -11968,7 +11968,6 @@ function menuHTML(){const guest=pfIsGuestSafe();let A={};try{A=window.ACC?ACC.ge
     <div class="sm-btns"><button type="button" class="sm-btn primary" data-mn="deposit">Пополнить</button><button type="button" class="sm-btn" data-mn="withdraw">Вывести</button></div></div>`}
   <div class="sm-card">${mrow('tag','Акции','akc','Участвуйте и получайте промокоды',`<span class="sm-art"><img src="${(window.AK_ART&&AK_ART.gift)||''}" alt=""></span>`)}${mrow('gift','Промокоды','codes',codes?`Активных: ${codes}`:'Промокоды на бесплатные игры')}</div>
   <div class="sm-card">${mrow(lvIco,'Мой уровень','level',lv||'Кэшбек и попытки в «Еноте»')}${mrow(typeof wheelSVG==='function'?`<svg class="sm-wheel" viewBox="0 0 120 120">${wheelSVG(120)}</svg>`:'wheel','Колесо удачи','wheel',(()=>{if(guest)return 'Доступно после входа';try{return wheelFree()?'Вращение доступно':'Следующее через '+wheelCountdown()}catch(e){return 'Одно вращение каждый день'}})())}</div>
-  ${guest?'':`<div class="sm-card">${mrow('bell','Настройки уведомлений','notif','Push, почта и SMS')}</div>`}
   <h3 class="sm-h">О компании</h3>
   <div class="sm-card sm-about"><b class="sm-logo">СТОЛОТО</b><p>Распространитель государственных лотерей России. Тиражи проходят под контролем, выигрыши выплачиваются в рублях.</p></div>
   <div class="sm-card">${mrow('doc','Правила игр и акций','rules')}${mrow('shield','Политика конфиденциальности','privacy')}${mrow('chat','Помощь и поддержка','support','Чат 24/7, частые вопросы')}${mrow('info','Контакты','contacts','8 800 200-00-00')}</div>
@@ -12028,7 +12027,7 @@ const ri=(k,ico,t,cls='')=>`<button type="button" class="${cls}" data-dr="${k}" 
 let railSig='';
 function railBuild(){if(rail.children.length)return;
  rail.innerHTML=ri('toggle',I.menu,'Меню','dr-tog')+ri('profile','<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5c.6-4 4-6.3 8-6.3s7.4 2.3 8 6.3"/></svg>','Профиль')+ri('games',I.games,'Главная')+ri('akc',I.akc,'Акции')+ri('codes',I.codes,'Промокоды')+ri('level',I.loyal,'Мой уровень')+ri('wheel',sv('wheel'),'Колесо удачи')
-  +'<hr>'+ri('stoloto',I.st,'Лотереи Столото')+'<i class="dr-sp"></i>'+ri('notif',sv('gear'),'Настройки уведомлений')+ri('more',sv('info'),'Дополнительно');
+  +'<hr>'+ri('stoloto',I.st,'Лотереи Столото')+'<i class="dr-sp"></i>'+ri('more',sv('info'),'Дополнительно');
  railSync()}
 function railSync(){if(!rail.children.length)return;const act=bar.dataset.act;const lob=act==='games';
  $$('button[data-dr]',rail).forEach(b=>{const k=b.dataset.dr;const on=k==='profile'?!!document.querySelector('#scr>.pf.show,#acc.show,#avp.show'):k==='more'?(document.getElementById('dkx')||{}).classList?.contains('show'):k==='notif'?!!document.querySelector('#ntset.show'):k==='games'?lob&&cur==='lobby'&&!document.querySelector('#dkx.show,#scr>.nt.show,#acc.show,#avp.show'):k==='level'?cur==='lossback':k===act;b.classList.toggle('on',on)})}
