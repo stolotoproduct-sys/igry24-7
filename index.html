@@ -4954,16 +4954,30 @@ html.desk .hlp-x{display:block}
 .p2-pair .p2c.hl{box-shadow:0 0 0 2px #f7d98a,0 0 12px #f7d98a88;border-radius:8px}
 .p2-tix{padding-bottom:20px!important}
 .p2-table{min-height:0;height:376px;gap:10px;padding:14px 0 12px}
+.p2-table:not(.live){height:auto;gap:8px;padding:12px 0 10px}
+.p2-table:not(.live) .p2-board .p2c{width:40px;height:62px;border-radius:5px}
+.p2-table:not(.live) .p2-msg.big{margin:2px 0 0}
+.p2-table:not(.live) .p2-msg.big small{font-size:12px}
+.p2-mine{display:flex;align-items:center;gap:14px;padding:2px 20px 8px}
+.p2-mine .p2-msg{align-items:flex-start;text-align:left;padding:0;margin:0!important}
+.p2-mine .p2-msg b{font-size:14px;line-height:18px}.p2-mine .p2-msg small{font-size:12px;line-height:16px}
+.p2-table:not(.live) .p2-mine .p2-stack{margin:0!important;width:52px;height:56px}
+.p2-table:not(.live) .p2-mine .p2-stack img{width:32px;height:50px;border-radius:4px}
+.p2-table:not(.live) .p2-mine .p2-stack img:first-child{left:4px;top:4px}
+.p2-table:not(.live) .p2-mine .p2-stack img:nth-child(2){left:16px;top:0}
+.p2-mine .p2-stack span{height:18px;line-height:18px;font-size:11px;padding:0 6px;bottom:-6px}
+.p2-table.live.grow{animation:p2grow .6s cubic-bezier(.3,.8,.3,1) both;overflow:hidden}
+@keyframes p2grow{from{height:150px}to{height:376px}}
+.p2-qsub{margin:12px 0 8px!important}
+.p2-qty{padding:4px 28px 0}
+.p2-qty button{width:44px!important;height:44px!important;font-size:14px!important}
+.p2-step>button{width:32px;height:32px}
+.p2-step>div{height:30px}
 .p2-table .p2-cap2{margin:0}
 .p2-table.live .p2-hint{font-size:12px;line-height:16px;text-align:center;padding:0 20px;color:#ffffffb3}
 .p2-table.live .p2-tixh{margin:2px 0 0}
 .p2-table.live .p2-tix{padding:4px 16px 16px!important;scroll-snap-type:none}
 .p2-table.live .p2-tix .p2-pair{scroll-snap-align:none}
-.p2-table:not(.live) .p2-msg{margin-top:auto}
-.p2-table:not(.live) .p2-msg.big{margin-top:auto;margin-bottom:auto}
-.p2-table:not(.live) .p2-stack{margin-bottom:auto;width:84px;height:92px}
-.p2-table:not(.live) .p2-stack img{width:54px;height:84px}
-.p2-table:not(.live) .p2-stack img:nth-child(2){left:26px}
 </style>
 </head>
 <body>
@@ -10369,15 +10383,15 @@ const barW=()=>Math.max(0,Math.min(100,(P.next-Date.now())/(realMode()?Q15:BUY_M
 const rpTable=()=>`<div class="rp-felt">Играем на столе <img src="${RP_IMG}" alt=""> Рапидо Про</div>`;
 function tableHTML(){
  if(P.view==='live'){const d=P.draw;
-  return `<div class="p2-table live">${rpTable()}<p class="p2-cap2">Общие карты для всех билетов</p><div class="p2-board">${d.board.map((c,i)=>card(c,{open:i<d.shown,cls:'bd'+(d.boardIn?'':' dl'),attr:` style="--i:${i}"`})).join('')}</div>
+  const gr=!d.grown;if(gr)setTimeout(()=>{d.grown=true},700);
+  return `<div class="p2-table live${gr?' grow':''}">${rpTable()}<p class="p2-cap2">Общие карты для всех билетов</p><div class="p2-board">${d.board.map((c,i)=>card(c,{open:i<d.shown,cls:'bd'+(d.boardIn?'':' dl'),attr:` style="--i:${i}"`})).join('')}</div>
    ${d.mine?`${tixHead(d)}<div class="p2-tix" id="p2Tix">${d.tickets.map((t,i)=>pairHTML(d,t,i)).join('')}</div>
    <p class="p2-hint">${hintTxt(d)}</p>`
    :`<div class="p2-msg"><b>${d.shown<5?'Идёт трансляция':'Тираж состоялся'}</b><small>${d.shown<5?'Открываем карты стола':'Купи билеты на следующий тираж'}</small></div>`}</div>`}
  const bought=P.bought,paid=P.rounds.reduce((a,x)=>a+x.n,0)*PRICE;
  return `<div class="p2-table">${rpTable()}<p class="p2-cap2">Общие карты для всех билетов</p><div class="p2-board">${slot.repeat(5)}</div>
-  ${bought?`<div class="p2-msg"><b>Ты в тираже № ${String(P.no).padStart(5,'0')}</b><small>${bought} ${plural(bought)} · ${fmt(paid)} ₽</small></div>
-   <div class="p2-stack"><img src="${PK2_ART.back}" alt=""><img src="${PK2_ART.back}" alt=""><span>×${bought}</span></div>`
-  :`<div class="p2-msg big"><b>Твои карты появятся здесь</b></div>`}</div>`}
+  ${bought?`<div class="p2-mine"><div class="p2-stack"><img src="${PK2_ART.back}" alt=""><img src="${PK2_ART.back}" alt=""><span>×${bought}</span></div><div class="p2-msg"><b>Ты в тираже № ${String(P.no).padStart(5,'0')}</b><small>${bought} ${plural(bought)} · ${fmt(paid)} ₽</small></div></div>`
+  :`<div class="p2-msg big"><small>Твои карты появятся здесь</small></div>`}</div>`}
 /* лента билетов на трансляции: номер билета, комбинация и сумма, подсветка карт комбинации */
 function pairHTML(d,t,i){const hl=t.open&&t.cat?comboCards(t.best).map(key):[];const cc=c=>t.open&&t.cat?(hl.includes(key(c))?'hl':'dim'):'';
  return `<button type="button" class="p2-pair${d.dealt?' nd':''}${t.open?' open':''}${t.open&&t.cat?' win':''}" data-p2-t="${i}" style="animation-delay:${d.dealt?0:520+Math.min(i,8)*70}ms" ${d.shown<5?'disabled':''} aria-label="Билет ${i+1}">${t.open?badge(d,t,i):''}${card(t.hole[0],{open:t.open,cls:cc(t.hole[0])})}${card(t.hole[1],{open:t.open,cls:cc(t.hole[1])})}<u class="p2-no">${i+1}</u></button>`}
@@ -10387,7 +10401,7 @@ function tixHead(d){const o=d.tickets.filter(t=>t.open).length,n=d.tickets.lengt
 const hintTxt=d=>d.shown<5?'Открываем общие карты…':d.tickets.every(t=>t.open)?'Все билеты открыты':'Выигрыш уже зачислен — карты только показывают результат. Жми на билет, чтобы открыть'
 
 function buyHTML(){if(P.view!=='buy')return '';
- return `<p class="p2-qlab">Выбери количество билетов</p><p class="p2-qsub">Одна пара карт — один билет · ${PRICE} ₽</p><div class="p2-qty">${QTY.map(q=>`<button type="button" class="${P.qty===q?'on':''}" data-p2-q="${q}" style="${CHIP[q]||''}">${q}</button>`).join('')}</div>
+ return `<p class="p2-qsub">Одна пара карт — один билет · ${PRICE} ₽</p><div class="p2-qty">${QTY.map(q=>`<button type="button" class="${P.qty===q?'on':''}" data-p2-q="${q}" style="${CHIP[q]||''}">${q}</button>`).join('')}</div>
  <div class="p2-step"><button type="button" data-p2-s="-1" aria-label="Меньше" ${P.qty<=0?'disabled':''}>−</button><div><i>0</i><b>Билеты: ${P.qty}</b><i>${MAXQ}</i></div><button type="button" data-p2-s="1" aria-label="Больше" ${P.qty+P.bought>=MAXQ?'disabled':''}>+</button></div>${window.PP?PP.barHTML(ID,P.qty*PRICE,P.qty):''}`}
 /* под кнопкой: из чего сложится оплата и почему пополнение больше недостающего */
 function payNote(sum){if(!window.PP||!PP.plan||!sum)return '';const p=PP.plan(ID,sum,P.qty);
