@@ -10378,7 +10378,7 @@ const timer=()=>{const s=Math.max(0,Math.ceil((P.next-Date.now())/1000));return 
 
 function topHTML(){const live=P.phase==='live'||P.view!=='buy';
  const rpNo=n=>`<small>Тираж № ${n}</small>`;
- return `<div class="p2-top"><b class="p2-name">Покер</b><div class="p2-sp"><div class="l"><small>Суперприз</small><b>${live&&P.view==='live'?'Уточняется':fmt(P.sp)+' ₽'}</b></div><i class="sep"></i>
+ return `<div class="p2-top"><img class="p2-logo" src="${PK2_ART.logo}" alt="Покер"><div class="p2-sp"><div class="l"><small>Суперприз</small><b>${live&&P.view==='live'?'Уточняется':fmt(P.sp)+' ₽'}</b></div><i class="sep"></i>
   <div class="r">${P.view==='live'?`${rpNo(String(P.draw?P.draw.no:P.no).padStart(5,'0'))}<b class="live">Трансляция<em></em></b>`:`${rpNo(String(P.no).padStart(5,'0'))}<b class="p2-tm">${timer()}</b>`}</div>${P.view==='buy'?`<i class="p2-bar"><b style="width:${barW()}%"></b></i>`:''}</div></div>`}
 const barW=()=>Math.max(0,Math.min(100,(P.next-Date.now())/(realMode()?Q15:BUY_MS)*100));
 
