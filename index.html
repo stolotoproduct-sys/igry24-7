@@ -4914,10 +4914,11 @@ html.desk #scr .grow,html.desk #scr .ak-ban-rail,html.desk #scr .drail{scrollbar
 :root{--st-hover:1.06;--st-press:.88}
 @media (hover:hover) and (pointer:fine){
  :is(button,a[href],[role=button],[role=tab],[role=option],[role=switch],summary,label,select,.hcard,.promo[data-nav],.gc[data-game],.balp,[data-akf],.lb-entry,[data-pointer]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(var(--st-hover))}
- .gc[data-game]:hover{translate:0 -2px}
+ .st-txt:not(:disabled):hover{filter:brightness(1.45)!important}
+ .st-dark:not(:disabled):hover{filter:none!important;background-image:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12))!important}
 }
 :is(button,a[href],[role=button],[role=tab],[role=option],[role=switch],summary,label,select,.hcard,.promo[data-nav],.gc[data-game],.balp,[data-akf],.lb-entry,[data-pointer]):not(:disabled):not([aria-disabled="true"]):active{filter:brightness(var(--st-press))}
-.gc[data-game]{transition:translate .12s ease-out,filter .12s ease-out}
+.gc[data-game]{transition:filter .12s ease-out}
 :focus-visible{outline:2px solid #a25cff!important;outline-offset:2px}
 *{-webkit-tap-highlight-color:transparent}
 </style>
@@ -12181,6 +12182,12 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(SH.classLi
  let q=new Set(),sch=false;const flush=()=>{sch=false;const a=[...q];q.clear();a.forEach(x=>{if(x.isConnected)fix(x)})};
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')q.add(m.target);else m.addedNodes.forEach(x=>q.add(x))}if(!sch){sch=true;requestAnimationFrame(flush)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
  fix(document.body)})();
+
+/* состояния: тёмным и «текстовым» элементам — заметнее hover */
+(function(){const SEL='button,a[href],[role=button],[role=tab],[role=option],[role=switch],summary,label,select';
+ const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 1;const [r,g,b,a=1]=m.map(Number);return {l:(0.2126*r+0.7152*g+0.0722*b)/255,a}};
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest(SEL);if(!el||el.dataset.stc)return;el.dataset.stc=1;const cs=getComputedStyle(el);if(cs.backgroundImage!=='none')return;const {l,a}=lum(cs.backgroundColor);
+  if(a<0.05)el.classList.add('st-txt');else if(l<0.2)el.classList.add('st-dark')},true)})();
 </script>
 
 </body>
