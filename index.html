@@ -4953,8 +4953,12 @@ html.desk .hlp-x{display:block}
 .p2-pair .p2c.dim{filter:brightness(.55)}
 .p2-pair .p2c.hl{box-shadow:0 0 0 2px #f7d98a,0 0 12px #f7d98a88;border-radius:8px}
 .p2-tix{padding-bottom:20px!important}
-.p2-table{min-height:440px}
+.p2-table{min-height:0;height:376px;gap:10px;padding:14px 0 12px}
+.p2-table .p2-cap2{margin:0}
 .p2-table.live .p2-hint{font-size:12px;line-height:16px;text-align:center;padding:0 20px;color:#ffffffb3}
+.p2-table.live .p2-tixh{margin:2px 0 0}
+.p2-table.live .p2-tix{padding:4px 16px 16px!important;scroll-snap-type:none}
+.p2-table.live .p2-tix .p2-pair{scroll-snap-align:none}
 .p2-table:not(.live) .p2-msg{margin-top:auto}
 .p2-table:not(.live) .p2-msg.big{margin-top:auto;margin-bottom:auto}
 .p2-table:not(.live) .p2-stack{margin-bottom:auto;width:84px;height:92px}
@@ -10371,9 +10375,9 @@ function tableHTML(){
    :`<div class="p2-msg"><b>${d.shown<5?'Идёт трансляция':'Тираж состоялся'}</b><small>${d.shown<5?'Открываем карты стола':'Купи билеты на следующий тираж'}</small></div>`}</div>`}
  const bought=P.bought,paid=P.rounds.reduce((a,x)=>a+x.n,0)*PRICE;
  return `<div class="p2-table">${rpTable()}<p class="p2-cap2">Общие карты для всех билетов</p><div class="p2-board">${slot.repeat(5)}</div>
-  ${bought?`<div class="p2-msg"><b>Ты в тираже № ${String(P.no).padStart(5,'0')}</b><small>${bought} ${plural(bought)} · ${fmt(paid)} ₽ · карты откроются во время трансляции</small></div>
+  ${bought?`<div class="p2-msg"><b>Ты в тираже № ${String(P.no).padStart(5,'0')}</b><small>${bought} ${plural(bought)} · ${fmt(paid)} ₽</small></div>
    <div class="p2-stack"><img src="${PK2_ART.back}" alt=""><img src="${PK2_ART.back}" alt=""><span>×${bought}</span></div>`
-  :`<div class="p2-msg big"><b>Твои карты появятся здесь</b><small>Выбери количество билетов и оплати</small></div>`}</div>`}
+  :`<div class="p2-msg big"><b>Твои карты появятся здесь</b></div>`}</div>`}
 /* лента билетов на трансляции: номер билета, комбинация и сумма, подсветка карт комбинации */
 function pairHTML(d,t,i){const hl=t.open&&t.cat?comboCards(t.best).map(key):[];const cc=c=>t.open&&t.cat?(hl.includes(key(c))?'hl':'dim'):'';
  return `<button type="button" class="p2-pair${d.dealt?' nd':''}${t.open?' open':''}${t.open&&t.cat?' win':''}" data-p2-t="${i}" style="animation-delay:${d.dealt?0:520+Math.min(i,8)*70}ms" ${d.shown<5?'disabled':''} aria-label="Билет ${i+1}">${t.open?badge(d,t,i):''}${card(t.hole[0],{open:t.open,cls:cc(t.hole[0])})}${card(t.hole[1],{open:t.open,cls:cc(t.hole[1])})}<u class="p2-no">${i+1}</u></button>`}
