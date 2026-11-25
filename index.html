@@ -4909,6 +4909,17 @@ html.desk #scr .grow,html.desk #scr .ak-ban-rail,html.desk #scr .drail{scrollbar
 /* лобби: карточки игр — только картинка, без кнопки «Играть» (тап по карточке открывает игру) */
 #scr #lobby .gc .inf{display:none}
 #scr #lobby .gc .im,html.desk #scr #lobbySections .gc .im,html.desk #scr #lobbySections .gc.cl .im{height:auto;aspect-ratio:3/4;background-size:cover;background-position:center bottom}
+
+/* ===== Состояния: hover / pressed / focus — одно правило для всех кликабельных ===== */
+:root{--st-hover:1.06;--st-press:.88}
+@media (hover:hover) and (pointer:fine){
+ :is(button,a[href],[role=button],[role=tab],[role=option],[role=switch],summary,label,select,.hcard,.promo[data-nav],.gc[data-game],.balp,[data-akf],.lb-entry,[data-pointer]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(var(--st-hover))}
+ .gc[data-game]:hover{translate:0 -2px}
+}
+:is(button,a[href],[role=button],[role=tab],[role=option],[role=switch],summary,label,select,.hcard,.promo[data-nav],.gc[data-game],.balp,[data-akf],.lb-entry,[data-pointer]):not(:disabled):not([aria-disabled="true"]):active{filter:brightness(var(--st-press))}
+.gc[data-game]{transition:translate .12s ease-out,filter .12s ease-out}
+:focus-visible{outline:2px solid #a25cff!important;outline-offset:2px}
+*{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -10223,7 +10234,7 @@ return {navHTML,navSync,pageHTML,legalHTML,numify,AT,drawAt,realMode,Q15,drawShe
    первая категория — пара, суперприз — стрит-флеш. Карты в разных парах могут повторяться.
    Верх (назад, балансы), оплата (charge → бонусы, уровень, кэшбек) и выплаты — общие с лобби. */
 (function(){
-document.head.insertAdjacentHTML('beforeend',`<style>.p2c .bk{background-image:url(${PK2_ART.back})}</style>`);
+document.addEventListener('touchstart',()=>{},{passive:true});document.head.insertAdjacentHTML('beforeend',`<style>.p2c .bk{background-image:url(${PK2_ART.back})}</style>`);
 const ID='pk2',PRICE=100,BUY_MS=40000,QTY=[5,10,15,25,50],MAXQ=50;
 const SUITS2=['♠','♥','♦','♣'],RNM={11:'J',12:'Q',13:'K',14:'A'};
 const rn=r=>RNM[r]||String(r),red=s=>s==='♥'||s==='♦';
