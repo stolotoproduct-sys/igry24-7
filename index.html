@@ -4967,7 +4967,7 @@ html.desk .hlp-x{display:block}
 .p2-table:not(.live) .p2-mine .p2-stack img:nth-child(2){left:16px;top:0}
 .p2-mine .p2-stack span{height:18px;line-height:18px;font-size:11px;padding:0 6px;bottom:-6px}
 .p2-table.live.grow{animation:p2grow .6s cubic-bezier(.3,.8,.3,1) both;overflow:hidden}
-@keyframes p2grow{from{height:150px}to{height:376px}}
+@keyframes p2grow{from{height:150px}to{height:388px}}
 .p2-qsub{margin:12px 0 8px!important}
 .p2-qty{padding:4px 28px 0}
 .p2-qty button{width:44px!important;height:44px!important;font-size:14px!important}
@@ -4976,7 +4976,9 @@ html.desk .hlp-x{display:block}
 .p2-table .p2-cap2{margin:0}
 .p2-table.live .p2-hint{font-size:12px;line-height:16px;text-align:center;padding:0 20px;color:#ffffffb3}
 .p2-table.live .p2-tixh{margin:2px 0 0}
-.p2-table.live .p2-tix{padding:4px 16px 16px!important;scroll-snap-type:none}
+.p2-table.live .p2-tix{padding:18px 16px 18px!important;margin-top:-8px;scroll-snap-type:none}
+.p2-table.live .p2-hint:empty{display:none}
+.p2-table.live{height:388px}
 .p2-table.live .p2-tix .p2-pair{scroll-snap-align:none}
 </style>
 </head>
@@ -10398,7 +10400,7 @@ function pairHTML(d,t,i){const hl=t.open&&t.cat?comboCards(t.best).map(key):[];c
 const badge=(d,t,i)=>`<em>${NAME(t.cat)}${t.cat&&d.wins?`<i>+${fmt(d.wins[i])} ₽</i>`:'<i>0 ₽</i>'}</em>`;
 function tixHead(d){const o=d.tickets.filter(t=>t.open).length,n=d.tickets.length;
  return `<div class="p2-tixh"><span>Твои билеты · открыто ${o} из ${n}</span>${o<n&&d.shown>=5?'<button type="button" data-p2="openall">Открыть все</button>':''}</div>`}
-const hintTxt=d=>d.shown<5?'Открываем общие карты…':d.tickets.every(t=>t.open)?'Все билеты открыты':'Выигрыш уже зачислен — карты только показывают результат. Жми на билет, чтобы открыть'
+const hintTxt=d=>d.shown<5?'Открываем общие карты…':d.tickets.every(t=>t.open)?'':'Выигрыш уже зачислен — карты только показывают результат. Жми на билет, чтобы открыть'
 
 function buyHTML(){if(P.view!=='buy')return '';
  return `<p class="p2-qsub">Одна пара карт — один билет · ${PRICE} ₽</p><div class="p2-qty">${QTY.map(q=>`<button type="button" class="${P.qty===q?'on':''}" data-p2-q="${q}" style="${CHIP[q]||''}">${q}</button>`).join('')}</div>
