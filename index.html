@@ -4980,6 +4980,18 @@ html.desk .hlp-x{display:block}
 .p2-table.live .p2-hint:empty{display:none}
 .p2-table.live{height:388px}
 .p2-table.live .p2-tix .p2-pair{scroll-snap-align:none}
+/* Покер на десктопе: две колонки — слева разделы, справа игра */
+html.desk #scr #game[data-g="pk2"]{--pw:min(1160px,calc(100% - 144px))}
+html.desk #scr #game[data-g="pk2"]>#p2Nav{display:none!important}
+.p2-dk{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:32px;align-items:start;padding:8px 16px 32px}
+.p2-side{position:sticky;top:8px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 170px);min-width:0}
+.p2-stabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff12;flex:none}
+.p2-stabs button{flex:1;height:40px;border:0;border-radius:10px;background:none;color:#ffffffb3;font:700 14px/18px inherit;font-family:inherit;cursor:pointer}
+.p2-stabs button:hover{background:#ffffff0f;color:#fff}
+.p2-stabs button.on{background:linear-gradient(180deg,#b072f0,#8d45dc);color:#fff}
+.p2-sbody{overflow:auto;min-height:0;scrollbar-width:thin;border-radius:16px}
+.p2-sbody .p2-info,.p2-sbody .p2-pg{padding-top:0}
+.p2-main{min-width:0}
 </style>
 </head>
 <body>
@@ -10268,7 +10280,7 @@ function pageHTML(){
   ${H().map(d=>{const dl=dayL(AT(d)),hd=dl!==last?`<div class="p2-day">${dl}</div>`:'';last=dl;const mt=d.mine?`<button type="button" class="p2-ar-me${d.total?' win':''}" data-p2-mytk="${d.no}">Мои билеты: ${d.tickets.length}${d.total?' · +'+fmt(d.total)+' ₽':''}<i aria-hidden="true">›</i></button>`:'';
    return `${hd}<div role="button" tabindex="0" class="p2-ar2${d.spWon?' sp':''}" data-p2-draw="${d.no}"><span class="p2-ar2-t"><b>${hm(AT(d))}</b><small>№ ${no5(d.no)}</small><em>Суперприз ${fmt(d.sp)} ₽</em></span>${numsRow(d)}${d.spWon?'<span class="p2-ar-sp">Суперприз разыгран</span>':''}${mt}</div>`}).join('')}</div>`}
  if(P.tab==='tickets'){const mine=H().filter(d=>d.mine&&(P.tkF!=='win'||d.total));
-  const cur=P.bought?`<div class="p2-tk cur"><div class="p2-ar-h"><b>Тираж № ${no5(P.no)}</b><span class="p2-chip wait">Ждёт тиража</span></div><div class="p2-tk-row"><span class="p2-mini"><img src="${C.back}" alt=""><img src="${C.back}" alt=""></span><span><b>${P.bought} ${plural(P.bought)} · ${fmt(P.bought*C.price)} ₽</b><small>Розыгрыш через ${C.timer()} · можно докупить до начала</small></span></div></div>`
+  const cur=P.bought?`<div class="p2-tk cur"><div class="p2-ar-h"><b>Тираж № ${no5(P.no)}</b><span class="p2-chip wait">Ждёт тиража</span></div><div class="p2-tk-row"><span class="p2-mini"><img src="${C.back}" alt=""><img src="${C.back}" alt=""></span><span><b>${P.bought} ${plural(P.bought)} · ${fmt(P.bought*C.price)} ₽</b><small>Розыгрыш через ${C.timer()}</small></span></div></div>`
    :'';
   return `<div class="p2-pg"><h2>Мои билеты</h2>${cur}<div class="p2-seg" role="tablist"><button type="button" class="${P.tkF!=='win'?'on':''}" data-p2-tkf="all">Все</button><button type="button" class="${P.tkF==='win'?'on':''}" data-p2-tkf="win">С выигрышем</button></div><div class="p2-leg"><span><i class="hit"></i>совпало</span><span><i class="mine"></i>твоё, не выпало</span><span><i class="drawn"></i>выпало, не твоё</span></div>
   ${mine.length?(()=>{let last='';return mine.map(d=>{const dl=dayL(AT(d)),hd=dl!==last?`<div class="p2-day">${dl}</div>`:'';last=dl;return hd+d.tickets.map((t,i)=>({t,i})).filter(x=>P.tkF!=='win'||d.wins[x.i]).sort((a,b)=>d.wins[b.i]-d.wins[a.i]||a.t.ser-b.t.ser).map(({t,i},k)=>tkHTML(d,t,i,k===0)).join('')}).join('')})():`<p class="p2-pg-sub">${P.tkF==='win'?'Выигрышных билетов пока нет':'Здесь появятся билеты прошедших тиражей'}</p>`}</div>`}
@@ -10438,7 +10450,12 @@ function resHTML(){const d=P.draw;if(!d||!P.resOpen)return '';
 const bpLabel=v=>typeof bpResultMoney==='function'?bpResultMoney(v,ID):fmt(v)+' ₽';
 
 function render(){if(!mounted())return;const sc=root.scrollTop,tx=$('#p2Tix',root)?.scrollLeft||0;
- root.innerHTML=P.tab==='game'?`<div class="p2${P.view==='live'?' is-live':''}${P.view==='buy'?' p2-inl':''}">${topHTML()}${tableHTML()}${buyHTML()}${P.view==='buy'?footHTML().replace('class="p2-foot"','class="p2-foot inline"'):''}${pkLegal()}</div>${P.view==='buy'?'':footHTML()}`:`<div class="p2 p2-page">${topHTML()}${pageHTML()}</div>`;navSync();root.scrollTop=sc;{const t=$('#p2Tix',root);if(t)t.scrollLeft=tx}
+ const gameMk=()=>`<div class="p2${P.view==='live'?' is-live':''}${P.view==='buy'?' p2-inl':''}">${topHTML()}${tableHTML()}${buyHTML()}${P.view==='buy'?footHTML().replace('class="p2-foot"','class="p2-foot inline"'):''}${pkLegal()}</div>${P.view==='buy'?'':footHTML()}`;
+ if(document.documentElement.classList.contains('desk')){
+  /* десктоп: слева разделы (правила, архив, мои билеты), справа игра */
+  if(P.tab!=='game'){P.side=P.tab;P.tab='game'}const side=P.side||'rules';P.tab=side;const sh=pageHTML();P.tab='game';
+  root.innerHTML=`<div class="p2-dk"><aside class="p2-side"><div class="p2-stabs" role="tablist">${[['rules','Правила'],['archive','Архив'],['tickets','Мои билеты']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${side===k}" class="${side===k?'on':''}" data-p2-tab="${k}">${t}</button>`).join('')}</div><div class="p2 p2-page p2-sbody">${sh}</div></aside><div class="p2-main">${gameMk()}</div></div>`}
+ else root.innerHTML=P.tab==='game'?gameMk():`<div class="p2 p2-page">${topHTML()}${pageHTML()}</div>`;navSync();root.scrollTop=sc;{const t=$('#p2Tix',root);if(t)t.scrollLeft=tx}
  const host=$('#p2ResHost');if(host)host.innerHTML=resHTML();const d=P.draw;if(d&&P.view==='live'&&d.shown>=5&&!d.dealt)setTimeout(()=>d.dealt=true,900)}
 window.P2_rerender=()=>{try{if(P.view==='buy'&&P.tab==='game')render()}catch(e){}};window.P2_draw=()=>runDraw();
 function tick(){if(!mounted())return;const t=$('.p2-tm',root);if(t){t.textContent=timer();t.classList.toggle('hot',P.next-Date.now()<10000)}const b=$('.p2-bar b',root);if(b)b.style.width=barW()+'%'}
