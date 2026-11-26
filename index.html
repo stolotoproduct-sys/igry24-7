@@ -4986,6 +4986,9 @@ html.desk #scr #game[data-g="pk2"]>#p2Nav{display:none!important}
 .p2-dk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start;padding:8px 16px 32px}
 .p2-dk .p2-main>.p2,.p2-dk .p2-main>.p2-foot{max-width:640px;margin-left:auto;margin-right:auto}
 .p2-dkback{display:none}
+html.desk #game[data-g="pk2"] .p2-res{align-items:center;justify-content:center}
+html.desk #game[data-g="pk2"] .p2-sheet{width:440px;max-width:calc(100% - 48px);border-radius:24px;padding:24px 24px 28px;animation:p2modal .28s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+@keyframes p2modal{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 html.desk #game .p2-dk .p2-main>.p2{gap:24px!important}
 html.desk .p2-dk .p2-main .p2-qsub{margin:0!important}
 html.desk #game .p2-dk .p2-main :is(.p2-qty,.p2-step){margin-top:-12px!important}
