@@ -4983,7 +4983,11 @@ html.desk .hlp-x{display:block}
 /* Покер на десктопе: две колонки — слева разделы, справа игра */
 html.desk #scr #game[data-g="pk2"]{--pw:min(1160px,calc(100% - 144px))}
 html.desk #scr #game[data-g="pk2"]>#p2Nav{display:none!important}
-.p2-dk{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:32px;align-items:start;padding:8px 16px 32px}
+.p2-dk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start;padding:8px 16px 32px}
+.p2-dk .p2-main>.p2,.p2-dk .p2-main>.p2-foot{max-width:600px;margin-left:auto;margin-right:auto}
+.p2-stabs button{min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2-side{container:p2side/inline-size}
+@container p2side (max-width:320px){.p2-stabs button{font-size:12px;padding:0 2px;height:34px}.p2-sbody .p2-rb{flex-wrap:wrap;row-gap:4px}.p2-sbody .p2-rb small{flex-basis:100%}}
 .p2-side{position:sticky;top:8px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 170px);min-width:0}
 .p2-stabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff12;flex:none}
 .p2-stabs button{flex:1;height:40px;border:0;border-radius:10px;background:none;color:#ffffffb3;font:700 14px/18px inherit;font-family:inherit;cursor:pointer}
