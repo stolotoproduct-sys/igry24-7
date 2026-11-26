@@ -4983,8 +4983,17 @@ html.desk .hlp-x{display:block}
 /* Покер на десктопе: две колонки — слева разделы, справа игра */
 html.desk #scr #game[data-g="pk2"]{--pw:min(1160px,calc(100% - 144px))}
 html.desk #scr #game[data-g="pk2"]>#p2Nav{display:none!important}
-.p2-dk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start;padding:8px 16px 32px}
-.p2-dk .p2-main>.p2,.p2-dk .p2-main>.p2-foot{max-width:600px;margin-left:auto;margin-right:auto}
+.p2-dk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start;padding:8px 16px 32px}
+.p2-dk .p2-main>.p2,.p2-dk .p2-main>.p2-foot{max-width:640px;margin-left:auto;margin-right:auto}
+.p2-dkback{display:none}
+html.desk .p2-dk .p2-dkback{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff1f;background:#ffffff0d;color:#fff;cursor:pointer}
+html.desk .p2-dk .p2-dkback:hover{background:#ffffff1f}
+html.desk .p2-dk .p2-dkback svg{width:20px;height:20px}
+html.desk #game[data-g="pk2"]>.p2-hdr{display:none!important}
+html.desk #game[data-g="pk2"] .p2-dk{padding-top:24px}
+.p2-sbody .p2-info h3{font-size:15px;line-height:20px}
+.p2-sbody .p2-pg h2{font-size:18px;line-height:24px;margin-top:0}
+.p2-sbody .p2-info p{font-size:13px;line-height:18px}
 .p2-stabs button{min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p2-side{container:p2side/inline-size}
 @container p2side (max-width:320px){.p2-stabs button{font-size:12px;padding:0 2px;height:34px}.p2-sbody .p2-rb{flex-wrap:wrap;row-gap:4px}.p2-sbody .p2-rb small{flex-basis:100%}}
@@ -10394,7 +10403,7 @@ const timer=()=>{const s=Math.max(0,Math.ceil((P.next-Date.now())/1000));return 
 
 function topHTML(){const live=P.phase==='live'||P.view!=='buy';
  const rpNo=n=>`<small>Тираж № ${n}</small>`;
- return `<div class="p2-top"><img class="p2-logo" src="${PK2_ART.logo}" alt="Покер"><div class="p2-sp"><div class="l"><small>Суперприз</small><b>${live&&P.view==='live'?'Уточняется':fmt(P.sp)+' ₽'}</b></div><i class="sep"></i>
+ return `<div class="p2-top"><button type="button" class="p2-dkback" data-p2-dkback aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><img class="p2-logo" src="${PK2_ART.logo}" alt="Покер"><div class="p2-sp"><div class="l"><small>Суперприз</small><b>${live&&P.view==='live'?'Уточняется':fmt(P.sp)+' ₽'}</b></div><i class="sep"></i>
   <div class="r">${P.view==='live'?`${rpNo(String(P.draw?P.draw.no:P.no).padStart(5,'0'))}<b class="live">Трансляция<em></em></b>`:`${rpNo(String(P.no).padStart(5,'0'))}<b class="p2-tm">${timer()}</b>`}</div>${P.view==='buy'?`<i class="p2-bar"><b style="width:${barW()}%"></b></i>`:''}</div></div>`}
 const barW=()=>Math.max(0,Math.min(100,(P.next-Date.now())/(realMode()?Q15:BUY_MS)*100));
 
@@ -10458,7 +10467,7 @@ function render(){if(!mounted())return;const sc=root.scrollTop,tx=$('#p2Tix',roo
  if(document.documentElement.classList.contains('desk')){
   /* десктоп: слева разделы (правила, архив, мои билеты), справа игра */
   if(P.tab!=='game'){P.side=P.tab;P.tab='game'}const side=P.side||'rules';P.tab=side;const sh=pageHTML();P.tab='game';
-  root.innerHTML=`<div class="p2-dk"><aside class="p2-side"><div class="p2-stabs" role="tablist">${[['rules','Правила'],['archive','Архив'],['tickets','Мои билеты']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${side===k}" class="${side===k?'on':''}" data-p2-tab="${k}">${t}</button>`).join('')}</div><div class="p2 p2-page p2-sbody">${sh}</div></aside><div class="p2-main">${gameMk()}</div></div>`}
+  root.innerHTML=`<div class="p2-dk"><div class="p2-main">${gameMk()}</div><aside class="p2-side"><div class="p2-stabs" role="tablist">${[['rules','Правила'],['archive','Архив'],['tickets','Мои билеты']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${side===k}" class="${side===k?'on':''}" data-p2-tab="${k}">${t}</button>`).join('')}</div><div class="p2 p2-page p2-sbody">${sh}</div></aside></div>`}
  else root.innerHTML=P.tab==='game'?gameMk():`<div class="p2 p2-page">${topHTML()}${pageHTML()}</div>`;navSync();root.scrollTop=sc;{const t=$('#p2Tix',root);if(t)t.scrollLeft=tx}
  const host=$('#p2ResHost');if(host)host.innerHTML=resHTML();const d=P.draw;if(d&&P.view==='live'&&d.shown>=5&&!d.dealt)setTimeout(()=>d.dealt=true,900)}
 window.P2_rerender=()=>{try{if(P.view==='buy'&&P.tab==='game')render()}catch(e){}};window.P2_draw=()=>runDraw();
@@ -10563,6 +10572,7 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;co
 document.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5){dragged=1;drag.t.classList.add('drag')}if(dragged)drag.t.scrollLeft=drag.l-dx});
 document.addEventListener('pointerup',()=>{if(drag){drag.t.classList.remove('drag');drag=null;setTimeout(()=>dragged=0,0)}});
 document.addEventListener('click',e=>{if(!root||!e.target.closest('#gBody,#p2ResHost'))return;if(dragged&&e.target.closest('#p2Tix')){e.stopPropagation();return}
+ if(e.target.closest('[data-p2-dkback]')){$('#gBack').click();return}
  const q=e.target.closest('[data-p2-q]');if(q){P.qty=Math.min(+q.dataset.p2Q,MAXQ-P.bought);SFX.chips&&SFX.chips(2);render();return}
  const s=e.target.closest('[data-p2-s]');if(s){P.qty=Math.max(0,Math.min(MAXQ-P.bought,P.qty+ +s.dataset.p2S));render();return}
  const t=e.target.closest('[data-p2-t]');if(t){openTicket(+t.dataset.p2T);return}
