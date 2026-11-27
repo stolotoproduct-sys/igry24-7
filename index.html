@@ -4750,7 +4750,7 @@ html.desk .drail{position:absolute;left:0;top:0;bottom:0;z-index:95;display:flex
 html.desk .drail::-webkit-scrollbar{display:none}
 html.desk.rail-open .drail{width:248px;box-shadow:24px 0 60px #000a}
 .drail-scrim{display:none}
-html.desk.rail-open .drail-scrim{display:block;position:absolute;inset:0 0 0 72px;z-index:94;background:#0006}
+html.desk.rail-open .drail-scrim{display:block;position:absolute;inset:0 0 0 72px;z-index:94;background:#0004;animation:p2fade .2s}
 .drail button{flex:none;display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:#7f7690;font:500 14px/20px inherit;font-family:inherit;text-align:left;cursor:pointer;white-space:nowrap;position:relative}
 .drail button:hover{background:#ffffff0d;color:#fff}
 .drail button.on{background:linear-gradient(180deg,#b072f0,#8d45dc);color:#fff;box-shadow:0 4px 14px #8d45dc55}
@@ -4764,7 +4764,7 @@ html.desk.rail-open .drail .dr-t{opacity:1}
 .drail hr{flex:none;height:1px;margin:6px 4px;border:0;background:#ffffff12}
 .drail .dr-sp{flex:1}
 /* подсказка с подписью у свёрнутого рейла */
-html.desk:not(.rail-open) .drail button[data-tip]:hover::after{content:attr(data-tip);position:fixed;left:80px;margin-top:0;padding:6px 10px;border-radius:8px;background:#26222f;color:#fff;font-size:13px;line-height:18px;box-shadow:0 6px 18px #0008;pointer-events:none}
+html.desk:not(.rail-open) .drail button[data-tip]:hover::after{display:none;content:attr(data-tip);position:fixed;left:80px;margin-top:0;padding:6px 10px;border-radius:8px;background:#26222f;color:#fff;font-size:13px;line-height:18px;box-shadow:0 6px 18px #0008;pointer-events:none}
 /* десктоп: поповер профиля по наведению на аватар в шапке */
 .dpp{display:none}
 html.desk #lobby .header-right{position:relative}
@@ -12162,7 +12162,7 @@ const rail=$('#drail');
 const ri=(k,ico,t,cls='')=>`<button type="button" class="${cls}" data-dr="${k}" data-tip="${t}" aria-label="${t}"><i class="dr-i">${ico}</i><span class="dr-t">${t}</span></button>`;
 let railSig='';
 function railBuild(){if(rail.children.length)return;
- rail.innerHTML=ri('toggle',I.menu,'Меню','dr-tog')+ri('profile','<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5c.6-4 4-6.3 8-6.3s7.4 2.3 8 6.3"/></svg>','Профиль')+ri('games',I.games,'Главная')+ri('akc',I.akc,'Акции')+ri('codes',I.codes,'Промокоды')+ri('level',I.loyal,'Мой уровень')+ri('wheel',sv('wheel'),'Колесо удачи')
+ rail.innerHTML=ri('profile','<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5c.6-4 4-6.3 8-6.3s7.4 2.3 8 6.3"/></svg>','Профиль')+ri('games',I.games,'Главная')+ri('akc',I.akc,'Акции')+ri('codes',I.codes,'Промокоды')+ri('level',I.loyal,'Мой уровень')+ri('wheel',sv('wheel'),'Колесо удачи')
   +'<hr>'+ri('stoloto',I.st,'Лотереи Столото')+'<i class="dr-sp"></i>'+ri('more',sv('info'),'Дополнительно');
  railSync()}
 function railSync(){if(!rail.children.length)return;const act=bar.dataset.act;const lob=act==='games';
@@ -12177,6 +12177,13 @@ document.addEventListener('click',e=>{
   if(k==='more')dkxOpen();else mnAct(k);
  setTimeout(()=>{sync();railSync()},0)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.documentElement.classList.remove('rail-open')});
+/* рейл раскрывается по наведению: с задержкой на открытие и закрытие, поверх контента; с клавиатуры — по фокусу, на тач — по первому тапу */
+{const H=document.documentElement;let tO=0,tC=0;const open=()=>{clearTimeout(tC);H.classList.add('rail-open')},close=()=>{clearTimeout(tO);H.classList.remove('rail-open')};
+ rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(tC);tO=setTimeout(open,180)});
+ rail.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;clearTimeout(tO);tC=setTimeout(close,300)});
+ rail.addEventListener('focusin',()=>{clearTimeout(tC);open()});
+ rail.addEventListener('focusout',e=>{if(!rail.contains(e.relatedTarget))tC=setTimeout(close,150)});
+ rail.addEventListener('click',e=>{if(e.pointerType&&e.pointerType!=='mouse'&&!H.classList.contains('rail-open')){e.preventDefault();e.stopImmediatePropagation();open()}},true);}
 window.addEventListener('click',e=>{if(document.documentElement.classList.contains('desk')&&e.target.closest('#lobby .header-logo')){e.preventDefault();e.stopImmediatePropagation();dkHome()}},true);
 window.addEventListener('click',e=>{if(document.documentElement.classList.contains('desk')&&e.target.closest('#lobby .header-bell,#lobby .header-profile,#lobby .header-add'))dkClear()},true);
 setInterval(()=>{dkModal();if(document.documentElement.classList.contains('desk')){railBuild();railSync()}},150);
