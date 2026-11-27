@@ -4749,6 +4749,7 @@ html.desk #scr #lobbySections .gc.cl .im{aspect-ratio:196/220}
 html.desk .drail{position:absolute;left:0;top:0;bottom:0;z-index:95;display:flex;flex-direction:column;gap:4px;width:72px;padding:12px;background:#0e0c15;border-right:1px solid #ffffff12;overflow:hidden auto;scrollbar-width:none;transition:width .22s cubic-bezier(.3,.8,.3,1),box-shadow .22s;font-family:var(--g4-font,ALS Sirius Pro,'Roboto Flex',Inter,sans-serif)}
 html.desk .drail::-webkit-scrollbar{display:none}
 html.desk.rail-open .drail{width:248px;box-shadow:24px 0 60px #000a}
+html.desk .drail{padding-top:88px}
 .drail-scrim{display:none}
 html.desk.rail-open .drail-scrim{display:block;position:absolute;inset:0 0 0 72px;z-index:94;background:#0004;animation:p2fade .2s}
 .drail button{flex:none;display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:#7f7690;font:500 14px/20px inherit;font-family:inherit;text-align:left;cursor:pointer;white-space:nowrap;position:relative}
@@ -12162,18 +12163,18 @@ const rail=$('#drail');
 const ri=(k,ico,t,cls='')=>`<button type="button" class="${cls}" data-dr="${k}" data-tip="${t}" aria-label="${t}"><i class="dr-i">${ico}</i><span class="dr-t">${t}</span></button>`;
 let railSig='';
 function railBuild(){if(rail.children.length)return;
- rail.innerHTML=ri('profile','<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5c.6-4 4-6.3 8-6.3s7.4 2.3 8 6.3"/></svg>','Профиль')+ri('games',I.games,'Главная')+ri('akc',I.akc,'Акции')+ri('codes',I.codes,'Промокоды')+ri('level',I.loyal,'Мой уровень')+ri('wheel',sv('wheel'),'Колесо удачи')
+ rail.innerHTML=ri('games',I.games,'Главная')+ri('profile','<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5c.6-4 4-6.3 8-6.3s7.4 2.3 8 6.3"/></svg>','Профиль')+ri('akc',I.akc,'Акции')+ri('codes',I.codes,'Промокоды')+ri('level',I.loyal,'Мой уровень')+ri('wheel',sv('wheel'),'Колесо удачи')
   +'<hr>'+ri('stoloto',I.st,'Лотереи Столото')+'<i class="dr-sp"></i>'+ri('more',sv('info'),'Дополнительно');
  railSync()}
 function railSync(){if(!rail.children.length)return;const act=bar.dataset.act;const lob=act==='games';
- $$('button[data-dr]',rail).forEach(b=>{const k=b.dataset.dr;const on=k==='profile'?!!document.querySelector('#scr>.pf.show,#acc.show,#avp.show'):k==='more'?(document.getElementById('dkx')||{}).classList?.contains('show'):k==='notif'?!!document.querySelector('#ntset.show'):k==='games'?lob&&cur==='lobby'&&!document.querySelector('#dkx.show,#scr>.nt.show,#acc.show,#avp.show'):k==='level'?cur==='lossback':k===act;b.classList.toggle('on',on)})}
+ $$('button[data-dr]',rail).forEach(b=>{const k=b.dataset.dr;const on=k==='profile'?!!document.querySelector('#pf.show,#acc.show,#avp.show'):k==='wheel'?!!document.querySelector('#fw.show'):k==='more'?(document.getElementById('dkx')||{}).classList?.contains('show'):k==='notif'?!!document.querySelector('#ntset.show'):k==='games'?lob&&cur==='lobby'&&!document.querySelector('#dkx.show,#scr>.nt.show,#acc.show,#avp.show,#fw.show,#scr>.pf.show'):k==='level'?cur==='lossback':k===act;b.classList.toggle('on',on)})}
 document.addEventListener('click',e=>{
  const v=e.target.closest('.vsw [data-view]');if(v){setView(v.dataset.view);return}
  const b=e.target.closest('[data-dr]');if(!b)return;const k=b.dataset.dr;const H=document.documentElement;
  if(k==='toggle'){H.classList.toggle('rail-open');return}
  if(k==='close'){H.classList.remove('rail-open');return}
  if(k==='modal'){dkHome();return;closeOverlays();$$('#scr>.nt.show,#scr>.ac.show,#scr>.pf.show').forEach(x=>{const bk=x.querySelector('.pf-back,.nt-back,.ac-back,[data-pbn-close],[aria-label="Назад"]');bk?bk.click():x.classList.remove('show')});const g=$('#game');if(g&&!g.classList.contains('off-b')){try{closeGame()}catch(e){}}if(cur!=='lobby')go('lobby');setTimeout(()=>{sync();railSync();dkModal()},0);return}
- H.classList.remove('rail-open');closeOverlays();dkxClose();$$('#scr>.nt.show,#scr>.ac.show').forEach(x=>x.classList.remove('show'));const g=$('#game');if(k!=='wheel'&&g&&!g.classList.contains('off-b')){try{closeGame()}catch(e){}}if(cur!=='lobby'&&k!=='level')go('lobby');
+ H.classList.remove('rail-open');if(k!=='wheel'&&$('#fw').classList.contains('show')){try{closeWheel()}catch(e){}}closeOverlays();dkxClose();$$('#scr>.nt.show,#scr>.ac.show').forEach(x=>x.classList.remove('show'));const g=$('#game');if(k!=='wheel'&&g&&!g.classList.contains('off-b')){try{closeGame()}catch(e){}}if(cur!=='lobby'&&k!=='level')go('lobby');
   if(k==='more')dkxOpen();else mnAct(k);
  setTimeout(()=>{sync();railSync()},0)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.documentElement.classList.remove('rail-open')});
@@ -12181,7 +12182,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.documentEle
 {const H=document.documentElement;let tO=0,tC=0;const open=()=>{clearTimeout(tC);H.classList.add('rail-open')},close=()=>{clearTimeout(tO);H.classList.remove('rail-open')};
  rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(tC);tO=setTimeout(open,180)});
  rail.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;clearTimeout(tO);tC=setTimeout(close,300)});
- rail.addEventListener('focusin',()=>{clearTimeout(tC);open()});
+ rail.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(':focus-visible')){clearTimeout(tC);open()}});
  rail.addEventListener('focusout',e=>{if(!rail.contains(e.relatedTarget))tC=setTimeout(close,150)});
  rail.addEventListener('click',e=>{if(e.pointerType&&e.pointerType!=='mouse'&&!H.classList.contains('rail-open')){e.preventDefault();e.stopImmediatePropagation();open()}},true);}
 window.addEventListener('click',e=>{if(document.documentElement.classList.contains('desk')&&e.target.closest('#lobby .header-logo')){e.preventDefault();e.stopImmediatePropagation();dkHome()}},true);
