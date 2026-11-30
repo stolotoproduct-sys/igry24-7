@@ -5065,6 +5065,17 @@ html.desk #game[data-g="pk2"] .p2-dk{padding-top:24px}
 .qa-chip.wait{background:#f5c84a1f;color:#f5c84a;box-shadow:inset 0 0 0 1px #f5c84a55;font-weight:700}
 .qa-chip.wait i{font-style:normal;margin-left:4px;font-variant-numeric:tabular-nums}
 .qa-amt small{font-size:11.5px;font-weight:500;color:#9aa3b8;margin-right:6px}
+.qa-c.bet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.qa-c-l{display:flex;flex-direction:column;gap:6px;min-width:0}
+.qa-c-lot{width:16px;height:16px;align-self:center;opacity:.9}
+.qa-c-l .qa-g b{font-size:13.5px}
+.qa-c-s{font-size:13px;color:#9aa3b8;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qa-c-s i{font-style:normal;color:#9aa3b8;margin-left:6px}
+.qa-c-s b{color:#fff;font-weight:800}
+.qa-c-ar{color:#c9cfdc}
+.qa-c-rr{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px}
+.qa-c-st{font-style:normal;font-size:13px;font-weight:700;color:#fff}
+.qa-c-st.lose{color:#9aa3b8}.qa-c-st.win{color:#5fd08a}
 </style>
 </head>
 <body>
@@ -9130,19 +9141,19 @@ function qfPills(gid,out,sel){
   return `<div class="qa-pills">${QF_META[gid].opts.map((o,i)=>`<span class="${i===out?'w':''}${i===sel?' me':''}">${o}</span>`).join('')}</div>`;
 }
 function qfGameTag(gid){const g=GAMES[gid];return `<span class="qa-g"><img src="${IMG[g.img]}" alt=""><b>${g.t||g.n}</b></span>`}
+const qfHead=(t,n)=>`<span class="qa-c-t">${qfTime(t)}${n?`<small>№${n}</small>`:''}<img class="qa-c-lot" src="${QF_LOT_IMG}" alt="Рапидо"></span>`;
 function qfBetCard(b){
-  const wait=b.status==='wait';
-  const head=`<div class="qa-c-h"><span class="qa-c-t">${qfTime(b.dt||b.t)}${b.n?`<small>№${b.n}</small>`:''}</span>${wait?`<span class="qa-chip wait">Тираж через <i data-qa-left="${b.gid}">${mmss(qLeft(b.gid))}</i></span>`:qfChip(b.out)}</div>`;
-  const amt=wait?`<em class="qa-amt wait">Ставка ${money(b.amt)}</em>`:b.win?`<em class="qa-amt win"><small>ставка ${money(b.amt)}</small>+${money(b.win)}</em>`:`<em class="qa-amt lose">−${money(b.amt)}</em>`;
-  return `<article class="qa-c${wait?' pend':''}" ${b.draw?`data-qa-draw="${b.gid}:${b.draw}"`:''} tabindex="0">
-    ${head}
-    <div class="qa-c-b">${qfGameTag(b.gid)}<div class="qa-c-r"><span class="qa-c-pick">Твой выбор ${qfChip(b.sel,'out')}</span>${amt}</div></div>
+  const wait=b.status==='wait',win=b.status==='win';
+  const line=wait?`Ставка: ${money(b.amt)}<i>${QF_LOT[b.sel]}</i>`:win?`Ставка: ${money(b.amt)} <span class="qa-c-ar">⟶</span> <b>${money(b.win)}</b>`:`Ставка: ${money(b.amt)}<i>${QF_LOT[b.sel]}</i>`;
+  return `<article class="qa-c bet${wait?' pend':''}" ${b.draw?`data-qa-draw="${b.gid}:${b.draw}"`:''} tabindex="0">
+    <div class="qa-c-l">${qfHead(b.dt||b.t,b.n)}${qfGameTag(b.gid)}<span class="qa-c-s">${line}</span></div>
+    <div class="qa-c-rr">${wait?`<span class="qa-chip wait">Через <i data-qa-left="${b.gid}">${mmss(qLeft(b.gid))}</i></span><em class="qa-c-st">Ждём тираж</em>`:`${qfChip(b.out)}<em class="qa-c-st ${b.status}">${win?'Победа':'Проигрыш'}</em>`}</div>
   </article>`;
 }
 function qfDrawRow(d){
   const mine=QFA.bets.find(b=>b.draw===d.id&&b.gid===d.gid);
   return `<article class="qa-c ln${mine?' mine':''}" data-qa-draw="${d.gid}:${d.id}" tabindex="0">
-    <div class="qa-c-h"><span class="qa-c-t">${qfTime(d.t)}<small>№${d.n}</small>${mine?`<i class="qa-c-my ${mine.status}">${mine.status==='win'?'+'+money(mine.win):mine.status==='lose'?'−'+money(mine.amt):'твоя ставка'}</i>`:''}</span>${qfChip(d.out)}</div>
+    <div class="qa-c-h">${qfHead(d.t,d.n)}${qfChip(d.out)}</div>
   </article>`;
 }
 const qfGroup=(arr,t,fn)=>{let last='',out='';for(const x of arr){const dd=qfDay(t(x));if(dd!==last){out+=`<h5 class="qa-dh2">${dd}</h5>`;last=dd}out+=fn(x)}return out};
