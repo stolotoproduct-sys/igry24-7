@@ -5049,6 +5049,22 @@ html.desk #game[data-g="pk2"] .p2-dk{padding-top:24px}
 .qa .qa-flt2{width:auto;height:30px;margin:10px 0 0;padding:0 12px;align-self:flex-start;border-radius:15px;font-size:12.5px;font-weight:700;color:#c9cfdc;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1f}
 .qa .qa-flt2.on{color:#1a1206;background:#f5c84a;box-shadow:none}
 .qa-mine span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qa-c{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:16px;background:#ffffff0a;cursor:pointer;flex:none}
+.qa-c:hover{background:#ffffff12}
+.qa-c.ln{padding:10px 14px}
+.qa-c.pend,.qa-c.mine{box-shadow:inset 0 0 0 1px #f5c84a40}
+.qa-c-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qa-c-t{display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.qa-c-t small{font-size:12px;font-weight:500;color:#9aa3b8}
+.qa-c-my{font-style:normal;font-size:12px;font-weight:700;color:#f5c84a}
+.qa-c-my.win{color:#5fd08a}.qa-c-my.lose{color:#9aa3b8}
+.qa-c-b{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qa-c-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.qa-c-pick{display:flex;align-items:center;gap:6px;font-size:12px;color:#9aa3b8}
+.qa-chip.out{background:none!important;height:22px;padding:0 8px;font-size:12px}
+.qa-chip.wait{background:#f5c84a1f;color:#f5c84a;box-shadow:inset 0 0 0 1px #f5c84a55;font-weight:700}
+.qa-chip.wait i{font-style:normal;margin-left:4px;font-variant-numeric:tabular-nums}
+.qa-amt small{font-size:11.5px;font-weight:500;color:#9aa3b8;margin-right:6px}
 </style>
 </head>
 <body>
@@ -9115,19 +9131,18 @@ function qfPills(gid,out,sel){
 }
 function qfGameTag(gid){const g=GAMES[gid];return `<span class="qa-g"><img src="${IMG[g.img]}" alt=""><b>${g.t||g.n}</b></span>`}
 function qfBetCard(b){
-  const wait=b.status==='wait',lose=b.status==='lose';
-  const res=wait?`<em class="qa-amt wait">Тираж через <i data-qa-left="${b.gid}">${mmss(qLeft(b.gid))}</i></em>`:b.win?`<em class="qa-amt win">+${money(b.win)}</em>`:`<em class="qa-amt lose">−${money(b.amt)}</em>`;
-  return `<article class="qa-bt${wait?' pend':''}" ${b.draw?`data-qa-draw="${b.gid}:${b.draw}"`:''} tabindex="0">
-    <div class="qa-bt-h">${qfGameTag(b.gid)}<span class="qa-meta">${qfTime(b.dt||b.t).slice(0,5)}${b.n?` · №${b.n}`:''}</span></div>
-    <div class="qa-bt-b"><span class="qa-bt-p">${qfChip(b.sel,lose?'off':'')}${lose?`<i class="qa-arr">→ выпало</i>${qfChip(b.out)}`:''}<small>${money(b.amt)}</small></span>${res}</div>
+  const wait=b.status==='wait';
+  const head=`<div class="qa-c-h"><span class="qa-c-t">${qfTime(b.dt||b.t)}${b.n?`<small>№${b.n}</small>`:''}</span>${wait?`<span class="qa-chip wait">Тираж через <i data-qa-left="${b.gid}">${mmss(qLeft(b.gid))}</i></span>`:qfChip(b.out)}</div>`;
+  const amt=wait?`<em class="qa-amt wait">Ставка ${money(b.amt)}</em>`:b.win?`<em class="qa-amt win"><small>ставка ${money(b.amt)}</small>+${money(b.win)}</em>`:`<em class="qa-amt lose">−${money(b.amt)}</em>`;
+  return `<article class="qa-c${wait?' pend':''}" ${b.draw?`data-qa-draw="${b.gid}:${b.draw}"`:''} tabindex="0">
+    ${head}
+    <div class="qa-c-b">${qfGameTag(b.gid)}<div class="qa-c-r"><span class="qa-c-pick">Твой выбор ${qfChip(b.sel,'out')}</span>${amt}</div></div>
   </article>`;
 }
 function qfDrawRow(d){
   const mine=QFA.bets.find(b=>b.draw===d.id&&b.gid===d.gid);
-  return `<article class="qa-ln${mine?' mine':''}" data-qa-draw="${d.gid}:${d.id}" tabindex="0">
-    <span class="qa-ln-t">${qfTime(d.t).slice(0,5)}<small>№${d.n}</small></span>
-    ${mine?`<span class="qa-ln-m ${mine.status}">${mine.status==='win'?'+'+money(mine.win):mine.status==='lose'?'−'+money(mine.amt):'ставка'}</span>`:'<span></span>'}
-    ${qfChip(d.out)}
+  return `<article class="qa-c ln${mine?' mine':''}" data-qa-draw="${d.gid}:${d.id}" tabindex="0">
+    <div class="qa-c-h"><span class="qa-c-t">${qfTime(d.t)}<small>№${d.n}</small>${mine?`<i class="qa-c-my ${mine.status}">${mine.status==='win'?'+'+money(mine.win):mine.status==='lose'?'−'+money(mine.amt):'твоя ставка'}</i>`:''}</span>${qfChip(d.out)}</div>
   </article>`;
 }
 const qfGroup=(arr,t,fn)=>{let last='',out='';for(const x of arr){const dd=qfDay(t(x));if(dd!==last){out+=`<h5 class="qa-dh2">${dd}</h5>`;last=dd}out+=fn(x)}return out};
