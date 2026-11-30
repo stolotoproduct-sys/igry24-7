@@ -5014,6 +5014,41 @@ html.desk #game[data-g="pk2"] .p2-dk{padding-top:24px}
 .p2-sbody{overflow:auto;min-height:0;scrollbar-width:thin;border-radius:16px}
 .p2-sbody .p2-info,.p2-sbody .p2-pg{padding-top:0}
 .p2-main{min-width:0}
+/* архив быстрых игр: лёгкие строки, единые слова исходов */
+.qa-lot{display:flex;align-items:center;gap:8px;flex:1;min-width:0;margin-left:6px}
+.qa-lot img{width:28px;height:28px;flex:none}
+.qa-lot span{display:flex;flex-direction:column;min-width:0}
+.qa-lot b{font-size:15px;line-height:18px;font-weight:800;color:#fff}
+.qa-lot small{font-size:11.5px;line-height:14px;color:#9aa3b8}
+.qa-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:700;white-space:nowrap;flex:none}
+.qa-chip.c0{background:#2f6fe033;color:#8ab8ff;box-shadow:inset 0 0 0 1px #5b9bff55}
+.qa-chip.c1{background:#ffffff14;color:#d6d0e4;box-shadow:inset 0 0 0 1px #ffffff26}
+.qa-chip.c2{background:#ff7a4533;color:#ffad85;box-shadow:inset 0 0 0 1px #ff8a5c55}
+.qa-chip.off{opacity:.5}
+.qa-dh2{margin:10px 2px 2px;font-size:12px;line-height:16px;font-weight:700;color:#9aa3b8;text-transform:uppercase;letter-spacing:.4px}
+.qa-dh2:first-child{margin-top:0}
+.qa-ln{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:12px;background:#ffffff08;cursor:pointer;flex:none}
+.qa-ln:hover{background:#ffffff10}
+.qa-ln.mine{background:#f5c84a12;box-shadow:inset 0 0 0 1px #f5c84a40}
+.qa-ln-t{display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:700;color:#fff}
+.qa-ln-t small{font-size:12px;font-weight:500;color:#9aa3b8}
+.qa-ln-m{justify-self:end;font-size:12.5px;font-weight:700;color:#9aa3b8}
+.qa-ln-m.win{color:#5fd08a}.qa-ln-m.lose{color:#9aa3b8}.qa-ln-m.wait{color:#f5c84a}
+.qa-bt{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:#ffffff08;cursor:pointer;flex:none}
+.qa-bt:hover{background:#ffffff10}
+.qa-bt.pend{box-shadow:inset 0 0 0 1px #f5c84a40}
+.qa-bt-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qa-bt-h .qa-meta{font-size:12px;color:#9aa3b8}
+.qa-bt-b{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qa-bt-p{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.qa-bt-p small{font-size:12.5px;color:#9aa3b8;margin-left:2px}
+.qa-arr{font-style:normal;font-size:12px;color:#9aa3b8}
+.qa-amt{font-style:normal;font-size:15px;font-weight:800;white-space:nowrap}
+.qa-amt.win{color:#5fd08a}.qa-amt.lose{color:#9aa3b8}.qa-amt.wait{font-size:12.5px;font-weight:700;color:#f5c84a}
+.qa-res{display:flex;align-items:center;gap:8px}
+.qa .qa-flt2{width:auto;height:30px;margin:10px 0 0;padding:0 12px;align-self:flex-start;border-radius:15px;font-size:12.5px;font-weight:700;color:#c9cfdc;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1f}
+.qa .qa-flt2.on{color:#1a1206;background:#f5c84a;box-shadow:none}
+.qa-mine span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -8990,6 +9025,10 @@ const QF_META={
 };
 const QF_CUP='<svg class="qf-cupi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" fill="#f8c65c"/><path d="M7 6H3v3a4 4 0 0 0 5 4m9-7h4v3a4 4 0 0 1-5 4" stroke="#f8c65c" stroke-width="2" fill="none"/><path d="M12 15v4m-4 2h8" stroke="#f8c65c" stroke-width="2" stroke-linecap="round"/></svg>';
 const qfCups=win=>Math.max(1,Math.round(win/10));
+/* все быстрые игры — визуализация одной лотереи: исход тиража всегда называем одинаково */
+const QF_LOT=['Чётные','Поровну','Нечётные'];
+const QF_LOT_IMG='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTg4LjU2IDIyLjIyQzk0Ljg0IDMyLjM1IDk2LjE2IDQxLjQgOTUuOTggNDYuMTNDOTUuMDkgNzAuMzEgNzQuNDEgOTIuNDggNDkuNzggOTUuNjNDNDMuNjUgOTYuNDEgMzcuODQgOTUuOTQgMzIuNTkgOTQuNDFDMjYuODUgOTIuNzUgMTkuNDkgODcuNjkgMTMuMSA4MC4zMkw4OC41NSAyMi4yMVoiIGZpbGw9IiNCQjFGODMiLz48cGF0aCBkPSJNNTAuMjMgNC4zN0M3NC44NiAxLjIzIDk0LjEgMTguMjggOTMuMjEgNDIuNDZDOTIuMzIgNjYuNjUgNzEuNjMgODguODIgNDcgOTEuOTZDMjIuMzggOTUuMTEgMy4xNCA3OC4wNiA0LjAzIDUzLjg3QzQuOTIgMjkuNjkgMjUuNjEgNy41MiA1MC4yMyA0LjM3WiIgZmlsbD0iI0U4NDE4RiIvPjxjbGlwUGF0aCBpZD0icnBjIj48cGF0aCBkPSJNNTAuMjMgNC4zN0M3NC44NiAxLjIzIDk0LjEgMTguMjggOTMuMjEgNDIuNDZDOTIuMzIgNjYuNjUgNzEuNjMgODguODIgNDcgOTEuOTZDMjIuMzggOTUuMTEgMy4xNCA3OC4wNiA0LjAzIDUzLjg3QzQuOTIgMjkuNjkgMjUuNjEgNy41MiA1MC4yMyA0LjM3WiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3JwYykiIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Ik05MS44OCAzMC4xNEM3OS41NCAzMS41NiA3OC41OSAyNy40MSA3Ny41MiAyNS40Qzc2LjY0IDIzLjc0IDc1LjkxIDIxLjIyIDgxLjE5IDEyLjkzTDg0LjM5IDEyLjE1TDk2LjA1IDIzLjc2WiIvPjxwYXRoIGQ9Ik04MC45NiA3Mi44NkM3Ny4yMyA2Ny44MiA3NC4zIDYzLjk3IDc3LjQ5IDU3LjEyQzgwLjYyIDUwLjM3IDg4LjYyIDQ5LjcgOTIuNDkgNDguOTlMOTkuMzIgNTEuMTZMODcuNzMgODEuNTJaIi8+PHBhdGggZD0iTTQwLjE5IDkyLjMyQzQxLjQxIDg5LjE1IDQ0LjAzIDgyLjEzIDQ5Ljc4IDgwLjI0QzU3LjU1IDc3LjY4IDU5LjY3IDgyLjA1IDY0LjE0IDg2LjQ1QzY0LjE0IDg2LjQ1IDcwLjA4IDkxLjI2IDcwLjE5IDkyLjMzQzcwLjMgOTMuMzkgNDIuMzYgOTkuODkgNDIuMzYgOTkuODlaIi8+PHBhdGggZD0iTTguODYgNzQuNThDMTUuODEgNzEuMTEgMTkuNDEgNzEuNTIgMjIuNDggNzQuOTRDMjUuNTUgNzguMzcgMjMuNTIgODMuNTkgMjIuODEgODcuOTlMMjIuMTMgOTQuMDdDMjIuMTMgOTQuMDcgNC4wMSA3Ni45NiAzLjk1IDc2Ljk2WiIvPjxwYXRoIGQ9Ik03LjA3IDM4LjY5QzExLjQ1IDQxLjE4IDE0LjIxIDQyLjUyIDEzLjA2IDQ4LjVDMTEuOTEgNTQuNDkgNy40NyA1Ni41NyA0LjA1IDU5TC0uMDMgNTlMMS4xOCAzOC42OVoiLz48cGF0aCBkPSJNMzIuMTYgMTAuMTlDMzIuMDIgMTQuMjIgMzIuNjYgMTcuNzYgMjguNDIgMjEuODZDMjMuNTYgMjYuNTQgMTguOTkgMjQuNzggMTUuNTQgMjQuMTFDMTUuNTQgMjQuMTEgMTAuMTEgMjEuODYgMTAuNzEgMjEuMjlDMTEuMzMgMjAuNzIgMjIuMDggMTAuNTEgMjIuMDggMTAuNTFMMzIuMTYgNi45M1oiLz48cGF0aCBkPSJNNjYuOSA1LjMxQzYyLjg0IDEwLjA2IDYwLjA0IDEyLjMxIDU0Ljg4IDEyLjE1QzQ5LjczIDExLjk5IDQ4Ljg1IDkuMTQgNDcuNzEgNC42MUM0Ny43MSA0LjYxIDQ4LjgxLTEuMzMgNDkuODItMS4zN0M1MC44My0xLjQyIDcyLjQ4LjggNzIuNDguOFoiLz48L2c+PHBhdGggZD0iTTQ3LjIzIDE4Ljc3QzYyLjQ0IDE2LjgzIDc0LjMxIDI3LjM2IDczLjc2IDQyLjI5QzczLjIxIDU3LjIzIDYwLjQzIDcwLjkgNDUuMjQgNzIuODVDMzAuMDMgNzQuNzkgMTguMTUgNjQuMjYgMTguNzEgNDkuMzNDMTkuMjYgMzQuMzkgMzIuMDQgMjAuNzIgNDcuMjMgMTguNzdaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTQ2Ljk1IDIwLjNDNjEuMTcgMTguNDggNzIuMjggMjguMzQgNzEuNzcgNDIuM0M3MS4yNSA1Ni4yOCA1OS4zIDY5LjA4IDQ1LjA3IDcwLjg5QzMwLjg0IDcyLjcxIDE5Ljc0IDYyLjg2IDIwLjI1IDQ4Ljg5QzIwLjc3IDM0LjkyIDMyLjcyIDIyLjExIDQ2Ljk0IDIwLjNaIiBmaWxsPSIjRTg0MThGIi8+PHBhdGggZD0iTTQ2LjczIDIzLjAxQzU5LjM3IDIxLjM5IDY5LjI0IDMwLjE0IDY4Ljc4IDQyLjU1QzY4LjMyIDU0Ljk2IDU3LjcxIDY2LjM0IDQ1LjA3IDY3Ljk1QzMyLjQzIDY5LjU2IDIyLjU2IDYwLjgyIDIzLjAyIDQ4LjQxQzIzLjQ4IDM2IDM0LjA5IDI0LjYyIDQ2LjcyIDIzLjAxWiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTU4Ljc4IDM2Ljk3QzU4LjU5IDM1LjY2IDU4LjA0IDM0LjUzIDU3LjE2IDMzLjU5QzU2LjIzIDMyLjYgNTUuMDEgMzEuOSA1My40NCAzMS40NEM1Mi41NCAzMS4xNyA1MS41NiAzMS4wMSA1MC40NiAzMC45NUM0OS43NSAzMC44OSA0MC40NyAzMC4wNSA0MC4zMiAzMC4wNUM0MC4xNiAzMC4wNSA0MC4wMyAzMC4wOCAzOS45IDMwLjE0QzM5LjUxIDMwLjMgMzkuMjYgMzAuNjEgMzkuMDYgMzEuMjFDMzguNjggMzIuNCAzMS4xNyA1NS45NSAzMS4xNyA1NS45NUMzMS4xMyA1Ni4wNiAzMS4xMSA1Ni4xNiAzMS4xIDU2LjI1QzMxLjA1IDU2Ljc0IDMxLjIxIDU2LjkzIDMxLjcyIDU3LjAxQzMxLjcyIDU3LjAxIDM0LjU5IDU3LjQ3IDM1Ljc4IDU3LjY2QzM1Ljg4IDU3LjY3IDM1Ljk3IDU3LjY4IDM2LjA3IDU3LjY4QzM2LjU0IDU3LjY4IDM2Ljg0IDU3LjQ2IDM3LjA3IDU2Ljk1QzM3LjEzIDU2Ljc2IDM5LjIyIDUwLjAzIDM5LjIyIDUwLjAzQzM5LjQyIDQ5LjQ0IDM5Ljk5IDQ4LjggNDAuOCA0OC44QzQwLjg5IDQ4LjggNDMuNjIgNDkuMTcgNDQuMiA0OS4yNEM0NC45MSA0OS4zNSA0NS4zOSA0OS44NiA0NS41IDUwLjYxQzQ1LjUyIDUwLjc4IDQ2LjU4IDU3LjQxIDQ2Ljc2IDU4LjM5QzQ2Ljg5IDU5LjA3IDQ3LjE2IDU5LjQgNDcuNjggNTkuNDlDNDcuNzggNTkuNTEgNTIuNTQgNjAuMjkgNTIuNjMgNjAuMjlDNTIuOTggNjAuMjkgNTMuMTggNjAuMTUgNTMuMjcgNTkuODhDNTMuMzEgNTkuNjkgNTMuMzMgNTkuNDggNTMuMzEgNTkuMzJDNTMuMjQgNTguNzkgNTEuODkgNTAuNDYgNTEuNzMgNDkuNkM1MS42NCA0OS4wMSA1MS45IDQ4LjQ2IDUyLjQxIDQ4LjJDNTIuNTMgNDguMTQgNTIuODggNDcuOTggNTIuOTYgNDcuOTNDNTQuODMgNDcuMDIgNTYuMjEgNDUuODYgNTcuMiA0NC4zNUM1OC4yNyA0Mi43MiA1OC44MiA0MC43OSA1OC45MSAzOC4zMUM1OC45MSAzOC4zMSA1OC45MSAzNy41NiA1OC43OCAzNi45OFpNNTIuNTMgMzkuNzFDNTIuNDQgNDAuOTQgNTIuMDEgNDIuMDcgNTEuMiA0My4wM0M1MC42MSA0My43NiA0OS44IDQ0LjI0IDQ4Ljc4IDQ0LjQ0QzQ4LjQ1IDQ0LjUyIDQ3LjY4IDQ0LjY0IDQ3LjI0IDQ0LjYyQzQ3LjI0IDQ0LjYyIDQzLjE0IDQ0LjE0IDQyLjcyIDQ0LjExQzQyLjI3IDQ0LjA2IDQxLjkgNDMuODcgNDEuNyA0My41NkM0MS41IDQzLjI2IDQxLjQ1IDQyLjg3IDQxLjU3IDQyLjQ1QzQxLjU3IDQyLjQ1IDQyLjk2IDM3Ljk1IDQzLjI4IDM2LjkxQzQzLjQ3IDM2LjI5IDQ0LjExIDM1LjY3IDQ0Ljk0IDM1LjY3QzQ1LjAxIDM1LjY3IDQ4LjE5IDM2IDQ4Ljc4IDM2LjA3QzQ5LjYxIDM2LjE3IDUwLjgxIDM2LjQxIDUxLjcxIDM3LjM5QzUyLjI5IDM4LjAzIDUyLjU2IDM4LjggNTIuNTIgMzkuNzJaIiBmaWxsPSIjRTg0MThGIi8+PC9zdmc+';
+const qfChip=(i,cls='')=>`<span class="qa-chip c${i}${cls?' '+cls:''}">${QF_LOT[i]}</span>`;
 const QFA={draws:{},bets:[],n:{},last:{},seq:0,subs:new Set()};
 const qfNotify=()=>QFA.subs.forEach(f=>f());
 
@@ -9076,37 +9115,34 @@ function qfPills(gid,out,sel){
 }
 function qfGameTag(gid){const g=GAMES[gid];return `<span class="qa-g"><img src="${IMG[g.img]}" alt=""><b>${g.t||g.n}</b></span>`}
 function qfBetCard(b){
-  const g=GAMES[b.gid],wait=b.status==='wait';
-  const st=wait?`<em class="st wait">Ждём тираж · <i data-qa-left="${b.gid}">${mmss(qLeft(b.gid))}</i></em>`:b.status==='win'?'<em class="st win">Победа</em>':'<em class="st lose">Проигрыш</em>';
-  return `<article class="qa-card${wait?' pend':''}" style="--pc:${g.c}" ${b.draw?`data-qa-draw="${b.gid}:${b.draw}"`:''} tabindex="0">
-    <header>${qfGameTag(b.gid)}<span class="qa-meta"><u>${qfTime(b.dt||b.t)}</u>${b.n?`<u>№${b.n}</u>`:''}</span></header>
-    ${wait?`<div class="qa-pills">${QF_META[b.gid].opts.map((o,i)=>`<span class="${i===b.sel?'me':''}">${o}</span>`).join('')}</div>`:qfPills(b.gid,b.out,b.sel)}
-    <footer><span class="qa-sum">Ставка: ${money(b.amt)}${b.win?` <i>→</i> <b>${money(b.win)}</b>`:''}${b.cups?`<small>+${b.cups} ${QF_CUP}</small>`:''}</span>${st}</footer>
-    ${wait?'':`<span class="qa-day">${qfDay(b.dt||b.t)}</span>`}
+  const wait=b.status==='wait',lose=b.status==='lose';
+  const res=wait?`<em class="qa-amt wait">Тираж через <i data-qa-left="${b.gid}">${mmss(qLeft(b.gid))}</i></em>`:b.win?`<em class="qa-amt win">+${money(b.win)}</em>`:`<em class="qa-amt lose">−${money(b.amt)}</em>`;
+  return `<article class="qa-bt${wait?' pend':''}" ${b.draw?`data-qa-draw="${b.gid}:${b.draw}"`:''} tabindex="0">
+    <div class="qa-bt-h">${qfGameTag(b.gid)}<span class="qa-meta">${qfTime(b.dt||b.t).slice(0,5)}${b.n?` · №${b.n}`:''}</span></div>
+    <div class="qa-bt-b"><span class="qa-bt-p">${qfChip(b.sel,lose?'off':'')}${lose?`<i class="qa-arr">→ выпало</i>${qfChip(b.out)}`:''}<small>${money(b.amt)}</small></span>${res}</div>
   </article>`;
 }
-function qfDrawRow(d,all){
+function qfDrawRow(d){
   const mine=QFA.bets.find(b=>b.draw===d.id&&b.gid===d.gid);
-  return `<article class="qa-row${mine?' mine':''}" style="--pc:${GAMES[d.gid].c}" data-qa-draw="${d.gid}:${d.id}" tabindex="0">
-    <header>${all?qfGameTag(d.gid):'<span></span>'}<span class="qa-meta">${mine?`<i class="qa-my" title="Здесь ваша ставка">${mine.status==='win'?'✓':'•'}</i>`:''}<u>${qfTime(d.t)}</u><u>№${d.n}</u></span></header>
-    ${qfPills(d.gid,d.out,mine?mine.sel:-1)}
+  return `<article class="qa-ln${mine?' mine':''}" data-qa-draw="${d.gid}:${d.id}" tabindex="0">
+    <span class="qa-ln-t">${qfTime(d.t).slice(0,5)}<small>№${d.n}</small></span>
+    ${mine?`<span class="qa-ln-m ${mine.status}">${mine.status==='win'?'+'+money(mine.win):mine.status==='lose'?'−'+money(mine.amt):'ставка'}</span>`:'<span></span>'}
+    ${qfChip(d.out)}
   </article>`;
 }
+const qfGroup=(arr,t,fn)=>{let last='',out='';for(const x of arr){const dd=qfDay(t(x));if(dd!==last){out+=`<h5 class="qa-dh2">${dd}</h5>`;last=dd}out+=fn(x)}return out};
 function qfRender(){
-  if(!QFV)return;const el=QFV.el,f=QFV.game,all=f==='all';
-  $('.qa-f b',el).textContent=all?'Все игры':(GAMES[f].t||GAMES[f].n);
+  if(!QFV)return;const el=QFV.el;
   $$('.qa-seg button',el).forEach(b=>b.classList.toggle('on',b.dataset.v===QFV.tab));
-  $('.qa-flt',el).hidden=QFV.tab!=='draws';$('.qa-flt',el).classList.toggle('on',QFV.onlyMine);
+  $('.qa-flt',el).hidden=QFV.tab!=='draws';$('.qa-flt',el).classList.toggle('on',QFV.onlyMine);$('.qa-flt',el).setAttribute('aria-pressed',QFV.onlyMine);
   const list=$('.qa-list',el);
   if(QFV.tab==='mine'){
-    const bets=QFA.bets.filter(b=>all||b.gid===f);
-    const sum=bets.filter(b=>b.status!=='wait'),won=sum.reduce((a,b)=>a+(b.win||0),0),cups=sum.reduce((a,b)=>a+(b.cups||0),0);
-    list.innerHTML=bets.length?`<div class="qa-tot"><div><small>Ставок</small><b>${bets.length}</b></div><div><small>Выиграно</small><b>${money(won)}</b></div><div><small>Кубков</small><b>${cups} ${QF_CUP}</b></div></div>`+bets.map(qfBetCard).join('')
-      :'<p class="qa-empty">Здесь появятся ваши ставки в этой игре.</p>';
+    const bets=QFA.bets;
+    list.innerHTML=bets.length?qfGroup(bets,b=>b.dt||b.t,qfBetCard):'<p class="qa-empty">Здесь появятся твои ставки во всех быстрых играх.</p>';
   }else{
-    let ds=(all?QF_GAMES.flatMap(g=>QFA.draws[g]||[]):(QFA.draws[f]||[])).slice().sort((a,b)=>b.t-a.t);
+    let ds=(QFA.draws[QFV.gid]||[]).slice().sort((a,b)=>b.t-a.t);
     if(QFV.onlyMine)ds=ds.filter(d=>QFA.bets.some(b=>b.draw===d.id&&b.gid===d.gid));
-    list.innerHTML=ds.length?ds.slice(0,60).map(d=>qfDrawRow(d,all)).join(''):'<p class="qa-empty">Тиражей с вашими ставками пока нет.</p>';
+    list.innerHTML=ds.length?qfGroup(ds.slice(0,60),d=>d.t,qfDrawRow):'<p class="qa-empty">Тиражей с твоими ставками пока нет.</p>';
   }
   $$('[data-qa-draw]',list).forEach(c=>c.onclick=()=>{const [g,id]=c.dataset.qaDraw.split(':');qfDrawSheet(g,+id)});
 }
@@ -9114,14 +9150,13 @@ function qfDrawSheet(gid,id){
   const d=(QFA.draws[gid]||[]).find(x=>x.id===id);if(!d||!QFV)return;
   const s=d.stats,mine=QFA.bets.find(b=>b.draw===d.id&&b.gid===gid),M=QF_META[gid];
   QFV.sheet(`Тираж № ${d.n}`,`<div class="qa-sh"><div class="qa-dt" style="--pc:${GAMES[gid].c}">
-     <div class="qa-dh">${qfGameTag(gid)}<span>${qfTime(d.t)} · ${qfDate(d.t)}</span></div>
-     ${qfPills(gid,d.out,mine?mine.sel:-1)}
-     <p class="qa-res">${M.names[d.out]}</p>
-     ${mine?`<div class="qa-mine ${mine.status}"><span>Ваша ставка: <b>${M.opts[mine.sel]}</b> · ${money(mine.amt)}</span><b>${mine.win?'+'+money(mine.win)+' и +'+mine.cups+' '+QF_CUP:'Проигрыш'}</b></div>`:''}
+     <div class="qa-dh"><span class="qa-g"><img src="${QF_LOT_IMG}" alt=""><b>Рапидо</b></span><span>${qfTime(d.t)} · ${qfDate(d.t)}</span></div>
+     <p class="qa-res">Выпало: ${qfChip(d.out)}</p>
+     ${mine?`<div class="qa-mine ${mine.status}"><span>Твоя ставка в «${GAMES[gid].t||GAMES[gid].n}»: ${qfChip(mine.sel)} · ${money(mine.amt)}</span><b>${mine.win?'+'+money(mine.win):'−'+money(mine.amt)}</b></div>`:''}
    </div>
    <h4 class="qa-h">Итоги розыгрыша</h4>
    <table class="qa-tb"><thead><tr><th>Угадано</th><th>Выигрышных<br>ставок</th><th>Выигрыш, ₽</th></tr></thead>
-    <tbody>${M.opts.map((o,i)=>`<tr class="${i===d.out?'w':''}"><td>${o}</td><td>${s.win[i].toLocaleString('ru-RU')}</td><td>${s.sum[i].toLocaleString('ru-RU')}</td></tr>`).join('')}</tbody></table>
+    <tbody>${QF_LOT.map((o,i)=>`<tr class="${i===d.out?'w':''}"><td>${o}</td><td>${s.win[i].toLocaleString('ru-RU')}</td><td>${s.sum[i].toLocaleString('ru-RU')}</td></tr>`).join('')}</tbody></table>
    <h4 class="qa-h">Статистика тиража</h4>
    <div class="qa-st"><div><i>🎟</i><span>Количество купленных билетов<b>${s.tickets.toLocaleString('ru-RU')}</b></span></div>
     <div><i>#</i><span>Количество комбинаций<b>${s.combos.toLocaleString('ru-RU')}</b></span></div>
@@ -9133,20 +9168,16 @@ function qfArchShow(gid,onBack){
   const gs=$('#game'),body=$('#gBody'),sheet=makeSheet();
   const el=h(`<section class="qa" aria-label="Архив">
     <div class="qa-top"><button class="qa-back" aria-label="Назад к игре">${QF_IC.l}</button>
-      <div class="qa-fw"><button class="qa-f" aria-haspopup="true"><b></b><i>${QF_IC.chev}</i></button><div class="qa-fm" hidden></div></div></div>
+      <div class="qa-lot"><img src="${QF_LOT_IMG}" alt=""><span><b>Рапидо</b><small>Все быстрые игры — один тираж</small></span></div></div>
     <div class="qa-seg" role="tablist"><button data-v="draws" role="tab">Архив тиражей</button><button data-v="mine" role="tab">Мои исходы</button></div>
-    <button class="qa-flt" aria-label="Только тиражи с моими ставками" title="Только тиражи с моими ставками"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg></button>
+    <button class="qa-flt qa-flt2" aria-pressed="false">Только с моими ставками</button>
     <div class="qa-list"></div></section>`);
   gs.insertBefore(el,$('.qf-tabs',gs));body.style.display='none';
   QFV={el,gid,game:'all',tab:'mine',onlyMine:false,sheet,onBack};
   $('.qa-back',el).onclick=()=>{qfArchClose();onBack&&onBack()};
   $$('.qa-seg button',el).forEach(b=>b.onclick=()=>{QFV.tab=b.dataset.v;qfRender();$('.qa-list',el).scrollTop=0});
   $('.qa-flt',el).onclick=()=>{QFV.onlyMine=!QFV.onlyMine;qfRender()};
-  const fm=$('.qa-fm',el);
-  $('.qa-f',el).onclick=e=>{e.stopPropagation();if(!fm.hidden){fm.hidden=true;return}
-    fm.innerHTML=['all',...QF_GAMES].map(id=>`<button data-g="${id}" class="${QFV.game===id?'on':''}">${id==='all'?'<span class="ic">★</span>Все игры':`<img src="${IMG[GAMES[id].img]}" alt="">${GAMES[id].t||GAMES[id].n}`}</button>`).join('');fm.hidden=false;
-    $$('button',fm).forEach(b=>b.onclick=()=>{QFV.game=b.dataset.g;fm.hidden=true;qfRender()})};
-  QFV.out=e=>{if(!$('.qa-fw',el).contains(e.target))fm.hidden=true};document.addEventListener('click',QFV.out);
+  QFV.out=()=>{};
   QFV.sub=()=>qfRender();QFA.subs.add(QFV.sub);
   QFV.tm=setInterval(()=>$$('[data-qa-left]',el).forEach(e=>e.textContent=mmss(qLeft(e.dataset.qaLeft))),250);
   qfRender();
