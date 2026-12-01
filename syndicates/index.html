@@ -451,12 +451,14 @@ body{font-family:var(--ft);background:#0f0f0f}
 .rwin{font-family:var(--fd);font-size:40px;animation:pop .4s}.rwin.dim{opacity:.4;animation:none}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
 .rdots{display:flex;gap:6px}.rdots button{width:8px;height:8px;border-radius:999px;background:#444;transition:width .25s,background .25s}.rdots button.on{width:22px;background:#fff}
-.panel{display:none!important}
 .pava{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6a64,#F2312B 60%,#a5150f);display:grid;place-items:center;color:#fff}
 .pava svg{width:24px;height:24px}
 .pset{display:flex;align-items:center;justify-content:center;gap:4px;margin:16px auto 8px;font-size:12px;color:rgba(255,255,255,.45)}
 .pset .chv svg{width:12px;height:12px}
 .pjump{display:flex;justify-content:space-between;padding:10px 2px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}
+.mobonly{display:none!important}
+@media (max-width:700px){.mobonly{display:flex!important}}
+.panel .pk{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -764,12 +766,7 @@ SCREENS.home = () => `<div class="screen">
       <div class="card col gap12 wallet">
         <div class="row"><div class="col"><span class="xs mut">Баланс</span><span class="h2">${rub(BALANCE)}</span></div><button class="chip" data-a="topup" data-need="0" data-from="wallet">пополнить ${I.plus}</button></div>
         ${S.walletOpen?`<div class="col"><span class="xs mut">В синдикатах</span><b class="small">${rub(S.my.reduce((a,m)=>a+m.contrib,0))}</b></div>
-        <div class="col" style="width:100%;text-align:left;gap:8px">
-          <span class="row"><span class="xs mut">Идентификация</span><b class="small" style="color:${S.fullKyc?'#fff':'#FFC83D'}">${S.fullKyc?'Полная':'Упрощённая'}</b></span>
-          <span class="row"><span class="xs mut">Лимит на операции: <b style="color:#fff;font-weight:500">${fmt(LIMIT_TOTAL)} ₽</b> в месяц</span><span class="info" style="margin-left:0" data-a="info" data-k="h.oplim">i</span></span>
-          <div class="limbar"><i style="width:${LIMIT_LEFT/LIMIT_TOTAL*100}%"></i><span>Осталось ${rub(LIMIT_LEFT)}</span></div>
-          ${S.fullKyc?'':'<button class="limup" data-a="kycw">Увеличить лимит</button>'}
-        </div>`:''}
+        `:''}
         <button class="row" style="justify-content:center;gap:6px;color:var(--mut);font-size:12px;font-weight:600;margin:-4px 0 -6px" data-a="walletTog" aria-label="${S.walletOpen?'Скрыть детали':'Показать детали'}">${S.walletOpen?'Скрыть':'Подробнее'}<span style="display:inline-flex;${S.walletOpen?'transform:rotate(180deg)':''}">${I.chev}</span></button>
       </div>
     </div>
@@ -1213,8 +1210,8 @@ function sheetHTML(){
         <div class="limbar"><i style="width:${LIMIT_LEFT/LIMIT_TOTAL*100}%"></i><span>Осталось ${rub(LIMIT_LEFT)}</span></div>
         ${S.fullKyc?'':'<button class="limup" data-a="kycw">Увеличить лимит</button>'}
       </div>
-      <button class="pset" data-a="protoTog" aria-expanded="${po?'true':'false'}">Настройки прототипа <span class="chv ${po?'up':''}">${I.chev}</span></button>
-      ${po?`<div class="col gap8" style="background:#1a1a1a;border-radius:16px;padding:12px">
+      <button class="pset mobonly" data-a="protoTog" aria-expanded="${po?'true':'false'}">Настройки прототипа <span class="chv ${po?'up':''}">${I.chev}</span></button>
+      ${po?`<div class="col gap8 mobonly" style="background:#1a1a1a;border-radius:16px;padding:12px">
         ${toggleRow('fullKyc','Полная идентификация',S.fullKyc,false)}
         <span class="xs mut" style="margin:-6px 0 4px">Лимит 5 000 000 ₽, подсказки новичкам скрываются.</span>
         <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('rules','Правила')}</div>
@@ -1484,28 +1481,29 @@ function renderPanel(){
   let st='';
   if(S.screen==='create'&&S.c){const s=strategy(S.c); st=`<div class="st"><b>Стратегия ${s}</b> — ${STRAT[s].name}, ${STRAT[s].sub.toLowerCase()}.<br>${STRAT[s].rule}</div>`}
   p.innerHTML=`<h3>Синдикаты · прототип</h3>
-  <p>Серый вайрфрейм 360×812. Всё кликается, оплаты нет — после «Оплатить» сразу экран успеха.</p>
+  <p>Мобильный экран 360×812. Всё кликается, реальных оплат нет.</p>
   <div class="jl">
-    <button data-j="onb">1. Онбординг</button>
-    <button data-j="agree">2. Соглашение</button>
-    <button data-j="home">3. Каталог</button>
-    <button data-j="join">4. Карточка + вступление</button>
-    <button data-j="create">5. Создание</button>
-    <button data-j="my">6. Мои синдикаты</button>
-    <button data-j="kyc">7. Лимиты / KYC</button>
-    <button data-j="rules">8. Правила</button>
-    <button data-j="arch">9. Мои + архив</button>
-    <button data-j="reset">↺ Сбросить всё</button>
-  </div>${st}
-  <p class="mt12" style="font-size:12px">Стратегии в создании:<br>«Развёрнутая» → 1<br>«Классическая» → 2<br>+ «Играть на собранную сумму, если всю не соберём» → 3</p>`;
+    <button data-j="home">Каталог</button>
+    <button data-j="join">Карточка + вступление</button>
+    <button data-j="create">Создание</button>
+    <button data-j="my">Мои синдикаты</button>
+    <button data-j="profile">Профиль и лимиты</button>
+    <button data-j="kyc">Лимиты / KYC</button>
+    <button data-j="rules">Правила</button>
+  </div>
+  <label class="pk"><input type="checkbox" ${S.fullKyc?'checked':''} data-j="kycTog"> Полная идентификация</label>
+  <div class="jl"><button data-j="banners">Вернуть баннеры</button><button data-j="reset">↺ Сбросить всё</button></div>${st}`;
 }
 document.getElementById('panel').addEventListener('click',e=>{
   const b=e.target.closest('[data-j]'); if(!b)return; const j=b.dataset.j;
-  if(j==='reset'){setKyc(false);Object.assign(S,{hideOnb:false,hideLim:false,walletOpen:false,screen:'onb',onbStep:0,agree1:false,agree2:false,sheet:null,c:null,j:null,my:[],returnHome:false}); SYN[0].got=2000; render(); return;}
-  if(j==='onb'){S.onbStep=0;S.returnHome=false;return go('onb')}
-  if(j==='join'){go('home'); S.j={id:315,amount:'',quitSP:false,quitPF:false,infoOpen:{}}; S.sheet={t:'syn'}; render(); return;}
+  if(j==='kycTog'){setKyc(!S.fullKyc); render(); return;}
+  if(j==='banners'){S.hideOnb=false;S.hideLim=false;render();return;}
+  if(j==='profile'){go('home'); S.sheet={t:'proto'}; render(); return;}
+  if(j==='reset'){setKyc(false);Object.assign(S,{hideOnb:false,hideLim:false,walletOpen:false,screen:'home',sheet:null,c:null,j:null,my:[],returnHome:true}); SYN[0].got=2000; render(); return;}
+  if(j==='join'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',quitSP:false,quitPF:false,infoOpen:{}}; S.sheet={t:'syn'}; render(); return;}
   if(j==='create'){if(!S.c)S.c=newCreate(); return go('create')}
-  if(j==='arch'){return go('my')}
+  if(j==='rules'){S.rulesFrom={screen:S.screen}; S.sheet=null; return go('rules')}
+  S.sheet=null;
   go(j);
 });
 
