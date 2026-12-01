@@ -581,7 +581,7 @@ function newCreate(){
   return {access:'public', lot:'4x20', draw:firstDraw(lot), quitSP:false, quitPF:false,
     mode:'numbers', // numbers | pack
     tickets:[emptyTicket(lot)],
-    allLimit:false, keep:false, count:1, custom:false, sumInput:String(lot.price), gen:0, generated:true,
+    allLimit:false, keep:true, count:1, custom:false, sumInput:String(lot.price), gen:0, generated:true,
     contrib:'', infoOpen:{} };
 }
 function emptyTicket(lot){return {sel:lot.fields.map(()=>[]), ext:0}}
@@ -1174,7 +1174,7 @@ const RULES=[
   ['Выплаты','Выигрыш зачисляется в кошелёк после тиража по вашей доле. Историю синдикатов и выплат видно в «Мои синдикаты» → «Архив».'],
 ];
 const RL_N=7;
-function rlState(){S.rl=S.rl||{i:0,pay:[],vk:500,type:'exp',keep:false,step:0,drawn:false};return S.rl}
+function rlState(){S.rl=S.rl||{i:0,pay:[],vk:500,type:'exp',keep:true,step:0,drawn:false};return S.rl}
 function rlIllo(k){const r=rlState();
   if(k===0){const parts=[['purple',600],['mustache',900],['redhair',500]];const got=r.pay.reduce((a,x)=>a+parts[x][1],0);
     return `<div class="rill col gap12" style="justify-content:center">
@@ -1216,7 +1216,7 @@ const RL=[
   ['Ваша доля','Доля = ваш вклад / сумма сбора. Подвигайте ползунок.'],
   ['Создать свой','Пять шагов — и синдикат в каталоге. Публичный видят все, по приглашению — только по ссылке.'],
   ['Два типа ставок','Развёрнутая — числа выбирает основатель. Классическая — комбинации генерируются автоматически.'],
-  ['Если не собрали','По умолчанию синдикат распадается и возвращает деньги. Или можно играть на то, что собрали.'],
+  ['Если не собрали','По умолчанию играем на то, что собрали. Если выключить — синдикат распадётся и вернёт деньги.'],
   ['Лимиты','Вклады считаются в лимите на операции кошелька. Больше лимит — после полной идентификации.'],
   ['Выплаты','Выигрыш приходит в кошелёк сразу после тиража — по вашей доле.'],
 ];
