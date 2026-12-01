@@ -459,6 +459,23 @@ body{font-family:var(--ft);background:#0f0f0f}
 .mobonly{display:none!important}
 @media (max-width:700px){.mobonly{display:flex!important}}
 .panel .pk{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:13px;cursor:pointer}
+/* syndicate detail */
+.dhero{border-radius:24px;padding:16px;background:radial-gradient(120% 100% at 100% 0%,#ff5a52 0%,#c4201a 45%,#3a0f0d 100%)}
+.dhero .tag{background:rgba(0,0,0,.35);color:#fff}
+.dhero .bar{background:rgba(0,0,0,.35)}.dhero .bar i{background:#fff}
+.dsteps{display:flex;gap:4px}
+.dstep{flex:1;display:flex;flex-direction:column;gap:6px}
+.dstep i{height:4px;border-radius:999px;background:rgba(0,0,0,.35)}
+.dstep span{font-size:11px;font-weight:500;color:rgba(255,255,255,.55)}
+.dstep.done i{background:rgba(255,255,255,.7)}.dstep.done span{color:rgba(255,255,255,.8)}
+.dstep.cur i{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.6)}.dstep.cur span{color:#fff;font-weight:700}
+.mrow{display:flex;align-items:center;gap:10px;padding:6px 0}
+.mava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+.mtag{font-style:normal;font-size:10px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--red);color:#fff;margin-left:4px;vertical-align:1px}
+.mtag.f{background:#3a3a3a}
+.sset{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px;text-align:left}
+.sset svg{width:18px;height:18px;color:rgba(255,255,255,.5)}
+.btn svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -587,6 +604,7 @@ function createBets(c){
 
 /* ============ ICONS ============ */
 const I = {
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
   user:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -1037,12 +1055,12 @@ function catList(){const f=S.cf2||{}, c={by:'time',dir:'asc',...(S.cs||{})};
 function sheetHead(ic,t){return `<div class="row" style="justify-content:flex-start;gap:10px;margin-bottom:12px"><span style="display:inline-flex">${ic.replace('<svg','<svg width="18" height="18"')}</span><b style="font-size:18px">${t}</b></div>`}
 function sheetFoot(ok,reset){return `<button class="fapply mt16" data-a="${ok}">Применить</button><button class="linkbtn" style="text-decoration:none;font-size:14px;display:flex;align-items:center;gap:6px;margin:6px auto 0" data-a="${reset}">Сбросить ${I.close.replace('<svg','<svg width="12" height="12"')}</button>`}
 function myAll(){return [...S.my.map(m=>({...m,status:'collect',role:m.owner?'Основатель':'Участник',live:true})),...MY_ARCHIVE]}
-function liveCard(m){const lot=L(m.lot);const p=m.total?m.got/m.total*100:100;return `<div class="card col gap12">
+function liveCard(m){const lot=L(m.lot);const p=m.total?m.got/m.total*100:100;return `<div class="card col gap12" role="button" tabindex="0" data-a="openArch" data-id="${m.id}" style="cursor:pointer">
       <div class="row" style="align-items:flex-start"><div class="row gap12" style="justify-content:flex-start">${lic(lot)}<div class="col"><b class="small">${lot.name}</b><span class="xs mut">ID ${m.id} · ${m.draw}</span></div></div><span class="tag">${m.role}</span></div>
       <span class="status st-${m.status}" style="align-self:flex-start">${ST_NAME[m.status]}</span>
       <div class="col gap4"><span class="xs mut">Собрано</span><b>${m.total?`${fmt(m.got)} из ${rub(m.total)}`:rub(m.got)}</b><div class="bar"><i style="width:${p}%"></i></div></div>
       <div class="col"><div class="dots"><span>Ваш вклад</span><i></i><b>${rub(m.contrib)}</b></div><div class="dots"><span>Ваша доля</span><i></i><b>${(+m.share).toFixed(1)} %</b></div></div>
-      ${m.status==='collect'?`<div class="row gap8"><button class="btn ghost center" style="height:44px;font-size:14px" data-a="copy" data-v="https://stoloto.ru/s/${m.id}">Пригласить</button><button class="btn ghost center" style="height:44px;font-size:14px" data-a="stub" data-t="Выход из синдиката — отдельная задача">Выйти</button></div>`:''}
+      <span class="dllink" style="align-self:flex-end">Подробнее <span class="chv" style="transform:rotate(-90deg)">${I.chev}</span></span>
     </div>`}
 function archCard(m){const lot=L(m.lot);
   const right = m.status==='dissolved'?'возврат '+rub(m.contrib): m.myWin?'+ '+rub(m.myWin): m.status==='done'?rub(0):'';
@@ -1067,26 +1085,60 @@ SCREENS.my = () => {
   ${nav('my')}
 </div>`;
 };
+const NICKS=['kotik***7','M***a','neo***x','Тот ещё сч***к','ivan_z***9','al***a','petr***2','ma***k','ol***ka','sun***y','vik***3','za***r'];
+const AVC=['#7C5CFF','#FF8A3D','#2EB872','#E8B000','#3DA5FF','#FF5C8A','#9B3BE8','#22B04B'];
+function myFind(id){const live=S.my.find(x=>x.id===id); if(live){const sy=SYN.find(x=>x.id===id)||{};return {...live,status:'collect',role:live.owner?'Основатель':'Участник',people:sy.people||Math.max(2,Math.round(live.got/300)),founder:live.owner?null:sy.founder,ends:sy.ends,strat:sy.strat||2,bets:sy.bets,live:true}} return MY_ARCHIVE.find(x=>x.id===id)}
+function members(m){const lot=L(m.lot); const n=m.people||Math.max(3,Math.min(12,Math.round(m.got/250)));
+  const others=n-1, rest=Math.max(0,m.got-m.contrib); const w=[]; for(let k=0;k<others;k++) w.push(((m.id*7+k*13)%5)+1);
+  const ws=w.reduce((a,b)=>a+b,0)||1; let left=rest; const arr=[];
+  w.forEach((x,k)=>{let v=k===others-1?left:Math.max(lot.price,Math.round(rest*x/ws/lot.price)*lot.price); v=Math.min(v,left); left-=v; arr.push({nick:NICKS[(m.id+k)%NICKS.length],c:v})});
+  arr.push({nick:'lucky_player',c:m.contrib,me:true});
+  const fNick=m.role==='Основатель'?'lucky_player':(m.founder||arr[0].nick);
+  arr.forEach(p=>{p.founder=p.nick===fNick; p.pct=m.got?p.c/m.got*100:0; p.win=m.win?Math.round(m.win*p.c/m.got):0});
+  return arr.sort((a,b)=>b.c-a.c);}
+const STEPS=[['collect','Сбор'],['waiting','Тираж'],['calc','Расчёт'],['done','Итог']];
+function stepIdx(st){return st==='collect'?0:st==='waiting'?1:st==='calc'?2:3}
+function nextText(m){const lot=L(m.lot);
+  if(m.status==='collect'){const left=m.total?m.total-m.got:0; return ['Идёт сбор',m.total?`Осталось собрать ${rub(left)}. Когда сумма соберётся, «Столото» купит ставки на тираж ${m.draw}. Если не соберём — ${m.strat===3?'сыграем на собранную сумму':'синдикат распадётся, вклад вернётся в кошелёк'}.`:'Сумма не ограничена: ставки купим на всю собранную сумму перед тиражом.']}
+  if(m.status==='waiting') return ['Ставки куплены, ждём тираж',`Тираж ${m.draw}. После тиража посчитаем выигрыш и автоматически разделим его по долям — ваша доля ${(+m.share).toFixed(1)}%.`];
+  if(m.status==='calc') return ['Считаем выигрыш','Тираж прошёл, проверяем ставки. Обычно это занимает до часа.'];
+  if(m.status==='payout') return ['Выигрыш готов к выводу',`Ваша часть — ${rub(m.myWin)}. Выведите её в кошелёк.`];
+  if(m.status==='dissolved') return ['Синдикат распался',`${m.reason}. Ваш вклад ${rub(m.contrib)} вернулся в кошелёк.`];
+  if(m.myWin) return ['Выигрыш выплачен',`Вы получили ${rub(m.myWin)} — ${(+m.share).toFixed(0)}% от выигрыша синдиката.`];
+  return ['Синдикат завершён','Ставки не выиграли. Попробуйте в следующем тираже.'];}
 SCREENS.arch = () => {
-  const m=MY_ARCHIVE.find(x=>x.id===S.archId); const lot=L(m.lot); const dis=m.status==='dissolved';
+  const m=myFind(S.archId); const lot=L(m.lot); const dis=m.status==='dissolved'; const si=stepIdx(m.status);
+  const mem=members(m); const show=S.memAll?mem:(()=>{const t=mem.slice(0,4);const me=mem.find(x=>x.me);return t.includes(me)?t:[...t.slice(0,3),me]})(); const [nt,nd]=nextText(m);
+  const p=m.total?Math.min(100,m.got/m.total*100):100;
+  const ava=(p,k)=>`<span class="mava" style="background:${p.me?'var(--red)':AVC[k%AVC.length]}">${p.nick[0].toUpperCase()}</span>`;
   return `<div class="screen">
-  <div class="hdr"><button class="icbtn" data-a="go" data-s="my" aria-label="Назад">${I.back}</button><span class="h3">Синдикат ID ${m.id}</span><span style="width:44px"></span></div>
-  <div class="scroll pad col gap16 mt8">
-    <div class="row gap12" style="justify-content:flex-start">${lic(lot)}<div class="col"><b>${lot.name}</b><span class="xs mut">Тираж ${m.draw}</span></div></div>
-    <div class="row"><span class="status st-${m.status}">${ST_NAME[m.status]}</span><span class="tag">${m.role} · ${typeName(m.strat)}</span></div>
-    ${dis?`<div class="card col gap8"><b>Почему распущен</b><span class="small" style="line-height:1.4">${m.reason}</span><span class="xs mut">Собрали ${rub(m.got)} из ${rub(m.total)}. Ваш вклад ${rub(m.contrib)} вернулся на счёт.</span></div>`
-    :`<div class="card col gap4">
-      <div class="dots"><span>Собранная сумма</span><i></i><b>${rub(m.got)}</b></div>
-      <div class="dots"><span>Выигрыш синдиката</span><i></i><b>${rub(m.win)}</b></div>
-      <div class="dots"><span>Ваш вклад</span><i></i><b>${rub(m.contrib)}</b></div>
-      <div class="dots"><span>Ваша доля</span><i></i><b>${m.share} %</b></div>
-      <div class="dots"><span>${m.status==='payout'?'Доступно к выводу':'Вы получили'}</span><i></i><b>${rub(m.myWin)}</b></div>
-      ${m.status==='payout'?`<button class="btn center mt8" data-a="stub" data-t="Вывод средств — вне прототипа">Вывести ${rub(m.myWin)}</button>`:''}
+  <div class="hdr"><button class="icbtn" data-a="go" data-s="my" aria-label="Назад">${I.back}</button><span class="h3">Синдикат ID ${m.id}</span><button class="icbtn" data-a="sheet" data-t="synset" aria-label="Настройки синдиката">${I.gear}</button></div>
+  <div class="scroll pad col gap12 mt8" style="padding-bottom:96px">
+    <div class="dhero col gap12">
+      <div class="row" style="align-items:flex-start"><div class="row gap12" style="justify-content:flex-start">${lic(lot)}<div class="col"><b>${lot.name}</b><span class="xs" style="color:rgba(255,255,255,.7)">Тираж ${m.draw}</span></div></div><span class="tag">${typeName(m.strat)}</span></div>
+      ${dis?`<span class="status st-dissolved" style="align-self:flex-start">${ST_NAME[m.status]}</span>`:`<div class="dsteps">${STEPS.map(([k,t],x)=>`<div class="dstep ${x<si?'done':x===si?'cur':''}"><i></i><span>${t}</span></div>`).join('')}</div>`}
+      <div class="col gap4"><div class="row"><span class="xs" style="color:rgba(255,255,255,.7)">Собрано</span><b class="small">${m.total?`${fmt(m.got)} из ${rub(m.total)}`:rub(m.got)}</b></div><div class="bar"><i style="width:${p}%"></i></div></div>
+      <div class="row"><span class="xs" style="color:rgba(255,255,255,.7)">${mem.length} участн. · основатель ${mem.find(x=>x.founder).me?'вы':mem.find(x=>x.founder).nick}</span><b class="small">${m.win!=null&&!dis&&m.status!=='collect'&&m.status!=='waiting'?'выигрыш '+rub(m.win||0):''}</b></div>
     </div>
-    ${m.tickets?`<div class="col gap8"><div class="row"><b>Билеты</b><span class="xs mut">выпали: ${m.drawn.map(f=>f.join(' ')).join(' | ')}</span></div>${tixView(lot,m.tickets,m.drawn,'arch'+m.id)}</div>`
-      :`<div class="row dlrow"><span class="xs mut">Ставки: выиграли ${m.winBets} из ${fmt(m.bets)}</span><button class="dllink" data-a="dl">${I.dl} Скачать</button></div>`}`}
-    <div style="height:8px"></div>
+    <div class="card2 col gap4"><b class="small">${nt}</b><span class="xs" style="color:rgba(255,255,255,.7);line-height:1.45">${nd}</span></div>
+    <div class="card2 col gap8">
+      <b class="small">Ваше участие</b>
+      <div class="col"><div class="dots"><span>Ваш вклад</span><i></i><b>${rub(m.contrib)}</b></div>
+      <div class="dots"><span>Ваша доля</span><i></i><b>${(+m.share).toFixed(1)} %</b></div>
+      ${dis?`<div class="dots"><span>Вернулось в кошелёк</span><i></i><b>${rub(m.contrib)}</b></div>`
+        :m.status==='collect'||m.status==='waiting'?`<div class="dots"><span>Ваш суперприз</span><i></i><b>${rub(Math.round(lot.sp*m.share/100))}</b></div>`
+        :`<div class="dots"><span>${m.status==='payout'?'Доступно к выводу':'Вы получили'}</span><i></i><b>${rub(m.myWin||0)}</b></div>`}</div>
+      ${m.status==='payout'?`<button class="limup" style="align-self:stretch;text-align:center;padding:11px" data-a="stub" data-t="Вывод средств — вне прототипа">Вывести ${rub(m.myWin)}</button>`:''}
+    </div>
+    <div class="card2 col gap8">
+      <div class="row"><b class="small">Участники · ${mem.length}</b><span class="xs mut">вклад${m.win?' · выигрыш':''}</span></div>
+      ${show.map((p,k)=>`<div class="mrow">${ava(p,k)}<div class="col" style="flex:1;min-width:0"><span class="small" style="font-weight:500">${p.nick}${p.me?' <em class="mtag">вы</em>':''}${p.founder?' <em class="mtag f">основатель</em>':''}</span><span class="xs mut">${p.pct.toFixed(0)}% сбора</span></div><div class="col" style="align-items:flex-end"><b class="small">${rub(p.c)}</b>${p.win?`<span class="xs" style="color:#5BD48A">+ ${rub(p.win)}</span>`:''}</div></div>`).join('')}
+      ${mem.length>4?`<button class="dllink" style="align-self:center" data-a="memAll">${S.memAll?'Свернуть':'Показать всех'} <span class="chv ${S.memAll?'up':''}">${I.chev}</span></button>`:''}
+    </div>
+    ${m.tickets?`<div class="col gap8"><div class="row"><b class="small">Билеты</b><span class="xs mut">выпали: ${m.drawn.map(f=>f.join(' ')).join(' | ')}</span></div>${tixView(lot,m.tickets,m.drawn,'arch'+m.id)}</div>`
+      :!dis&&m.bets?`<div class="row dlrow"><span class="xs mut">Ставки: ${m.winBets!=null?`выиграли ${m.winBets} из ${fmt(m.bets)}`:`${fmt(m.bets)} комбинаций`}</span><button class="dllink" data-a="dl">${I.dl} Скачать</button></div>`:''}
   </div>
+  <div class="sf" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%)"><button class="btn center" data-a="copy" data-v="https://stoloto.ru/s/${m.id}">${I.share} Поделиться синдикатом</button></div>
 </div>`;
 };
 /* --- Wallet KYC (копия страницы кошелька, серый вайрфрейм) --- */
@@ -1216,6 +1268,14 @@ function sheetHTML(){
         <div class="row gap8"><button class="chip" data-a="resetBanners">Вернуть баннеры</button><button class="chip" data-a="pj" data-v="reset">Сбросить всё</button></div>
       </div>`:''}
     </div>`);}
+  if(sh.t==='synset'){const m=myFind(S.archId); const canLeave=m.status==='collect';
+    return wrap('Настройки синдиката',`<div class="col">
+      <button class="sset" data-a="synNotif"><span>Уведомления о синдикате</span><span class="rtog ${S.synNotif!==false?'on':''}" style="padding:0;background:none"><i></i></span></button>
+      <button class="sset" data-a="sheet" data-t="docs"><span>Документы и правила</span><span class="chv" style="transform:rotate(-90deg)">${I.chev}</span></button>
+      <button class="sset" ${canLeave?'data-a="stub" data-t="Выход из синдиката: вклад вернётся в кошелёк"':'disabled'}><span style="color:${canLeave?'#ff8a85':'rgba(255,255,255,.35)'}">Покинуть синдикат</span></button>
+      ${canLeave?'':'<span class="xs mut" style="margin-top:6px">Выйти можно только пока идёт сбор.</span>'}
+    </div>`);}
+  if(sh.t==='docs') return wrap('Документы',`<div class="col">${['Условия участия в синдикате','Правила лотереи','Оферта организатора'].map(t=>`<button class="sset" data-a="stub" data-t="Документ откроется в новой вкладке"><span>${t}</span>${I.doc}</button>`).join('')}</div>`,'<button class="btn ghost center" data-a="sheet" data-t="synset">Назад</button>');
   if(sh.t==='mfilter') return `<div class="ov ${S._keepSheet?'':'anim'}" data-a="closeSheet"><div class="sheet" data-stop><div class="grab"></div><div class="sb" style="padding:8px 16px 20px">${filterPanel(S.fctx)}</div></div></div>`;
   if(sh.t==='csort'){const d=S.csD;
     const opt=(k,v,t)=>`<button class="fradio ${d[k]===v?'on':''}" data-a="csSet" data-k="${k}" data-v="${v}"><span class="fdot"></span>${t}</button>`;
@@ -1391,7 +1451,9 @@ phone.addEventListener('click',e=>{
     case 'rlKeep': {const r=rlState(); r.keep=!r.keep; render(); break;}
     case 'rlDraw': rlState().drawn=true; render(); break;
     case 'rulesBack': {const f=S.rulesFrom||{screen:'home'}; S.screen=f.screen; S.sheet=f.sheet; S._keepScroll=false; S._keepSheet=false; render(); break;}
-    case 'openArch': S.archId=+d.id; go('arch'); break;
+    case 'openArch': S.archId=+d.id; S.memAll=false; go('arch'); break;
+    case 'memAll': S.memAll=!S.memAll; S._keepScroll=true; render(); break;
+    case 'synNotif': S.synNotif=!S.synNotif; S._keepSheet=true; render(); break;
     case 'walletTog': S.walletOpen=!S.walletOpen; render(); break;
     case 'hideBanner': if(d.k==='onb')S.hideOnb=true; else S.hideLim=true; render(); break;
     case 'resetBanners': S.hideOnb=false; S.hideLim=false; S.sheet=null; render(); toast('Баннеры снова на главной'); break;
