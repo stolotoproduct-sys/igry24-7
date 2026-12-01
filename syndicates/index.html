@@ -1060,7 +1060,7 @@ function liveCard(m){const lot=L(m.lot);const p=m.total?m.got/m.total*100:100;re
       <span class="status st-${m.status}" style="align-self:flex-start">${ST_NAME[m.status]}</span>
       <div class="col gap4"><span class="xs mut">Собрано</span><b>${m.total?`${fmt(m.got)} из ${rub(m.total)}`:rub(m.got)}</b><div class="bar"><i style="width:${p}%"></i></div></div>
       <div class="col"><div class="dots"><span>Ваш вклад</span><i></i><b>${rub(m.contrib)}</b></div><div class="dots"><span>Ваша доля</span><i></i><b>${(+m.share).toFixed(1)} %</b></div></div>
-      <span class="dllink" style="align-self:flex-end">Подробнее <span class="chv" style="transform:rotate(-90deg)">${I.chev}</span></span>
+      
     </div>`}
 function archCard(m){const lot=L(m.lot);
   const right = m.status==='dissolved'?'возврат '+rub(m.contrib): m.myWin?'+ '+rub(m.myWin): m.status==='done'?rub(0):'';
