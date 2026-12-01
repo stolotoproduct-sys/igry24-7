@@ -765,9 +765,7 @@ SCREENS.home = () => `<div class="screen">
     <div class="pad col gap12 mt12">
       <div class="card col gap12 wallet">
         <div class="row"><div class="col"><span class="xs mut">Баланс</span><span class="h2">${rub(BALANCE)}</span></div><button class="chip" data-a="topup" data-need="0" data-from="wallet">пополнить ${I.plus}</button></div>
-        ${S.walletOpen?`<div class="col"><span class="xs mut">В синдикатах</span><b class="small">${rub(S.my.reduce((a,m)=>a+m.contrib,0))}</b></div>
-        `:''}
-        <button class="row" style="justify-content:center;gap:6px;color:var(--mut);font-size:12px;font-weight:600;margin:-4px 0 -6px" data-a="walletTog" aria-label="${S.walletOpen?'Скрыть детали':'Показать детали'}">${S.walletOpen?'Скрыть':'Подробнее'}<span style="display:inline-flex;${S.walletOpen?'transform:rotate(180deg)':''}">${I.chev}</span></button>
+
       </div>
     </div>
     ${banners()}
@@ -1203,7 +1201,7 @@ function sheetHTML(){
     const jump=(j,t)=>`<button class="pjump" data-a="pj" data-v="${j}">${t}<span class="mut">›</span></button>`;
     return wrap('Профиль',`<div class="col">
       <div class="row gap12" style="justify-content:flex-start;margin-bottom:6px"><div class="pava">${I.user}</div><div class="col"><b>lucky_player</b><span class="xs mut">Игрок с 2023 года</span></div></div>
-      ${row('Ник','lucky_player')}${row('Почта','ivan.p•••@mail.ru')}${row('Телефон','+7 (9••) •••-••-42')}
+      ${row('Ник','lucky_player')}${row('Почта','ivan.p•••@mail.ru')}${row('Телефон','+7 (9••) •••-••-42')}${row('Баланс кошелька',rub(BALANCE))}${row('В синдикатах',rub(S.my.reduce((x,m)=>x+m.contrib,0)))}
       <div class="card2 col gap8" style="margin-top:14px">
         <span class="row"><span class="xs mut">Идентификация</span><b class="small" style="color:${S.fullKyc?'#fff':'#FFC83D'}">${S.fullKyc?'Полная':'Упрощённая'}</b></span>
         <span class="row"><span class="xs mut">Лимит на операции: <b style="color:#fff;font-weight:500">${fmt(LIMIT_TOTAL)} ₽</b> в месяц</span></span>
