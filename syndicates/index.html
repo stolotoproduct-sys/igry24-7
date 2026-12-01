@@ -853,7 +853,6 @@ function joinSheet(){
       </div>`:''}
       ${noMoney&&ok?`<div class="note"><span class="ex">!</span><span>В кошельке ${rub(BALANCE)}. Не хватает ${rub(amt-BALANCE)} — сначала пополните кошелёк.</span></div>`:''}
       ${s.prelim?prelimNote():''}
-      <button class="linkbtn" data-a="rules">Правила синдикатов</button>
     </div>
     <div class="sf">${ok&&noMoney?`<button class="btn" data-a="topup" data-need="${amt-BALANCE}" data-from="join"><span>Пополнить кошелёк</span><span>+ ${rub(amt-BALANCE)}</span></button>`:`<button class="btn" ${ok?'':'disabled'} data-a="joinPay"><span>Вступить</span><span>${ok?rub(amt):`<span data-cd="${s.ends}">${clock((s.ends-Date.now())/1000)}</span>`}</span></button>`}</div>
   </div></div>`;
@@ -920,7 +919,6 @@ SCREENS.create = () => {
       ${d&&d.prelim?prelimNote():''}
       ${ready&&noMoney?`<button class="btn" data-a="topup" data-need="${contrib-BALANCE}" data-from="create"><span>Пополнить кошелёк</span><span>+ ${rub(contrib-BALANCE)}</span></button>`:`<button class="btn" ${ready?'':'disabled'} data-a="createPay"><span>Оплатить и создать</span><span>${contrib?rub(contrib):''}</span></button>`}
       `:`<div class="xs mut" style="text-align:center;padding:8px 0">${c.mode==='numbers'?'Отметьте числа в билете, чтобы увидеть итог':'Выберите количество ставок или сумму сбора'}</div>`}
-      <button class="linkbtn" data-a="rules">Как работают синдикаты — правила</button>
       <div style="height:12px"></div>
     </div>
   </div>
