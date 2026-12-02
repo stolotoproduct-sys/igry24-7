@@ -881,7 +881,7 @@ SCREENS.create = () => {
       <button class="lotpick" data-a="sheet" data-t="lot">${lic(lot)}
         <span class="col gap4" style="flex:1"><span class="nm">${lot.name}</span><span class="xs mut">Суперприз ${spText(lot,d&&d.prelim)}</span></span>${I.chev}</button>
       <div class="col gap4">
-        <button class="sel" data-a="sheet" data-t="draw"><span class="col" style="gap:2px;text-align:left"><span>${d?drawLabel(d):'Нет доступных тиражей'}</span>${d?`<span class="xs mut" style="font-weight:400">ПФ тиража ${PF}%</span>`:''}</span>${I.cal}</button>
+        <div class="sel" style="cursor:default"><span class="col" style="gap:2px;text-align:left"><span>${d?drawLabel(d):'Нет доступных тиражей'}</span>${d?`<span class="xs mut" style="font-weight:400">ПФ тиража ${PF}% · ближайший тираж</span>`:''}</span><span class="mut" style="display:inline-flex">${I.cal}</span></div>
         ${d&&d.prelim?`<span class="xs mut" style="padding:0 8px">Предварительный тираж<span class="info" data-a="info" data-k="c.prelim">i</span></span>`:''}
       </div>
       <div class="col">
