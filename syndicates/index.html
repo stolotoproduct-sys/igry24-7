@@ -489,7 +489,7 @@ let BALANCE = 2495;
 const PF = 50; // призовой фонд тиража, % от продаж
 const KYC_URL='https://stoloto-wallet.w1.money/kyc';
 let LIMIT_TOTAL = 40000, LIMIT_LEFT = 34000;
-function setKyc(full){S.fullKyc=full; LIMIT_TOTAL=full?5000000:40000; LIMIT_LEFT=full?4994000:34000}
+function setKyc(full){S.fullKyc=full; LIMIT_TOTAL=full?200000:40000; LIMIT_LEFT=full?194000:34000}
 
 const LOTTERIES = [
   {id:'4x20', name:'Спортлото «4 из 20»', short:'4/20', sp:700000000, price:150, fast:false,
@@ -750,9 +750,9 @@ SCREENS.kyc = () => `<div class="screen">
     </div>
     <div class="card col gap12">
       <div class="row"><span class="h3">Упрощённая идентификация</span>${S.fullKyc?'':'<span class="tag">сейчас</span>'}</div>
-      <div class="dots"><span>Лимит на операции</span><i></i><b>200 000 ₽ / мес</b></div>
+      <div class="dots"><span>Лимит на операции</span><i></i><b>40 000 ₽ / мес</b></div>
       <div class="row mt8"><span class="h3">Полная идентификация</span>${S.fullKyc?'<span class="tag">сейчас</span>':''}</div>
-      <div class="dots"><span>Лимит на операции</span><i></i><b>5 000 000 ₽ / мес</b></div>
+      <div class="dots"><span>Лимит на операции</span><i></i><b>200 000 ₽ / мес</b></div>
       ${S.fullKyc?'':'<button class="btn center mt8" data-a="kycw">Пройти идентификацию</button>'}
     </div>
   </div>
@@ -1150,7 +1150,7 @@ SCREENS.kycw = () => `<div class="screen">
         <span class="xs mut" style="position:absolute;left:12px;top:10px">образец</span>
       </div>
       <div class="small col gap4" style="line-height:1.4;color:#d6d6d6"><span>— фото соответствует образцу;</span><span>— изображение чёткое, без размытия;</span><span>— все данные паспорта хорошо читаются и ничем не закрыты;</span><span>— лицо и паспорт полностью видны.</span></div></div>
-    <button class="btn center" data-a="stub" data-t="Дальше — анкета идентификации в кошельке, вне прототипа">Перейти к идентификации</button>
+    <button class="btn center" data-a="kycPass">Перейти к идентификации</button>
     <div style="border-top:1px solid var(--line)"></div>
     <b>Вам станет доступен расширенный кошелёк с лимитами:</b>
     <div class="col"><div class="dots"><span>Баланс кошелька</span><i></i><b>до 600 000 ₽</b></div><div class="dots"><span>Сумма трат за 1 раз</span><i></i><b>до 599 999 ₽</b></div><div class="dots"><span>Сумма трат в месяц</span><i></i><b>до 3 000 000 ₽</b></div></div>
@@ -1164,7 +1164,7 @@ const RULES=[
   ['Как создать','Выберите лотерею, тираж и ставку, задайте сумму сбора и внесите свой вклад. Публичный синдикат видят все, закрытый — только по ссылке.'],
   ['Типы ставок','Развёрнутая — основатель сам выбирает числа, участники видят все билеты. Классическая — комбинации генерируются автоматически, их можно скачать файлом.'],
   ['Если сумма не собрана','Синдикат с фиксированной суммой распадается, деньги возвращаются на счёт. С настройкой «Играть на собранную сумму, если всю не соберём» синдикат покупает ставки на собранную сумму.'],
-  ['Лимиты','Вклады и сбор учитываются в лимите на операции: 200 000 ₽ в месяц при упрощённой идентификации, до 5 000 000 ₽ — при полной.'],
+  ['Лимиты','Вклады и сбор учитываются в лимите на операции: 40 000 ₽ в месяц при упрощённой идентификации, 200 000 ₽ — при полной.'],
   ['Выплаты','Выигрыш зачисляется в кошелёк после тиража по вашей доле. Историю синдикатов и выплат видно в «Мои синдикаты» → «Архив».'],
 ];
 const RL_N=7;
@@ -1257,7 +1257,7 @@ function sheetHTML(){
       <button class="pset mobonly" data-a="protoTog" aria-expanded="${po?'true':'false'}">Настройки прототипа <span class="chv ${po?'up':''}">${I.chev}</span></button>
       ${po?`<div class="col gap8 mobonly" style="background:#1a1a1a;border-radius:16px;padding:12px">
         ${toggleRow('fullKyc','Полная идентификация',S.fullKyc,false)}
-        <span class="xs mut" style="margin:-6px 0 4px">Лимит 5 000 000 ₽, подсказки новичкам скрываются.</span>
+        <span class="xs mut" style="margin:-6px 0 4px">Лимит 200 000 ₽, подсказки новичкам скрываются.</span>
         <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('rules','Правила')}</div>
         <div class="row gap8"><button class="chip" data-a="resetBanners">Вернуть баннеры</button><button class="chip" data-a="pj" data-v="reset">Сбросить всё</button></div>
       </div>`:''}
@@ -1452,6 +1452,7 @@ phone.addEventListener('click',e=>{
     case 'hideBanner': if(d.k==='onb')S.hideOnb=true; else S.hideLim=true; render(); break;
     case 'resetBanners': S.hideOnb=false; S.hideLim=false; S.sheet=null; render(); toast('Баннеры снова на главной'); break;
     case 'kycw': S.kycFrom={screen:S.screen,sheet:S.sheet}; S.sheet=null; go('kycw'); break;
+    case 'kycPass': {setKyc(true); const f=S.kycFrom||{screen:'home'}; S.screen=f.screen; S.sheet=f.sheet; S._keepSheet=false; render(); toast('Идентификация пройдена · лимит 200 000 ₽ в месяц'); break;}
     case 'kycBack': {const f=S.kycFrom||{screen:'home'}; S.screen=f.screen; S.sheet=f.sheet; S._keepScroll=false; S._keepSheet=false; render(); break;}
     case 'openFilter': {const c=d.ctx||'my'; S.fctx=c; S.mfDraft={...((c==='cat'?S.cf:S.mf)||{})}; S.sheet={t:'mfilter'}; S._keepSheet=false; render(); break;}
     case 'mfRole': S.mfDraft.role = S.mfDraft.role===d.v?null:d.v; render(); break;
