@@ -476,6 +476,7 @@ body{font-family:var(--ft);background:#0f0f0f}
 .sset{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px;text-align:left}
 .sset svg{width:18px;height:18px;color:rgba(255,255,255,.5)}
 .btn svg{width:20px;height:20px}
+.csumv{margin-left:auto;font-family:var(--fd);font-size:18px;font-weight:900;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -579,7 +580,7 @@ const S = {
 function newCreate(){
   const lot=L('4x20');
   return {access:'public', lot:'4x20', draw:firstDraw(lot), quitSP:false, quitPF:false,
-    mode:'numbers', // numbers | pack
+    mode:'pack', // pack | numbers
     tickets:[emptyTicket(lot)],
     allLimit:false, keep:true, count:1, custom:false, sumInput:String(lot.price), gen:0, generated:true,
     contrib:'', infoOpen:{} };
@@ -888,7 +889,7 @@ SCREENS.create = () => {
       </div>
 
       <div class="h1 mt8">Ставка</div>
-      <div class="seg"><button class="${c.mode==='numbers'?'on':''}" data-a="set" data-k="c.mode" data-v="numbers">Развёрнутая</button><button class="${c.mode==='pack'?'on':''}" data-a="set" data-k="c.mode" data-v="pack">Классическая</button></div>
+      <div class="seg"><button class="${c.mode==='pack'?'on':''}" data-a="set" data-k="c.mode" data-v="pack">Классическая</button><button class="${c.mode==='numbers'?'on':''}" data-a="set" data-k="c.mode" data-v="numbers">Развёрнутая</button></div>
       ${c.mode==='numbers'?numbersBlock():packBlock()}
       ${lot.fast&&(st===1||st===2)?`<div class="note"><span class="ex">!</span><span>В быстрых лотереях сбор короткий. С фиксированной суммой синдикат чаще распадается — включите «Играть на собранную сумму, если всю не соберём».</span></div>`:''}
 
@@ -897,7 +898,7 @@ SCREENS.create = () => {
       <div class="col sumcard">
         <div class="dots"><span>Тип сбора</span><i></i><b>${c.access==='public'?'Публичный':'По приглашению'}</b></div>
         <div class="dots"><span>Ставка</span><i></i><b>${STRAT[st].name}</b></div>
-        <div class="dots"><span>Сумма сбора</span><i></i><b>${st===4?'до ':''}${rub(sum)}</b></div>
+        ${c.mode==='numbers'?'':`<div class="dots"><span>Сумма сбора</span><i></i><b>${st===4?'до ':''}${rub(sum)}</b></div>`}
         <div class="dots"><span>Количество ставок</span><i></i><b>${st===4?'до ':''}${fmt(bets)}</b></div>
         <div class="dots"><span>Суперприз тиража</span><i></i><b>${spText(lot,d&&d.prelim)}</b></div>
         <div class="dots"><span>ПФ тиража</span><i></i><b>${PF}%${d&&d.prelim?' · может измениться':''}</b></div>
@@ -928,9 +929,8 @@ function numbersBlock(){
   const c=S.c, lot=lotC();
   const sum=createSum(c);
   return `<div class="col gap8">
-    <div class="field ${sum>LIMIT_LEFT?'err':''}"><label>Сумма сбора</label><input readonly value="${sum?rub(sum):''}" placeholder="считается по билетам"></div>
     ${sum>LIMIT_LEFT?limitErr():''}
-    <span class="xs mut" style="text-align:center">Синдикат купит ровно эти ставки. Не соберём сумму — распадётся, деньги вернутся.</span>
+    <span class="xs mut">Синдикат купит ровно эти ставки. Не соберём — распадётся, деньги вернутся.</span>
   </div>
   ${tixStack('create',c.tickets.length,Math.min(c.activeTi??c.tickets.length-1,c.tickets.length-1),i=>{const t=c.tickets[i];return `Билет ${i+1}${ticketValid(lot,t)?' · '+rub(ticketCombos(lot,t)*lot.price):' · не заполнен'}`},i=>ticketHTML(lot,c.tickets[i],i),true,['билет','билета','билетов'])}
   <button class="chip" style="align-self:center" ${c.tickets.length>=10?'disabled':''} data-a="addTicket">${I.plus} Добавить ставку <span class="mut">${c.tickets.length}/10</span></button>`;
@@ -967,13 +967,9 @@ function packBlock(){
       <div class="row"><b class="small">Ставок</b><b>до ${fmt(createBets(c))}</b></div>
       <span class="xs mut mt4">Комбинации сформируются автоматически после закрытия сбора</span>
     </div>`:`
-  <div class="col gap4">
-    <div class="field ${(c.sumInput&&+c.sumInput<min)||createSum(c)>LIMIT_LEFT?'err':''}"><label for="csum">Сумма сбора</label><input id="csum" inputmode="numeric" placeholder="от ${rub(min)}" value="${c.sumInput}" data-in="c.sumInput"></div>
-    ${createSum(c)>LIMIT_LEFT?limitErr():''}
-    <span class="xs mut" style="text-align:center">${c.sumInput&&+c.sumInput%lot.price?`Округлим до ${rub(Math.floor(+c.sumInput/lot.price)*lot.price)} — кратно ставке ${rub(lot.price)}`:`Кратно стоимости ставки — ${rub(lot.price)}`}</span>
-  </div>
   <div class="col gap8">
-    <div class="row" style="justify-content:flex-start;gap:10px"><span class="small" style="font-weight:600">Количество ставок</span><input class="cntbox" id="ccnt" inputmode="numeric" value="${c.count||''}" placeholder="0" data-in="c.count" aria-label="Количество ставок"></div>
+    <div class="row" style="justify-content:flex-start;gap:10px"><span class="small" style="font-weight:600">Количество ставок</span><input class="cntbox" id="ccnt" inputmode="numeric" value="${c.count||''}" placeholder="0" data-in="c.count" aria-label="Количество ставок"><span class="csumv" id="csumv">= ${rub(createSum(c))}</span></div>
+    ${createSum(c)>LIMIT_LEFT?limitErr():''}
     <div class="stepper"><button data-a="step" data-v="-1" aria-label="Меньше" ${(c.count||0)<=1?'disabled':''}>−</button><div class="trk"><input class="rng" type="range" min="1" max="999" value="${c.count||1}" data-in="c.count" id="crng" aria-label="Количество ставок ползунком"><span>999</span></div><button class="plus" data-a="step" data-v="1" aria-label="Больше" ${(c.count||0)>=999?'disabled':''}>+</button></div>
   </div>
   <div class="presets">
@@ -1503,7 +1499,7 @@ phone.addEventListener('input',e=>{
   const el=e.target; const p=el.dataset.in; if(!p)return;
   let v=el.value;
   if(el.type!=='range' && p!=='q') v=v.replace(/\D/g,'').slice(0,7);
-  if(p==='c.count'&&el.type==='range'){S.c.count=+v; S.c.sumInput=String(S.c.count*lotC().price); S.c.generated=true; const b=document.getElementById('ccnt'); if(b)b.value=v; const m=document.getElementById('csum'); if(m)m.value=S.c.sumInput; return;}
+  if(p==='c.count'&&el.type==='range'){S.c.count=+v; S.c.sumInput=String(S.c.count*lotC().price); S.c.generated=true; const b=document.getElementById('ccnt'); if(b)b.value=v; const m=document.getElementById('csumv'); if(m)m.textContent='= '+rub(S.c.count*lotC().price); return;}
   if(p==='c.count'){S.c.count=Math.min(999,+v||0); S.c.sumInput=String(S.c.count*lotC().price); S.c.generated=true; render(); return;}
   setPath(p,v);
   if(p==='c.contrib') S.c.pq=null; if(p==='j.amount') S.j.pq=null;
