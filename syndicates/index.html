@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Синдикаты</title>
+<title>Синдикаты — прототип UI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
@@ -642,8 +642,8 @@ function header(){
 function limitErr(){return `<div class="errtx"><span class="ex">!</span><span>Нельзя превысить лимит на операции. Доступно ${rub(LIMIT_LEFT)} — введите сумму меньше. <button data-a="kycw">Увеличить лимит</button></span></div>`}
 function banners(){
   const items=[];
-  if(!S.hideOnb && !S.fullKyc) items.push(['onb','onbAgain','Как работают синдикаты','3 карточки за 30 секунд']);
-  if(!S.hideLim && !S.fullKyc) items.push(['lim','kyc','Увеличить лимит','Привяжите Госуслуги — до 5 млн ₽']);
+  if(!S.hideOnb && !S.fullKyc) items.push(['onb','onbAgain','Как работают синдикаты','7 карточек за минуту']);
+  if(!S.hideLim && !S.fullKyc) items.push(['lim','kyc','Увеличить лимит','До 200 000 ₽ в месяц']);
   if(!items.length) return '';
   return `<div class="hscroll" style="margin:10px 0 0;padding:6px 16px 0">${items.map(([k,to,t,d],bi)=>`<div style="position:relative;min-width:${items.length>1?260:322}px;margin-right:4px"><div class="card2 promo" style="position:relative;padding:0"><img src="img/${bi?'glasses':'redhair'}.webp" alt="">
     <button class="col" style="width:100%;text-align:left;padding:14px 96px 14px 14px;position:relative;z-index:1" data-a="${to==='kyc'?'kycw':'go'}" data-s="${to}"><b>${t}</b><span class="xs mut mt4">${d}</span></button>
