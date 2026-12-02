@@ -904,6 +904,7 @@ SCREENS.create = () => {
         <div class="dots"><span>ПФ тиража</span><i></i><b>${PF}%${d&&d.prelim?' · может измениться':''}</b></div>
       </div>
       ${c.mode!=='numbers'&&!c.allLimit?toggleRow('c.keep','Играть на собранную сумму, если всю не соберём',c.keep,false):''}
+      ${c.mode!=='numbers'&&!c.allLimit?`<span class="xs mut" style="margin-top:-8px">${c.keep?'Не соберём всю сумму — купим ставки на ту сумму, что успели собрать.':'Не соберём всю сумму — синдикат распадётся, деньги вернутся.'}</span>`:''}
       ${c.mode!=='numbers'&&!c.allLimit&&c.count?combosBlock(c):''}
 
       <div class="col gap8">
@@ -933,7 +934,7 @@ function numbersBlock(){
     <span class="xs mut">Синдикат купит ровно эти ставки. Не соберём — распадётся, деньги вернутся.</span>
   </div>
   ${tixStack('create',c.tickets.length,Math.min(c.activeTi??c.tickets.length-1,c.tickets.length-1),i=>{const t=c.tickets[i];return `Билет ${i+1}${ticketValid(lot,t)?' · '+rub(ticketCombos(lot,t)*lot.price):' · не заполнен'}`},i=>ticketHTML(lot,c.tickets[i],i),true,['билет','билета','билетов'])}
-  <button class="chip" style="align-self:center" ${c.tickets.length>=10?'disabled':''} data-a="addTicket">${I.plus} Добавить ставку <span class="mut">${c.tickets.length}/10</span></button>`;
+  <button class="chip" style="align-self:center" ${c.tickets.length>=10?'disabled':''} data-a="addTicket">${I.plus} Добавить ставку <span class="mut">${c.tickets.length}/10</span></button>${c.tickets.length>=10?'<span class="xs mut" style="text-align:center">Максимум 10 билетов в одном синдикате</span>':''}`;
 }
 function numWord(n){const m10=n%10,m100=n%100;return m10===1&&m100!==11?'число':(m10>=2&&m10<=4&&(m100<12||m100>14))?'числа':'чисел'}
 function pickHint(lot){const p=lot.fields.map(f=>f.pick);
@@ -955,7 +956,7 @@ function ticketHTML(lot,t,ti){
 function combosBlock(c){return `<div class="card2 row" style="padding:10px 10px 10px 16px">
     <div class="col"><b class="small">Комбинации</b><span class="xs mut">${fmt(c.count)} шт. · обновлений ${5-c.gen}/5</span></div>
     <div class="row gap8"><button class="icbtn" style="width:40px;height:40px;background:var(--s3)" ${c.gen>=5?'disabled':''} data-a="regen" aria-label="Сгенерировать заново">${I.regen}</button><button class="chip" data-a="dl">${I.dl} Скачать</button></div>
-  </div>`}
+  </div>${c.gen>=5?'<span class="xs mut" style="margin-top:-8px">Обновлять комбинации можно 5 раз — попытки закончились</span>':''}`}
 function packBlock(){
   const c=S.c, lot=lotC();
   const presets=[25,50,100,175,300];
@@ -995,7 +996,7 @@ SCREENS.created = () => {
     </div>
     <div class="field"><label>Ссылка</label><input readonly value="stoloto.ru/s/${r.id}"></div>
   </div>
-  <div class="col gap8" style="padding:16px"><button class="btn center" data-a="copy" data-v="https://stoloto.ru/s/${r.id}">${I.share}&nbsp; Пригласить</button><button class="btn ghost center" data-a="go" data-s="my">К моим синдикатам</button></div>
+  <div class="col gap8" style="padding:16px"><button class="btn center" data-a="copy" data-v="https://stoloto.ru/s/${r.id}">${I.share}&nbsp; ${r.access==='public'?'Пригласить':'Отправить приглашение'}</button><button class="btn ghost center" data-a="go" data-s="my">К моим синдикатам</button></div>
 </div>`;
 };
 SCREENS.joined = () => {
