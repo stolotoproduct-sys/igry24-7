@@ -542,6 +542,8 @@ const SYN = [
    tickets:[[[1,4,7,9,12,15,18],[2,5,8,11,14,17,20]],[[2,6,10,13,16,19],[1,3,7,9,12,15,18]],[[3,5,8,11,14,17,20],[4,6,10,13,16,19]],[[1,2,3,4,5,6],[7,8,9,10,11,12]],[[13,14,15,16,17,18],[1,5,9,13,17,20]],[[2,4,6,8,10],[3,6,9,12,15,18]],[[11,13,15,17,19,20],[2,4,6,8,10]],[[5,10,15,18,20],[1,6,11,16,19]]]},
   {id:359, lot:'bsl', draw:'сегодня в 20:00', total:1680, got:1140, bets:56, people:4, type:'Классическая', strat:3, owner:'starley11', ends: now0+ (2*3600+51*60)*1000},
 ];
+const INV={id:360, lot:'5x36', draw:'завтра в 19:00', total:8000, got:3200, bets:100, people:5, type:'Классическая', strat:3, owner:'Екатерина1412', private:true, ends: now0+ (20*3600+14*60)*1000};
+const synById=id=>SYN.find(x=>x.id===id)||(INV.id===id?INV:null);
 const HINTS = {
   'c.pf':'Тираж предварительный: призовой фонд может измениться до начала продаж.',
   'j.pf':'Тираж предварительный: призовой фонд может измениться до начала продаж.',
@@ -815,7 +817,9 @@ SCREENS.home = () => `<div class="screen">
 
 /* --- Syndicate sheet (join) --- */
 function joinSheet(){
-  const s=SYN.find(x=>x.id===S.j.id); const lot=L(s.lot);
+  const s=synById(S.j.id); const lot=L(s.lot);
+  const closed = !!S.j.closed || s.ends<=Date.now();
+  if(closed) return closedSheet(s,lot);
   const left = s.total? s.total-s.got : Infinity;
   const min = lot.price*2;
   const amt = +S.j.amount||0;
@@ -832,6 +836,7 @@ function joinSheet(){
     <div class="grab"></div>
     <div class="sb col gap16">
       <div class="row">${'<div class="row gap12" style="justify-content:flex-start">'+lic(lot)+`<div class="col"><b class="small">${lot.name}</b><span class="xs mut">Тираж №${13300+s.id} · ${s.draw}</span><span class="xs mut">ПФ ${PF}%</span></div></div>`}<span class="xs mut">ID ${s.id}</span></div>
+      ${s.private?`<span class="tag" style="align-self:flex-start">Закрытый · по приглашению</span>`:''}
       ${s.prelim?`<span class="xs mut">Предварительный тираж<span class="info" data-a="info" data-k="j.prelim">i</span></span>`:''}
       <div class="col"><span class="xs mut">Суперприз</span><span class="big">${spText(lot,s.prelim)}</span></div>
       <div class="card2 col gap4"><div class="row"><span class="xs mut">Тип ставки</span><span class="tag">${typeName(s.strat)}</span></div><b class="small">${dissolveText(s.strat)}</b><span class="xs mut">${dissolveSub(s.strat)}</span></div>
@@ -859,6 +864,38 @@ function joinSheet(){
   </div></div>`;
 }
 
+function closedSheet(s,lot){
+  return `<div class="ov ${S._keepSheet?'':'anim'}" data-a="closeSheet"><div class="sheet jsheet" data-stop>
+    <div class="grab"></div>
+    <div class="sb col gap16">
+      <div class="row"><div class="row gap12" style="justify-content:flex-start">${lic(lot)}<div class="col"><b class="small">${lot.name}</b><span class="xs mut">Тираж №${13300+s.id} · ${s.draw}</span></div></div><span class="xs mut">ID ${s.id}</span></div>
+      <div class="col gap4"><span class="xs mut">Собрано</span><b class="h3">${s.total?`${fmt(s.got)} из ${rub(s.total)}`:rub(s.got)}</b><div class="bar"><i style="width:${s.total?s.got/s.total*100:100}%"></i></div></div>
+      <div class="card2 col gap4" style="text-align:center;padding:20px 16px"><b>Сбор закрыт</b><span class="small mut" style="line-height:1.45">Сбор закрывается за 30 минут до тиража — вступить в этот синдикат уже нельзя. Деньги не списывались.</span></div>
+    </div>
+    <div class="sf col gap8"><button class="btn center" data-a="closeSheet">К другим синдикатам</button></div>
+  </div></div>`;
+}
+SCREENS.invite = () => {const s=INV, lot=L(s.lot), p=s.got/s.total*100;
+  return `<div class="screen">
+  <div class="hdr"><span style="width:44px"></span><span class="h3">Приглашение</span><button class="icbtn" data-a="go" data-s="home" aria-label="Закрыть">${I.close}</button></div>
+  <div class="scroll pad col gap16 mt8">
+    <div class="illu" style="height:180px">${people(2)}</div>
+    <div class="h1">Вас пригласили в синдикат</div>
+    <div class="mut small" style="line-height:1.45">${s.owner} зовёт сыграть вместе. Синдикат закрытый — вступить можно только по этой ссылке.</div>
+    <div class="card col gap12">
+      <div class="row" style="align-items:flex-start"><div class="row gap12" style="justify-content:flex-start">${lic(lot)}<div class="col"><b class="small">${lot.name}</b><span class="xs mut">ID ${s.id} · ${s.draw}</span></div></div><span class="tag">${typeName(s.strat)}</span></div>
+      <div class="col"><span class="xs mut">Суперприз</span><span class="big">${spText(lot)}</span></div>
+      <div class="col gap4"><span class="xs mut">Собрано</span><b>${fmt(s.got)} из ${rub(s.total)}</b><div class="bar"><i style="width:${p}%"></i></div><span class="xs mut">${dissolveText(s.strat)} · ${s.people} участн.</span></div>
+    </div>
+  </div>
+  <div class="col gap8" style="padding:16px"><button class="btn" data-a="openSyn" data-id="${s.id}"><span>Вступить</span><span data-cd="${s.ends}">${clock((s.ends-Date.now())/1000)}</span></button><button class="btn ghost center" data-a="go" data-s="home">Смотреть другие синдикаты</button></div>
+</div>`;};
+function errHTML(){ if(!S.err) return '';
+  return `<div class="ov tu" data-stop><div class="sheet" data-stop><div class="grab"></div><div class="sb"><div class="tuwait">
+    <div class="okc" style="background:#3a3a3a;box-shadow:none"><span style="font-size:34px;font-weight:700;color:#fff">!</span></div>
+    <b class="h2">${S.err.ctx==='topup'?'Платёж не прошёл':'Не удалось оплатить'}</b>
+    <span class="small mut" style="line-height:1.45">${S.err.ctx==='topup'?'Банк отклонил операцию. Деньги не списаны — попробуйте ещё раз или выберите другой способ.':'Связь прервалась, деньги не списаны. Попробуйте ещё раз.'}</span></div></div>
+    <div class="sf col gap8"><button class="btn center" data-a="errRetry">Попробовать снова</button>${S.err.ctx==='topup'?'<button class="btn ghost center" data-a="errOther">Выбрать другой способ</button>':'<button class="btn ghost center" data-a="errClose">Закрыть</button>'}</div></div></div>`;}
 /* --- Create --- */
 function createHeader(){
   return `<div class="hdr"><button class="icbtn" data-a="sheet" data-t="cancel" aria-label="Отменить создание">${I.close}</button><span class="h3">Создание синдиката</span><button class="icbtn" data-a="sheet" data-t="proto" aria-label="Профиль">${I.user}</button></div>`;
@@ -1000,7 +1037,7 @@ SCREENS.created = () => {
 </div>`;
 };
 SCREENS.joined = () => {
-  const r=S.lastJoined; const s=SYN.find(x=>x.id===r.id); const lot=L(s.lot);
+  const r=S.lastJoined; const s=synById(r.id); const lot=L(s.lot);
   return `<div class="screen">
   <div class="hdr"><span style="width:44px"></span><span class="h3">Готово</span><button class="icbtn" data-a="go" data-s="my" aria-label="Закрыть">${I.close}</button></div>
   <div class="scroll pad col gap16 mt8">
@@ -1258,8 +1295,9 @@ function sheetHTML(){
       <button class="pset mobonly" data-a="protoTog" aria-expanded="${po?'true':'false'}">Настройки прототипа <span class="chv ${po?'up':''}">${I.chev}</span></button>
       ${po?`<div class="col gap8 mobonly" style="background:#1a1a1a;border-radius:16px;padding:12px">
         ${toggleRow('fullKyc','Полная идентификация',S.fullKyc,false)}
+        ${toggleRow('failPay','Ошибка следующей оплаты',!!S.failPay,false)}
         <span class="xs mut" style="margin:-6px 0 4px">Лимит 200 000 ₽, подсказки новичкам скрываются.</span>
-        <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('rules','Правила')}</div>
+        <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('invite','Приглашение по ссылке')}${jump('closed','Сбор закрыт')}${jump('rules','Правила')}</div>
         <div class="row gap8"><button class="chip" data-a="resetBanners">Вернуть баннеры</button><button class="chip" data-a="pj" data-v="reset">Сбросить всё</button></div>
       </div>`:''}
     </div>`);}
@@ -1267,9 +1305,11 @@ function sheetHTML(){
     return wrap('Настройки синдиката',`<div class="col">
       <button class="sset" data-a="synNotif"><span>Уведомления о синдикате</span><span class="rtog ${S.synNotif!==false?'on':''}" style="padding:0;background:none"><i></i></span></button>
       <button class="sset" data-a="sheet" data-t="docs"><span>Документы и правила</span><span class="chv" style="transform:rotate(-90deg)">${I.chev}</span></button>
-      <button class="sset" ${canLeave?'data-a="stub" data-t="Выход из синдиката: вклад вернётся в кошелёк"':'disabled'}><span style="color:${canLeave?'#ff8a85':'rgba(255,255,255,.35)'}">Покинуть синдикат</span></button>
+      <button class="sset" ${canLeave?'data-a="sheet" data-t="leave"':'disabled'}><span style="color:${canLeave?'#ff8a85':'rgba(255,255,255,.35)'}">Покинуть синдикат</span></button>
       ${canLeave?'':'<span class="xs mut" style="margin-top:6px">Выйти можно только пока идёт сбор.</span>'}
     </div>`);}
+  if(sh.t==='leave'){const m=myFind(S.archId);
+    return wrap('Покинуть синдикат?',`<div class="small mut" style="line-height:1.45">Вклад ${rub(m.contrib)} вернётся в кошелёк. Вступить снова можно, пока идёт сбор.</div>`,'<div class="col gap8"><button class="btn center" data-a="leaveOk">Да, выйти</button><button class="btn ghost center" data-a="sheet" data-t="synset">Остаться</button></div>');}
   if(sh.t==='docs') return wrap('Документы',`<div class="col">${['Условия участия в синдикате','Правила лотереи','Оферта организатора'].map(t=>`<button class="sset" data-a="stub" data-t="Документ откроется в новой вкладке"><span>${t}</span>${I.doc}</button>`).join('')}</div>`,'<button class="btn ghost center" data-a="sheet" data-t="synset">Назад</button>');
   if(sh.t==='mfilter') return `<div class="ov ${S._keepSheet?'':'anim'}" data-a="closeSheet"><div class="sheet" data-stop><div class="grab"></div><div class="sb" style="padding:8px 16px 20px">${filterPanel(S.fctx)}</div></div></div>`;
   if(sh.t==='csort'){const d=S.csD;
@@ -1291,10 +1331,10 @@ function sheetHTML(){
   if(sh.t==='draw'){ const lot=lotC(); const ds=drawsFor(lot);
     return wrap('Тираж',`<div class="xs mut" style="margin-bottom:6px">Доступен тираж, на который уже идут продажи. Сбор закрывается за 30 минут до тиража.</div><div class="list">${ds.map(d=>`<button ${d.blocked?'disabled style="opacity:.4;cursor:default"':''} data-a="${d.blocked?'':'pickDraw'}" data-v="${d.num}"><span class="col"><span>${drawLabel(d).replace('Тираж ','')}</span>${d.blocked?'<span class="xs mut">не успеем собрать — сбор уже закрыт</span>':`<span class="xs mut">ПФ ${PF}%</span>`}</span>${d.blocked?'':`<span class="radio ${S.c.draw===d.num?'on':''}"></span>`}</button>`).join('')}</div>`);
   }
-  if(sh.t==='jtix'){const js=SYN.find(x=>x.id===S.j.id); const jl=L(js.lot);
+  if(sh.t==='jtix'){const js=synById(S.j.id); const jl=L(js.lot);
     return wrap('Билеты синдиката',`<div class="xs mut" style="margin-bottom:10px">${js.tickets.length} шт. · ${fmt(js.bets)} комбинаций</div>${tixView(jl,js.tickets,null,'join'+js.id)}`,'<button class="btn ghost center" data-a="sheet" data-t="syn">Назад к синдикату</button>');}
   if(sh.t==='file'||sh.t==='cfile'){
-    const lot= sh.t==='cfile'? lotC() : L(SYN.find(x=>x.id===S.j.id).lot);
+    const lot= sh.t==='cfile'? lotC() : L(synById(S.j.id).lot);
     const f=lot.fields; let rows='';
     let seed=(S.c&&S.c.gen||0)+7;
     const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
@@ -1363,7 +1403,7 @@ function render(){
   const sc=phone.querySelector('.scroll'); const top=sc?sc.scrollTop:0;
   const sb=phone.querySelector('.sheet .sb'); const stop=sb?sb.scrollTop:0;
   const ae=document.activeElement; const fid=ae&&ae.id&&phone.contains(ae)?ae.id:null; const caret=fid&&ae.selectionStart!=null?ae.selectionStart:null;
-  phone.innerHTML=(SCREENS[S.screen]||SCREENS.home)()+sheetHTML()+topupHTML()+(S.pop?`<div class="pop" style="left:${S.pop.x}px;top:${S.pop.y}px;${S.pop.up?'transform:translateY(-100%)':''}">${HINTS[S.pop.k]||''}<button data-a="closePop" aria-label="Закрыть">${I.close}</button></div>`:'')+(S.toast?`<div class="toast">${S.toast}</div>`:'');
+  phone.innerHTML=(SCREENS[S.screen]||SCREENS.home)()+sheetHTML()+topupHTML()+errHTML()+(S.pop?`<div class="pop" style="left:${S.pop.x}px;top:${S.pop.y}px;${S.pop.up?'transform:translateY(-100%)':''}">${HINTS[S.pop.k]||''}<button data-a="closePop" aria-label="Закрыть">${I.close}</button></div>`:'')+(S.toast?`<div class="toast">${S.toast}</div>`:'');
   const sc2=phone.querySelector('.scroll'); if(sc2&&S._keepScroll)sc2.scrollTop=top;
   const sb2=phone.querySelector('.sheet .sb'); if(sb2&&S._keepSheet)sb2.scrollTop=stop;
   S._keepScroll=true; S._keepSheet=true;
@@ -1436,6 +1476,7 @@ phone.addEventListener('click',e=>{
       if(j==='reset'){setKyc(false);Object.assign(S,{hideOnb:false,hideLim:false,walletOpen:false,screen:'home',sheet:null,c:null,j:null,my:[],returnHome:true,protoOpen:false}); SYN[0].got=2000; render(); break;}
       if(j==='join'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',quitSP:false,quitPF:false,infoOpen:{}}; S.sheet={t:'syn'}; render(); break;}
       if(j==='create'){if(!S.c)S.c=newCreate(); go('create'); break;}
+      if(j==='closed'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',closed:true,infoOpen:{}}; S.sheet={t:'syn'}; render(); break;}
       if(j==='rules'){S.rulesFrom={screen:S.screen}; go('rules'); break;}
       go(j); break;}
     case 'rlNav': rlSet(rlState().i+(+d.v)); break;
@@ -1480,16 +1521,18 @@ phone.addEventListener('click',e=>{
     case 'tuPm': S.tu.method=d.v; render(); break;
     case 'tuClose': if(S.tu&&S.tu.step!=='wait'){S.tu=null; render();} break;
     case 'tuCancel': clearTimeout(S._tuT); S.tu.step='form'; render(); toast('Платёж отменён, деньги не списаны'); break;
-    case 'tuPay': S.tu.step='wait'; render(); S._tuT=setTimeout(()=>{ if(S.tu&&S.tu.step==='wait'){BALANCE+=+S.tu.amt; S.tu.step='done'; render();} }, S.tu.method==='sbp'?2200:1300); break;
+    case 'tuPay': S.tu.step='wait'; render(); S._tuT=setTimeout(()=>{ if(S.tu&&S.tu.step==='wait'&&S.failPay){S.failPay=false; S.tu.step='form'; S.err={ctx:'topup'}; render(); return;} if(S.tu&&S.tu.step==='wait'){BALANCE+=+S.tu.amt; S.tu.step='done'; render();} }, S.tu.method==='sbp'?2200:1300); break;
     case 'tuDone': S.tu=null; render(); break;
-    case 'createPay': {const c=S.c; const lot=lotC(); const st=strategy(c); const sum=createSum(c); const id=360+S.my.length; const contrib=+c.contrib;
+    case 'leaveOk': {const m=myFind(S.archId); BALANCE+=+m.contrib; const sy=synById(S.archId); if(sy){sy.got-=m.contrib; sy.people--;} S.my=S.my.filter(x=>x.id!==S.archId); S.sheet=null; go('my'); toast('Вы вышли из синдиката · '+rub(m.contrib)+' вернулись в кошелёк'); break;}
+    case 'errRetry': case 'errClose': case 'errOther': S.err=null; render(); break;
+    case 'createPay': {if(S.failPay){S.failPay=false; S.err={ctx:'create'}; render(); break;} const c=S.c; const lot=lotC(); const st=strategy(c); const sum=createSum(c); const id=360+S.my.length; const contrib=+c.contrib;
       const d0=drawsFor(lot).find(x=>x.num===c.draw);
       S.my.unshift({lot:c.lot,id,draw:d0?drawLabel(d0).split('— ')[1]:'',status:'Сбор средств',total:st===4?null:sum,got:contrib,contrib,share:contrib/sum*100,owner:true,win:null});
       S.lastCreated={id,lot:c.lot,st,sum,contrib,access:c.access}; S.c=null; go('created'); break;}
     case 'jTix': S.jTixOpen=!S.jTixOpen; S._keepSheet=true; render(); break;
     case 'openSyn': S.jTixOpen=false; S.j={id:+d.id, amount:'', quitSP:false, quitPF:false, infoOpen:{}}; S.sheet={t:'syn'}; S._keepSheet=false; render(); break;
     case 'jpct': S.j.amount=d.v; S.j.pq=d.q?+d.q:null; render(); break;
-    case 'joinPay': {const s=SYN.find(x=>x.id===S.j.id); const amt=+S.j.amount; const share=amt/(s.total||s.got+amt)*100;
+    case 'joinPay': {if(S.failPay){S.failPay=false; S.err={ctx:'join'}; render(); break;} const s=synById(S.j.id); const amt=+S.j.amount; const share=amt/(s.total||s.got+amt)*100;
       s.got+=amt; s.people++; S.my.unshift({lot:s.lot,id:s.id,draw:s.draw,status:'Сбор средств',total:s.total,got:s.got,contrib:amt,share,win:null});
       S.lastJoined={id:s.id,amount:amt,share}; S.j=null; go('joined'); break;}
     case 'copy': try{navigator.clipboard.writeText(d.v).then(()=>toast('Ссылка скопирована'),()=>toast(d.v))}catch(_){toast(d.v)} break;
@@ -1546,13 +1589,18 @@ function renderPanel(){
     <button data-j="profile">Профиль и лимиты</button>
     <button data-j="kyc">Лимиты / KYC</button>
     <button data-j="rules">Правила</button>
+    <button data-j="invite">Приглашение по ссылке</button>
+    <button data-j="closed">Сбор закрыт</button>
   </div>
+  <label class="pk"><input type="checkbox" ${S.failPay?'checked':''} data-j="failTog"> Ошибка следующей оплаты</label>
   <label class="pk"><input type="checkbox" ${S.fullKyc?'checked':''} data-j="kycTog"> Полная идентификация</label>
   <div class="jl"><button data-j="banners">Вернуть баннеры</button><button data-j="reset">↺ Сбросить всё</button></div>${st}`;
 }
 document.getElementById('panel').addEventListener('click',e=>{
   const b=e.target.closest('[data-j]'); if(!b)return; const j=b.dataset.j;
   if(j==='kycTog'){setKyc(!S.fullKyc); render(); return;}
+  if(j==='failTog'){S.failPay=!S.failPay; render(); return;}
+  if(j==='closed'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',closed:true,infoOpen:{}}; S.sheet={t:'syn'}; render(); return;}
   if(j==='banners'){S.hideOnb=false;S.hideLim=false;render();return;}
   if(j==='profile'){go('home'); S.sheet={t:'proto'}; render(); return;}
   if(j==='reset'){setKyc(false);Object.assign(S,{hideOnb:false,hideLim:false,walletOpen:false,screen:'home',sheet:null,c:null,j:null,my:[],returnHome:true}); SYN[0].got=2000; render(); return;}
