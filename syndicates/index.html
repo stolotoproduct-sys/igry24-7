@@ -328,6 +328,11 @@ body{font-family:var(--ft);background:#0f0f0f}
 .opill{font-size:12px;font-weight:700;background:#fff;color:#111;border-radius:12px;padding:3px 9px}
 .osep{height:1px;background:rgba(255,255,255,.15);margin:2px 0}
 .owin{font-size:22px;color:#fff}
+.otypes{width:calc(100% - 104px);align-items:stretch}
+.otype{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;background:rgba(0,0,0,.32);backdrop-filter:blur(6px)}
+.otype b{font-size:13px}.otype>span{font-size:11px;line-height:1.3;color:rgba(255,255,255,.75)}
+.ofile{display:flex;flex-direction:column;gap:3px;font:600 10px/1 monospace;color:#fff}.ofile div{display:flex;gap:4px}.ofile span{width:16px}.ofile em{font-style:normal;color:rgba(255,255,255,.6)}
+.oballs{display:flex;flex-wrap:wrap;gap:4px}.oballs i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#fff;color:#111;font-size:10px;font-weight:700;display:grid;place-items:center}
 .rov{position:absolute;inset:0;z-index:60;background:var(--bg,#1f1f1f);animation:rovIn .28s ease}
 @keyframes rovIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 .rcard{position:relative}.rcard .onav{top:118px}
@@ -659,7 +664,7 @@ function header(){
 function limitErr(){return `<div class="errtx"><span class="ex">!</span><span>Нельзя превысить лимит на операции. Доступно ${rub(LIMIT_LEFT)} — введите сумму меньше. <button data-a="kycw">Увеличить лимит</button></span></div>`}
 function banners(){
   const items=[];
-  if(!S.hideOnb && !S.fullKyc) items.push(['onb','onbAgain','Как работают синдикаты','4 карточки за 30 секунд']);
+  if(!S.hideOnb && !S.fullKyc) items.push(['onb','onbAgain','Как работают синдикаты','5 карточек за 30 секунд']);
   if(!S.hideLim && !S.fullKyc) items.push(['lim','kyc','Увеличить лимит','До 200 000 ₽ в месяц']);
   if(!items.length) return '';
   return `<div class="hscroll" style="margin:10px 0 0;padding:6px 16px 0">${items.map(([k,to,t,d],bi)=>`<div style="position:relative;min-width:${items.length>1?260:322}px;margin-right:4px"><div class="card2 promo" style="position:relative;padding:0"><img src="img/${bi?'glasses':'redhair'}.webp" alt="">
@@ -728,6 +733,7 @@ const SCREENS = {};
 const ONB = [
   {t:'Одному выиграть сложно — попробуйте вместе', d:'Синдикат — это игроки, которые скидываются и покупают много ставок на один тираж. Шансов больше, чем у одного билета.'},
   {t:'Вступите или создайте свой', d:'Выберите готовый синдикат в каталоге или соберите свой: лотерея, ставка, сумма сбора. Свой можно сделать закрытым — для друзей по ссылке.'},
+  {t:'Два типа ставок', d:'Классическая — комбинации подбираются автоматически, их можно скачать файлом. Развёрнутая — основатель сам выбирает числа, все билеты видны участникам.'},
   {t:'Ваша доля = ваш выигрыш', d:'Вкладываете сколько готовы — от минимальной суммы до остатка сбора. Какую часть сбора внесли, такую часть выигрыша и получите: 5 000 ₽ из 10 000 ₽ — это 50%, значит половина приза ваша.'},
   {t:'Проверьте лимит', d:'Вклады считаются в лимите кошелька: 40 000 ₽ в месяц. После полной идентификации — 200 000 ₽.'},
 ];
@@ -735,7 +741,11 @@ function onbExit(){const f=S.onbFrom||{screen:'home'}; S.rulesOv=false; S.screen
 function onbVisual(k){
   if(k===0) return people(0);
   if(k===1) return `<div class="col gap12" style="width:66%"><div class="obtn on">Вступить в синдикат</div><div class="obtn">${I.plus} Создать свой</div></div>`;
-  if(k===2) return `<div class="col gap8 obreak">
+  if(k===2) return `<div class="row gap8 otypes">
+    <div class="otype"><b>Классическая</b><div class="ofile">${[0,1,2].map(x=>`<div>${[0,1,2,3].map(y=>`<span>${(x*7+y*5)%20+1}</span>`).join('')}</div>`).join('')}<em>+ ещё 97</em></div><span>Комбинации — автоматически</span></div>
+    <div class="otype"><b>Развёрнутая</b><div class="oballs">${[3,8,12,19,24,31].map(n=>`<i>${n}</i>`).join('')}</div><span>Числа выбирает основатель</span></div>
+  </div>`;
+  if(k===3) return `<div class="col gap8 obreak">
     <div class="row"><span class="olbl">Сбор</span><b>10 000 ₽</b></div>
     <div class="shbar">${Array.from({length:10},(_,i)=>`<i class="${i<5?'on':''}"></i>`).join('')}</div>
     <div class="row"><span class="olbl"><em class="dot on"></em>Вы — <b>5 000 ₽</b></span><span class="opill">50%</span></div>
@@ -743,7 +753,7 @@ function onbVisual(k){
     <div class="row"><span class="olbl">Выигрыш</span><b>100 000 ₽</b></div>
     <div class="row"><span class="olbl">Вам</span><b class="owin">50 000 ₽</b></div>
   </div>`;
-  return `<div class="col gap12" style="width:84%;align-items:center"><span class="xs" style="color:rgba(255,255,255,.75)">Лимит на операции в месяц</span><b class="rbig">40 000 ₽</b><div class="limbar" style="width:100%"><i style="width:85%"></i><span>Осталось 34 000 ₽</span></div>${S.fullKyc?'':'<button class="limup" data-a="kycw">Увеличить лимит</button>'}</div>`;
+  return `<div class="col gap12" style="width:calc(100% - 112px);align-items:center"><span class="xs" style="color:rgba(255,255,255,.75)">Лимит на операции в месяц</span><b class="rbig">40 000 ₽</b><div class="limbar" style="width:100%"><i style="width:85%"></i><span>Осталось 34 000 ₽</span></div>${S.fullKyc?'':'<button class="limup" data-a="kycw">Увеличить лимит</button>'}</div>`;
 }
 SCREENS.onb = () => {
   const k=S.onbStep, s=ONB[k], last=k===ONB.length-1;
@@ -757,8 +767,7 @@ SCREENS.onb = () => {
   <div class="col gap12" style="padding:16px">
     <div class="dotsnav">${ONB.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>
     <button class="btn center" data-a="${last?'onbSkip':'onbNext'}">${last?'В каталог':'Далее'}</button>
-    <button class="btn ghost center" data-a="rulesOpen">Подробные правила</button>
-    <a class="xs mut" style="text-align:center;text-decoration:underline" href="https://www.stoloto.ru/faq/syndicate" target="_blank" rel="noopener">Правила синдикатов на сайте Столото</a>
+    <a class="btn ghost center" style="text-decoration:none" href="https://www.stoloto.ru/faq/syndicate" target="_blank" rel="noopener">Подробные условия</a>
   </div></div>`;
 };
 /* --- Agreement --- */
@@ -1328,7 +1337,7 @@ function sheetHTML(){
         ${toggleRow('fullKyc','Полная идентификация',S.fullKyc,false)}
         ${toggleRow('failPay','Ошибка следующей оплаты',!!S.failPay,false)}
         <span class="xs mut" style="margin:-6px 0 4px">Лимит 200 000 ₽, подсказки новичкам скрываются.</span>
-        <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('invite','Приглашение по ссылке')}${jump('closed','Сбор закрыт')}${jump('rules','Как это работает')}${jump('rulesFull','Подробные правила')}</div>
+        <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('invite','Приглашение по ссылке')}${jump('closed','Сбор закрыт')}${jump('rules','Как это работает')}</div>
         <div class="row gap8"><button class="chip" data-a="resetBanners">Вернуть баннеры</button><button class="chip" data-a="pj" data-v="reset">Сбросить всё</button></div>
       </div>`:''}
     </div>`);}
@@ -1623,7 +1632,6 @@ function renderPanel(){
     <button data-j="profile">Профиль и лимиты</button>
     <button data-j="kyc">Лимиты / KYC</button>
     <button data-j="rules">Как это работает</button>
-    <button data-j="rulesFull">Подробные правила</button>
     <button data-j="invite">Приглашение по ссылке</button>
     <button data-j="closed">Сбор закрыт</button>
   </div>
