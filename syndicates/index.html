@@ -320,6 +320,14 @@ body{font-family:var(--ft);background:#0f0f0f}
 .onav svg{width:20px;height:20px}.onav.l{left:10px}.onav.r{right:10px}.onav.r svg{transform:scaleX(-1)}
 .obtn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:24px;background:rgba(0,0,0,.35);color:#fff;font-weight:600;font-size:15px}
 .obtn.on{background:#fff;color:#111}.obtn svg{width:18px;height:18px}
+.obreak{width:calc(100% - 112px);padding:14px 16px;border-radius:18px;background:rgba(0,0,0,.32);backdrop-filter:blur(6px)}
+.obreak .row{justify-content:space-between;align-items:center}.obreak b{font-weight:700}
+.olbl{font-size:13px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:6px}.olbl b{color:#fff}
+.shbar{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.shbar i{height:14px;border-radius:4px;background:rgba(255,255,255,.18)}.shbar i.on{background:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(255,255,255,.18)}.dot.on{background:#fff}
+.opill{font-size:12px;font-weight:700;background:#fff;color:#111;border-radius:12px;padding:3px 9px}
+.osep{height:1px;background:rgba(255,255,255,.15);margin:2px 0}
+.owin{font-size:22px;color:#fff}
 .rov{position:absolute;inset:0;z-index:60;background:var(--bg,#1f1f1f);animation:rovIn .28s ease}
 @keyframes rovIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 .rcard{position:relative}.rcard .onav{top:118px}
@@ -720,14 +728,21 @@ const SCREENS = {};
 const ONB = [
   {t:'Одному выиграть сложно — попробуйте вместе', d:'Синдикат — это игроки, которые скидываются и покупают много ставок на один тираж. Шансов больше, чем у одного билета.'},
   {t:'Вступите или создайте свой', d:'Выберите готовый синдикат в каталоге или соберите свой: лотерея, ставка, сумма сбора. Свой можно сделать закрытым — для друзей по ссылке.'},
-  {t:'Вложите сколько готовы', d:'От минимальной суммы до остатка сбора. Какая доля в сборе — такая и доля выигрыша. Если сумму не соберут, это видно заранее: деньги вернутся или сыграем на собранное.'},
+  {t:'Ваша доля = ваш выигрыш', d:'Вкладываете сколько готовы — от минимальной суммы до остатка сбора. Какую часть сбора внесли, такую часть выигрыша и получите: 5 000 ₽ из 10 000 ₽ — это 50%, значит половина приза ваша.'},
   {t:'Проверьте лимит', d:'Вклады считаются в лимите кошелька: 40 000 ₽ в месяц. После полной идентификации — 200 000 ₽.'},
 ];
 function onbExit(){const f=S.onbFrom||{screen:'home'}; S.rulesOv=false; S.screen=f.screen==='onb'?'home':f.screen; S.sheet=f.sheet||null; S._keepScroll=false; S._keepSheet=false; render();}
 function onbVisual(k){
   if(k===0) return people(0);
   if(k===1) return `<div class="col gap12" style="width:66%"><div class="obtn on">Вступить в синдикат</div><div class="obtn">${I.plus} Создать свой</div></div>`;
-  if(k===2) return `<div class="col gap8" style="align-items:center;text-align:center"><span class="xs" style="color:rgba(255,255,255,.75)">Ваш вклад</span><b class="rbig">500 ₽</b><span class="small" style="color:rgba(255,255,255,.85)">доля 25% → <b>25 000 ₽</b> из 100 000 ₽</span></div>`;
+  if(k===2) return `<div class="col gap8 obreak">
+    <div class="row"><span class="olbl">Сбор</span><b>10 000 ₽</b></div>
+    <div class="shbar">${Array.from({length:10},(_,i)=>`<i class="${i<5?'on':''}"></i>`).join('')}</div>
+    <div class="row"><span class="olbl"><em class="dot on"></em>Вы — <b>5 000 ₽</b></span><span class="opill">50%</span></div>
+    <div class="osep"></div>
+    <div class="row"><span class="olbl">Выигрыш</span><b>100 000 ₽</b></div>
+    <div class="row"><span class="olbl">Вам</span><b class="owin">50 000 ₽</b></div>
+  </div>`;
   return `<div class="col gap12" style="width:84%;align-items:center"><span class="xs" style="color:rgba(255,255,255,.75)">Лимит на операции в месяц</span><b class="rbig">40 000 ₽</b><div class="limbar" style="width:100%"><i style="width:85%"></i><span>Осталось 34 000 ₽</span></div>${S.fullKyc?'':'<button class="limup" data-a="kycw">Увеличить лимит</button>'}</div>`;
 }
 SCREENS.onb = () => {
