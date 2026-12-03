@@ -316,6 +316,13 @@ body{font-family:var(--ft);background:#0f0f0f}
 /* illustrations */
 .illu{background:radial-gradient(120% 95% at 50% 100%,var(--red) 0%,color-mix(in srgb,var(--red) 35%,var(--s1)) 55%,var(--s1) 100%)}
 .illu .chars{height:100%;margin:0}
+.onav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);color:#fff;z-index:2}
+.onav svg{width:20px;height:20px}.onav.l{left:10px}.onav.r{right:10px}.onav.r svg{transform:scaleX(-1)}
+.obtn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:24px;background:rgba(0,0,0,.35);color:#fff;font-weight:600;font-size:15px}
+.obtn.on{background:#fff;color:#111}.obtn svg{width:18px;height:18px}
+.rov{position:absolute;inset:0;z-index:60;background:var(--bg,#1f1f1f);animation:rovIn .28s ease}
+@keyframes rovIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.rcard{position:relative}.rcard .onav{top:118px}
 .illu .chars img{height:150px}.illu .chars img.c{height:190px}
 /* promo banners */
 .promo{background:linear-gradient(105deg,var(--red) 0%,color-mix(in srgb,var(--red) 45%,var(--s2)) 60%,var(--s2) 100%)!important;overflow:hidden}
@@ -644,7 +651,7 @@ function header(){
 function limitErr(){return `<div class="errtx"><span class="ex">!</span><span>Нельзя превысить лимит на операции. Доступно ${rub(LIMIT_LEFT)} — введите сумму меньше. <button data-a="kycw">Увеличить лимит</button></span></div>`}
 function banners(){
   const items=[];
-  if(!S.hideOnb && !S.fullKyc) items.push(['onb','onbAgain','Как работают синдикаты','3 карточки за 30 секунд']);
+  if(!S.hideOnb && !S.fullKyc) items.push(['onb','onbAgain','Как работают синдикаты','4 карточки за 30 секунд']);
   if(!S.hideLim && !S.fullKyc) items.push(['lim','kyc','Увеличить лимит','До 200 000 ₽ в месяц']);
   if(!items.length) return '';
   return `<div class="hscroll" style="margin:10px 0 0;padding:6px 16px 0">${items.map(([k,to,t,d],bi)=>`<div style="position:relative;min-width:${items.length>1?260:322}px;margin-right:4px"><div class="card2 promo" style="position:relative;padding:0"><img src="img/${bi?'glasses':'redhair'}.webp" alt="">
@@ -711,20 +718,31 @@ const SCREENS = {};
 
 /* --- Onboarding --- */
 const ONB = [
-  {t:'Скидывайтесь вместе — играйте по-крупному', d:'Синдикат покупает много ставок на общие деньги. Шансов больше, чем у одного билета.'},
-  {t:'Доля выигрыша = доля вклада', d:'Вложили 10% суммы — получите 10% выигрыша синдиката. Всё считает и выплачивает Столото.'},
-  {t:'Не собрали — деньги вернутся', d:'Для каждого синдиката видно заранее, что будет, если сумма не соберётся к закрытию сбора.'},
+  {t:'Одному выиграть сложно — попробуйте вместе', d:'Синдикат — это игроки, которые скидываются и покупают много ставок на один тираж. Шансов больше, чем у одного билета.'},
+  {t:'Вступите или создайте свой', d:'Выберите готовый синдикат в каталоге или соберите свой: лотерея, ставка, сумма сбора. Свой можно сделать закрытым — для друзей по ссылке.'},
+  {t:'Вложите сколько готовы', d:'От минимальной суммы до остатка сбора. Какая доля в сборе — такая и доля выигрыша. Если сумму не соберут, это видно заранее: деньги вернутся или сыграем на собранное.'},
+  {t:'Проверьте лимит', d:'Вклады считаются в лимите кошелька: 40 000 ₽ в месяц. После полной идентификации — 200 000 ₽.'},
 ];
+function onbExit(){const f=S.onbFrom||{screen:'home'}; S.rulesOv=false; S.screen=f.screen==='onb'?'home':f.screen; S.sheet=f.sheet||null; S._keepScroll=false; S._keepSheet=false; render();}
+function onbVisual(k){
+  if(k===0) return people(0);
+  if(k===1) return `<div class="col gap12" style="width:66%"><div class="obtn on">Вступить в синдикат</div><div class="obtn">${I.plus} Создать свой</div></div>`;
+  if(k===2) return `<div class="col gap8" style="align-items:center;text-align:center"><span class="xs" style="color:rgba(255,255,255,.75)">Ваш вклад</span><b class="rbig">500 ₽</b><span class="small" style="color:rgba(255,255,255,.85)">доля 25% → <b>25 000 ₽</b> из 100 000 ₽</span></div>`;
+  return `<div class="col gap12" style="width:84%;align-items:center"><span class="xs" style="color:rgba(255,255,255,.75)">Лимит на операции в месяц</span><b class="rbig">40 000 ₽</b><div class="limbar" style="width:100%"><i style="width:85%"></i><span>Осталось 34 000 ₽</span></div>${S.fullKyc?'':'<button class="limup" data-a="kycw">Увеличить лимит</button>'}</div>`;
+}
 SCREENS.onb = () => {
-  const s=ONB[S.onbStep];
-  return `<div class="screen"><div class="row" style="padding:16px"><span></span><button class="small mut" style="font-weight:600;padding:8px" data-a="onbSkip">Пропустить</button></div>
+  const k=S.onbStep, s=ONB[k], last=k===ONB.length-1;
+  return `<div class="screen"><div class="row" style="padding:16px"><span class="xs mut">${k+1} / ${ONB.length}</span><button class="small mut" style="font-weight:600;padding:8px" data-a="onbSkip">Пропустить</button></div>
   <div class="scroll pad col gap24">
-    <div class="illu">${people(S.onbStep)}<span class="tag" style="position:absolute;top:16px;left:16px">${S.onbStep+1} / ${ONB.length}</span></div>
+    <div class="illu">${onbVisual(k)}
+      ${k>0?`<button class="onav l" data-a="onbPrev" aria-label="Назад">${I.back}</button>`:''}
+      ${!last?`<button class="onav r" data-a="onbNext" aria-label="Дальше">${I.back}</button>`:''}</div>
     <div class="col gap12"><div class="h1">${s.t}</div><div class="mut" style="line-height:1.45">${s.d}</div></div>
   </div>
-  <div class="col gap16" style="padding:16px">
-    <div class="dotsnav">${ONB.map((_,i)=>`<i class="${i===S.onbStep?'on':''}"></i>`).join('')}</div>
-    <button class="btn center" data-a="onbNext">${S.onbStep<ONB.length-1?'Далее':'Понятно'}</button>
+  <div class="col gap12" style="padding:16px">
+    <div class="dotsnav">${ONB.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>
+    <button class="btn center" data-a="${last?'onbSkip':'onbNext'}">${last?'В каталог':'Далее'}</button>
+    <button class="btn ghost center" data-a="rulesOpen">Подробные правила</button>
   </div></div>`;
 };
 /* --- Agreement --- */
@@ -1205,7 +1223,7 @@ const RULES=[
   ['Лимиты','Вклады и сбор учитываются в лимите на операции: 40 000 ₽ в месяц при упрощённой идентификации, 200 000 ₽ — при полной.'],
   ['Выплаты','Выигрыш зачисляется в кошелёк после тиража по вашей доле. Историю синдикатов и выплат видно в «Мои синдикаты» → «Архив».'],
 ];
-const RL_N=7;
+const RL_N=6; const RL_IDX=[1,2,3,4,5,6];
 function rlState(){S.rl=S.rl||{i:0,pay:[],vk:500,type:'exp',keep:true,step:0,drawn:false};return S.rl}
 function rlIllo(k){const r=rlState();
   if(k===0){const parts=[['purple',600],['mustache',900],['redhair',500]];const got=r.pay.reduce((a,x)=>a+parts[x][1],0);
@@ -1244,24 +1262,21 @@ function rlIllo(k){const r=rlState();
       :`<div class="rwin dim">? ₽</div><button class="limup" style="align-self:center" data-a="rlDraw">Провести тираж</button>`}</div>`;}
   return '';}
 const RL=[
-  ['Вместе — больше ставок','Игроки скидываются на один тираж. «Столото» покупает ставки и делит выигрыш по вкладам.'],
   ['Ваша доля','Доля = ваш вклад / сумма сбора. Подвигайте ползунок.'],
-  ['Создать свой','Пять шагов — и синдикат в каталоге. Публичный видят все, по приглашению — только по ссылке.'],
-  ['Два типа ставок','Развёрнутая — числа выбирает основатель. Классическая — комбинации генерируются автоматически.'],
+  ['Как создать','Пять шагов — и синдикат в каталоге. Публичный видят все, по приглашению — только по ссылке.'],
+  ['Два типа ставок','Развёрнутая — числа выбирает основатель. Классическая — комбинации генерируются автоматически, их можно скачать файлом.'],
   ['Если не собрали','По умолчанию играем на то, что собрали. Если выключить — синдикат распадётся и вернёт деньги.'],
   ['Лимиты','Вклады считаются в лимите на операции кошелька. Больше лимит — после полной идентификации.'],
   ['Выплаты','Выигрыш приходит в кошелёк сразу после тиража — по вашей доле.'],
 ];
 SCREENS.rules = () => {const r=rlState(); return `<div class="screen">
-  <div class="hdr"><button class="icbtn" data-a="rulesBack" aria-label="Назад">${I.back}</button><span class="h3">Как это работает</span><span class="xs mut" style="width:44px;text-align:right" data-rlo="cnt">${r.i+1}/${RL_N}</span></div>
+  <div class="hdr"><span class="xs mut" style="width:44px" data-rlo="cnt">${r.i+1}/${RL_N}</span><span class="h3">Подробные правила</span><button class="icbtn" data-a="rulesBack" aria-label="Закрыть">${I.close}</button></div>
   <div class="scroll col" style="padding-top:8px">
     <div class="rwrap"><div class="rtrack" style="transform:translateX(${-r.i*100}%)">
-      ${RL.map(([t,d],k)=>`<div class="rslide"><div class="rcard">${rlIllo(k)}<div class="col gap8" style="padding:16px 18px 20px"><b class="rtitle">${t}</b><span class="small" style="line-height:1.45;color:rgba(255,255,255,.7)">${d}</span></div></div></div>`).join('')}
+      ${RL.map(([t,d],k)=>`<div class="rslide"><div class="rcard">${rlIllo(RL_IDX[k])}${k>0?`<button class="onav l" data-a="rlNav" data-v="-1" aria-label="Назад">${I.back}</button>`:''}${k<RL_N-1?`<button class="onav r" data-a="rlNav" data-v="1" aria-label="Дальше">${I.back}</button>`:''}<div class="col gap8" style="padding:16px 18px 20px"><b class="rtitle">${t}</b><span class="small" style="line-height:1.45;color:rgba(255,255,255,.7)">${d}</span></div></div></div>`).join('')}
     </div></div>
-    <div class="row" style="padding:14px 16px 0">
-      <button class="icbtn" data-a="rlNav" data-v="-1" aria-label="Назад" data-rlo="prev" ${r.i===0?'disabled':''}>${I.back}</button>
+    <div class="row" style="padding:14px 16px 0;justify-content:center">
       <div class="rdots">${RL.map((_,k)=>`<button class="${k===r.i?'on':''}" data-a="rlGo" data-v="${k}" aria-label="Карточка ${k+1}"></button>`).join('')}</div>
-      <button class="icbtn" data-a="rlNav" data-v="1" aria-label="Дальше" data-rlo="next" style="transform:scaleX(-1)" ${r.i===RL_N-1?'disabled':''}>${I.back}</button>
     </div>
     <a class="xs mut" style="text-align:center;margin:18px 0 12px;text-decoration:underline" href="https://www.stoloto.ru/faq/syndicate" target="_blank" rel="noopener">Полные правила и FAQ</a>
   </div>
@@ -1297,7 +1312,7 @@ function sheetHTML(){
         ${toggleRow('fullKyc','Полная идентификация',S.fullKyc,false)}
         ${toggleRow('failPay','Ошибка следующей оплаты',!!S.failPay,false)}
         <span class="xs mut" style="margin:-6px 0 4px">Лимит 200 000 ₽, подсказки новичкам скрываются.</span>
-        <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('invite','Приглашение по ссылке')}${jump('closed','Сбор закрыт')}${jump('rules','Правила')}</div>
+        <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('invite','Приглашение по ссылке')}${jump('closed','Сбор закрыт')}${jump('rules','Как это работает')}${jump('rulesFull','Подробные правила')}</div>
         <div class="row gap8"><button class="chip" data-a="resetBanners">Вернуть баннеры</button><button class="chip" data-a="pj" data-v="reset">Сбросить всё</button></div>
       </div>`:''}
     </div>`);}
@@ -1403,7 +1418,7 @@ function render(){
   const sc=phone.querySelector('.scroll'); const top=sc?sc.scrollTop:0;
   const sb=phone.querySelector('.sheet .sb'); const stop=sb?sb.scrollTop:0;
   const ae=document.activeElement; const fid=ae&&ae.id&&phone.contains(ae)?ae.id:null; const caret=fid&&ae.selectionStart!=null?ae.selectionStart:null;
-  phone.innerHTML=(SCREENS[S.screen]||SCREENS.home)()+sheetHTML()+topupHTML()+errHTML()+(S.pop?`<div class="pop" style="left:${S.pop.x}px;top:${S.pop.y}px;${S.pop.up?'transform:translateY(-100%)':''}">${HINTS[S.pop.k]||''}<button data-a="closePop" aria-label="Закрыть">${I.close}</button></div>`:'')+(S.toast?`<div class="toast">${S.toast}</div>`:'');
+  phone.innerHTML=(SCREENS[S.screen]||SCREENS.home)()+sheetHTML()+(S.rulesOv?`<div class="rov">${SCREENS.rules()}</div>`:'')+topupHTML()+errHTML()+(S.pop?`<div class="pop" style="left:${S.pop.x}px;top:${S.pop.y}px;${S.pop.up?'transform:translateY(-100%)':''}">${HINTS[S.pop.k]||''}<button data-a="closePop" aria-label="Закрыть">${I.close}</button></div>`:'')+(S.toast?`<div class="toast">${S.toast}</div>`:'');
   const sc2=phone.querySelector('.scroll'); if(sc2&&S._keepScroll)sc2.scrollTop=top;
   const sb2=phone.querySelector('.sheet .sb'); if(sb2&&S._keepSheet)sb2.scrollTop=stop;
   S._keepScroll=true; S._keepSheet=true;
@@ -1442,11 +1457,13 @@ phone.addEventListener('click',e=>{
     S.pop={k:d.k,x,y,up:!below}; render(); return;}
   if(a==='closePop'){S.pop=null;render();return}
   switch(a){
-    case 'go': if(d.s==='onbAgain'){S.onbStep=0;S.returnHome=true;go('onb')} else go(d.s); break;
+    case 'go': if(d.s==='onbAgain'){S.onbStep=0;S.onbFrom={screen:'home'};go('onb')} else go(d.s); break;
     case 'back': go('home'); break;
     case 'stub': toast(d.t||'Вне прототипа'); break;
-    case 'onbNext': if(S.onbStep<ONB.length-1){S.onbStep++;render()} else go(S.returnHome?'home':'agree'); break;
-    case 'onbSkip': go(S.returnHome?'home':'agree'); break;
+    case 'onbNext': if(S.onbStep<ONB.length-1){S.onbStep++;render()} else onbExit(); break;
+    case 'onbPrev': if(S.onbStep>0){S.onbStep--;render()} break;
+    case 'rulesOpen': S.rulesOv=true; rlState().i=0; render(); break;
+    case 'onbSkip': onbExit(); break;
     case 'agree': S[d.k]=!S[d.k]; render(); break;
     case 'agreeOk': S.returnHome=true; go('home'); break;
     case 'createBack': go(S.prevScreen||'home'); break;
@@ -1470,14 +1487,15 @@ phone.addEventListener('click',e=>{
     case 'step': S.c.count=Math.min(999,Math.max(1,(S.c.count||0)+ +d.v)); S.c.sumInput=String(S.c.count*lotC().price); render(); break;
     case 'regen': if(S.c.gen<5){S.c.gen++; toast('Комбинации сгенерированы заново')} break;
     case 'dl': toast('Файл combinations.csv скачан'); break;
-    case 'rules': S.rulesFrom={screen:S.screen,sheet:S.sheet}; S.sheet=null; go('rules'); break;
+    case 'rules': S.onbFrom={screen:S.screen,sheet:S.sheet}; S.sheet=null; S.onbStep=0; go('onb'); break;
     case 'protoTog': S.protoOpen=!S.protoOpen; S._keepSheet=true; render(); break;
     case 'pj': {const j=d.v; S.sheet=null;
       if(j==='reset'){setKyc(false);Object.assign(S,{hideOnb:false,hideLim:false,walletOpen:false,screen:'home',sheet:null,c:null,j:null,my:[],returnHome:true,protoOpen:false}); SYN[0].got=2000; render(); break;}
       if(j==='join'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',quitSP:false,quitPF:false,infoOpen:{}}; S.sheet={t:'syn'}; render(); break;}
       if(j==='create'){if(!S.c)S.c=newCreate(); go('create'); break;}
       if(j==='closed'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',closed:true,infoOpen:{}}; S.sheet={t:'syn'}; render(); break;}
-      if(j==='rules'){S.rulesFrom={screen:S.screen}; go('rules'); break;}
+      if(j==='rules'){S.onbFrom={screen:S.screen}; S.onbStep=0; go('onb'); break;}
+      if(j==='rulesFull'){S.onbFrom={screen:S.screen}; S.onbStep=0; go('onb'); S.rulesOv=true; render(); break;}
       go(j); break;}
     case 'rlNav': rlSet(rlState().i+(+d.v)); break;
     case 'rlGo': rlSet(+d.v); break;
@@ -1486,7 +1504,7 @@ phone.addEventListener('click',e=>{
     case 'rlType': rlState().type=d.v; render(); break;
     case 'rlKeep': {const r=rlState(); r.keep=!r.keep; render(); break;}
     case 'rlDraw': rlState().drawn=true; render(); break;
-    case 'rulesBack': {const f=S.rulesFrom||{screen:'home'}; S.screen=f.screen; S.sheet=f.sheet; S._keepScroll=false; S._keepSheet=false; render(); break;}
+    case 'rulesBack': S.rulesOv=false; render(); break;
     case 'openArch': S.archId=+d.id; S.memAll=false; go('arch'); break;
     case 'memAll': S.memAll=!S.memAll; S._keepScroll=true; render(); break;
     case 'synNotif': S.synNotif=!S.synNotif; S._keepSheet=true; render(); break;
@@ -1588,7 +1606,8 @@ function renderPanel(){
     <button data-j="my">Мои синдикаты</button>
     <button data-j="profile">Профиль и лимиты</button>
     <button data-j="kyc">Лимиты / KYC</button>
-    <button data-j="rules">Правила</button>
+    <button data-j="rules">Как это работает</button>
+    <button data-j="rulesFull">Подробные правила</button>
     <button data-j="invite">Приглашение по ссылке</button>
     <button data-j="closed">Сбор закрыт</button>
   </div>
@@ -1606,7 +1625,8 @@ document.getElementById('panel').addEventListener('click',e=>{
   if(j==='reset'){setKyc(false);Object.assign(S,{hideOnb:false,hideLim:false,walletOpen:false,screen:'home',sheet:null,c:null,j:null,my:[],returnHome:true}); SYN[0].got=2000; render(); return;}
   if(j==='join'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',quitSP:false,quitPF:false,infoOpen:{}}; S.sheet={t:'syn'}; render(); return;}
   if(j==='create'){if(!S.c)S.c=newCreate(); return go('create')}
-  if(j==='rules'){S.rulesFrom={screen:S.screen}; S.sheet=null; return go('rules')}
+  if(j==='rules'){S.onbFrom={screen:S.screen}; S.sheet=null; S.onbStep=0; return go('onb')}
+  if(j==='rulesFull'){S.onbFrom={screen:S.screen}; S.sheet=null; S.onbStep=0; go('onb'); S.rulesOv=true; render(); return;}
   S.sheet=null;
   go(j);
 });
