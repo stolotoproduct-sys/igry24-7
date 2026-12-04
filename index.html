@@ -11401,7 +11401,7 @@ function simulate(ops){const YF=SEA-40,dt=1/120,Y=[],X=[];let t=0,x=0,y=REST_Y,v
   if(!o)return 0;
   if(o.op==='boost'||o.op==='shield')return Math.max(.12,ta);            /* подхватывает на вершине */
   if(o.op==='water')return Math.max(.1,fallTo(y,vy,WTR_Y));               /* батут на воде: падает до самой воды */
-  if(o.op==='block'||isRocket(o)){let u=vy<0?ta+ri(0,18)/100:ri(14,30)/100; /* ракета догоняет у вершины / на спуске */
+  if(o.op==='block'||o.op==='-'||isRocket(o)){let u=vy<0?ta+ri(0,18)/100:ri(14,30)/100; /* ракета догоняет у вершины / на спуске */
    while(u>.1&&yAt(y,vy,u)>YF-34)u-=.03;return Math.max(.1,u)}
   /* шарик-батут ниже вершины: самолёт падает на него сверху */
   const base=Math.max(ya,y);let yt=Math.min(YF,base+(base<40?ri(180,340):ri(55,115)));if(yt<base+18)yt=Math.min(YF+6,base+18);return Math.max(.06,fallTo(y,vy,yt))}
@@ -11410,7 +11410,7 @@ function simulate(ops){const YF=SEA-40,dt=1/120,Y=[],X=[];let t=0,x=0,y=REST_Y,v
   if(t>=TR&&phase==='launch'){phase='fly';vy=-Math.sqrt(2*GRV*(y-apex0));next=TR+plan(y,vy,ops[0])}
   if(phase==='fly'&&t>=next&&k<ops.length&&!(t>=b0&&t<b1)){const o=ops[k];ev.push({...o,t,x,y,k});
    if(o.op==='kill'){phase='fall';vy=Math.max(vy,80)}
-   else if(o.op==='/'){vy=Math.min(Math.max(vy,0)+ri(150,210),Math.max(90,(YF-y)*3.2))}                  /* удар ракеты: резко вниз */
+   else if(o.op==='/'||o.op==='-'){vy=Math.min(Math.max(vy,0)+ri(150,210),Math.max(90,(YF-y)*3.2))}                  /* удар ракеты: резко вниз */
    else if(o.op==='boost'){b0=t;b1=t+o.d;bY=y;vy=0;ev[ev.length-1].d=o.d}
    else if(o.op==='water'){const ap=o.h||ri(-720,-360);ev[ev.length-1].h=ap;vy=-Math.sqrt(2*GRV*Math.max(40,y-ap))}   /* батут на воде: подкидывает в небо, почти в космос */
    else if(NOOP(o)){}                                                   /* щит / отражённая ракета — траектория та же */
@@ -11476,7 +11476,7 @@ function makeAnim(d){
    if(isRocket(e)||e.op==='block')front+=`<div class="cr-rocket${e.op==='kill'?' kill':''}${e.op==='block'?' blk':''}" data-i="${i}">${spr('rocket',40)}</div>`;
    else if(e.op==='water')back+=wo(wx,WTR_Y,'wtr',`<div class="cr-wtr"><i class="net"></i><i class="leg l"></i><i class="leg r"></i><i class="buoy"></i><small>Батут</small></div>`);
    else if(e.op==='boost'||e.op==='shield')back+=wo(wx,e.y,'bon pu '+e.op,`<div class="cr-pu"><i>${e.op==='boost'?'⚡':'🛡'}</i><small>${e.op==='boost'?'Ускорение':'Щит'}</small></div>`);
-   else back+=wo(wx,e.y+14,'bon'+(DL[i]<0?' neg':DL[i]>=500?' mul':'')+(e.op==='star'?' star':''),`<div class="cr-bon"><b>${rubLab(e,i)}</b></div>`)});
+   else back+=wo(wx,e.op==='-'?e.y-8:e.y+14,'bon'+(DL[i]<0?' neg':DL[i]>=500?' mul':'')+(e.op==='star'?' star':''),`<div class="cr-bon"><b>${rubLab(e,i)}</b></div>`)});
   back+=wo(SLX,SEA+8,'sling',slingHTML());
   /* поле цифр как в референсе: много бонусов вокруг, самолёт собирает только те, что на его пути */
   const xs=sim.X,xAt=wx=>{let lo=0,hi=xs.length-1;while(lo<hi){const m=(lo+hi)>>1;if(xs[m]<wx)lo=m+1;else hi=m}return lo};
@@ -11555,9 +11555,11 @@ function makeAnim(d){
   cur=applyOp(cur,e);if(e.op==='star')star=true;
   if(isRocket(e)){A.shake=1;A.kick=.08;flash('fire');boom(E.fx,HX+6,hy+2);SFX.boom&&SFX.boom();haptic&&haptic(28);
    sub(e.op==='kill'?'Ракета сбила самолёт!':`Ракета! ${rubLab(e,i)}`)}
+  else if(e.op==='-'){const b=E.wo.find(o=>o.classList.contains('bon')&&Math.abs(+o.dataset.wx-HX-e.x)<1);if(b)b.classList.add('got');
+   A.shake=.6;A.kick=.05;flash('fire');SFX.boom&&SFX.boom();haptic&&haptic(20);sub(`Минус ${rubLab(e,i)} — самолёт сбросило вниз`)}
   else{const b=E.wo.find(o=>o.classList.contains('bon')&&Math.abs(+o.dataset.wx-HX-e.x)<1);if(b)b.classList.add('got');if(b&&!b.classList.contains('pu'))b.classList.add('tramp');
    burst(E.fx,HX+10,hy-2,opLabel(e),e.op==='star'||cur>=50);A.kick=.03;
-   SFX.price&&SFX.price();haptic&&haptic(10);sub(e.op==='star'?'Золотая звезда — суперприз!':e.op==='-'?`Минус ${rubLab(e,i)}`:`Бонус ${rubLab(e,i)}`)}
+   SFX.price&&SFX.price();haptic&&haptic(10);sub(e.op==='star'?'Золотая звезда — суперприз!':`Бонус ${rubLab(e,i)}`)}
   setX(cur,e,i,hy)}
  /* вместо столбика сумм над самолётом — одна всплывающая сумма события, итог крупно сверху */
  function setX(v,e,i,hy){const E=A.el;if(e.op!=='kill'&&e.op!=='star'&&hy!=null)floatTxt(E.fx,HX+8,hy-26,rubLab(e,i),isRocket(e)||e.op==='-'?'bad':'good');
