@@ -11412,7 +11412,7 @@ function simulate(ops){const YF=SEA-40,dt=1/120,Y=[],X=[];let t=0,x=0,y=REST_Y,v
    if(o.op==='kill'){phase='fall';vy=Math.max(vy,80)}
    else if(o.op==='/'){vy=Math.min(Math.max(vy,0)+ri(150,210),Math.max(90,(YF-y)*3.2))}                  /* удар ракеты: резко вниз */
    else if(o.op==='boost'){b0=t;b1=t+o.d;bY=y;vy=0;ev[ev.length-1].d=o.d}
-   else if(o.op==='water'){const ap=o.h||ri(-900,-420);ev[ev.length-1].h=ap;vy=-Math.sqrt(2*GRV*Math.max(40,y-ap))}   /* батут на воде: подкидывает в небо, почти в космос */
+   else if(o.op==='water'){const ap=o.h||ri(-720,-360);ev[ev.length-1].h=ap;vy=-Math.sqrt(2*GRV*Math.max(40,y-ap))}   /* батут на воде: подкидывает в небо, почти в космос */
    else if(NOOP(o)){}                                                   /* щит / отражённая ракета — траектория та же */
    else{const ap=y<150?y-ri(30,80):Math.max(70,Math.min(y-40,ri(70,135)));vy=-Math.sqrt(2*GRV*Math.max(20,y-ap))}  /* шарик-батут; высоко в небе — короткий подскок, дальше вниз */
    k++;
@@ -11433,19 +11433,19 @@ function simulate(ops){const YF=SEA-40,dt=1/120,Y=[],X=[];let t=0,x=0,y=REST_Y,v
   t+=dt}
  out.end=t;return out}
 /* растягиваем полёт до 30–60 с ускорителями (и иногда щитом) — сумма от этого не меняется */
-function withPowerups(ops){const goal=ri(32,50);
+function withPowerups(ops){const goal=ri(28,42);
  for(let tr=0;tr<8;tr++){const o=ops.map(x=>({...x}));
   const slots=()=>o.map((x,i)=>i).filter(i=>i<o.length-1&&['+','*','/'].includes(o[i].op)&&!NOOP(o[i+1]));
   if(Math.random()<.4){const sl=slots().filter(i=>o[i].op!=='/');if(sl.length){const j=pick(sl);o.splice(j+1,0,{op:'shield',n:0},{op:'block',n:0})}}
   {/* красные «−N ₽»: шарик отнимает сумму, следующий плюс её возвращает — до любого «×»/«÷», поэтому итог тиража не меняется */
    let v=0;const vals=o.map(x=>(v=applyOp(v,x),v));const cand=[];
    for(let i=0;i<o.length-1;i++){if(o[i].op!=='+')continue;let k=i+1;while(k<o.length&&NOOP(o[k]))k++;if(k<o.length&&o[k].op==='+'&&o[k].n>=1&&vals[i]>=1)cand.push([i,k])}
-   const nm=Math.min(cand.length,ri(1,3));for(let m=0;m<nm;m++){const c=cand.splice(Math.floor(Math.random()*cand.length),1)[0];if(!c)break;const [i,k]=c;let vi=0;for(let q=0;q<=i;q++)vi=applyOp(vi,o[q]);const a=Math.max(1,Math.min(vi,pick([1,2,3,5,10]),o[k].n+vi));
+   const nm=Math.min(cand.length,ri(1,3));for(let m=0;m<nm;m++){const c=cand.splice(Math.floor(Math.random()*cand.length),1)[0];if(!c)break;const [i,k]=c;let vi=0;for(let q=0;q<=i;q++)vi=applyOp(vi,o[q]);const a=Math.max(1,Math.min(vi,pick([2,3,5,10,10,15,20])));
     o[k]={...o[k],n:o[k].n+a};o.splice(i+1,0,{op:'-',n:a});cand.forEach(x=>{if(x[0]>i)x[0]++;if(x[1]>i)x[1]++})}}
   {const nbst=Math.random()<.5?1:2;for(let b=0;b<nbst;b++){const sl=slots().filter(i=>o[i].op!=='/');if(!sl.length)break;const j=sl[Math.floor((b+.5)*sl.length/nbst)]??pick(sl);o.splice(j+1,0,{op:'boost',n:0,d:ri(30,40)/10})}}   /* ускорения: 1–2 за полёт */
   const s0=simulate(o),T0=(s0.tW||s0.tS||s0.end);const def=goal-T0;
   /* полёт растягиваем батутами на воде: каждый подкидывает самолёт высоко в небо (~4 с в воздухе) */
-  const nb=Math.max(1,Math.min(4,Math.round(def/4.2)));
+  const nb=Math.max(1,Math.min(3,Math.round(def/4.5)));
   for(let b=0;b<nb;b++){const sl=slots();if(!sl.length)break;const j=sl[Math.floor((b+.5)*sl.length/nb)]??pick(sl);o.splice(j+1,0,{op:'water',n:0})}
   const s1=simulate(o),T1=s1.tW||s1.tS||s1.end;if(T1>=28&&T1<=64)return o;if(tr===7)return o}
  return ops}
@@ -11482,11 +11482,13 @@ function makeAnim(d){
   const xs=sim.X,xAt=wx=>{let lo=0,hi=xs.length-1;while(lo<hi){const m=(lo+hi)>>1;if(xs[m]<wx)lo=m+1;else hi=m}return lo};
   const farX=(sim.xW||xs[xs.length-1])+260;
   for(let wx=60;wx<farX;wx+=ri(38,64)){   /* суммы в рублях длиннее «+2» — шариков вдвое меньше, чтобы не было каши */
-   const i=xAt(wx-HX),py=sim.Y[i],yy=Math.min(SEA-46,Math.max(-1100,py+ri(-190,190)));if(Math.abs(yy-py)<44)continue;if(ev.some(e=>Math.abs(HX+e.x-wx)<36&&Math.abs(e.y-yy)<40))continue;
+   const i=xAt(wx-HX),py=sim.Y[i],yy=Math.min(SEA-46,Math.max(-1100,py+ri(-200,200)));
+   /* не ставим декоративные суммы туда, где пролетает самолёт: проверяем путь ±70 px по горизонтали (самолёт + сумма над ним) */
+   let near=false;for(let dx=-70;dx<=70&&!near;dx+=10){const j=xAt(wx+dx-HX),qy=sim.Y[j];if(yy>qy-80&&yy<qy+50)near=true}if(near)continue;if(ev.some(e=>Math.abs(HX+e.x-wx)<36&&Math.abs(e.y-yy)<40))continue;
    /* высоко в небе — 70% сумм от 1 000 ₽, у воды — мелочь; каждый пятый шарик красный «−» */
    const hi=yy<60,lo=yy>SEA-110,neg=Math.random()<.2;
    const r=hi?(Math.random()<.7?pick([1000,1500,2000,3000,5000,10000]):pick([300,500,700])):lo?pick([100,100,200,300]):(Math.random()<.3?pick([500,1000,2000]):pick([100,200,300,500]));
-   back+=wo(wx,yy,'bon deco'+(neg?' neg':r>=1000?' mul':''),`<div class="cr-bon"><b>${neg?'−':'+'}${fmt(neg?Math.max(100,Math.round(r/2/100)*100):r)} ₽</b></div>`)}
+   back+=wo(wx,yy,'bon deco'+(neg?' neg':r>=1000?' mul':''),`<div class="cr-bon"><b>${neg?'−':'+'}${fmt(r)} ₽</b></div>`)}
   if(sim.tW)back+=wo(HX+sim.xW-46,LAND_Y+17,'deck',`<div class="cr-deck"><i></i></div>`);
   w.innerHTML=back;fx.innerHTML=front;
   pl.innerHTML=`<svg class="cr-band" id="crBand" viewBox="0 0 360 280" preserveAspectRatio="none"><path d=""/></svg><div class="cr-puffs" id="crPuffs">${'<i></i>'.repeat(28)}</div><div class="cr-hero" id="crHero">${plane('hero',PW)}</div><div class="cr-tag" id="crTag"><div class="cr-stack" id="crStack"></div><b id="crAmt"></b></div>`;
