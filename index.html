@@ -2887,6 +2887,28 @@ button.nt-foot{display:block;width:calc(100% - 32px);margin:0 16px 16px;height:4
 
 </style>
 <style>
+/* ===== v5: камера отъезжает в небо, батут на воде, плашка «ты в тираже» ===== */
+.cr-bg{overflow:visible;background:none}
+.cr-bg::before{content:"";position:absolute;left:-1200px;width:3000px;top:-2600px;height:2880px;background:linear-gradient(180deg,#000 0%,#010310 45%,#040b2c 80%,#071338 90.3%,#0d2263 94.6%,#1a3f94 100%);pointer-events:none}
+.cr-space{position:absolute;left:-1200px;width:3000px;top:-2600px;height:2500px;opacity:0;pointer-events:none;
+ background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000),radial-gradient(1px 1px at 90px 80px,#cfe0ff,#0000),radial-gradient(2px 2px at 140px 20px,#fff8d6,#0000),radial-gradient(1px 1px at 60px 120px,#fff,#0000),radial-gradient(1.5px 1.5px at 170px 140px,#bcd4ff,#0000);
+ background-size:190px 170px;-webkit-mask:linear-gradient(180deg,#000 70%,#0000);mask:linear-gradient(180deg,#000 70%,#0000)}
+.cr-sea{left:-1200px;right:-1400px}
+.cr-sea .cr-ly.wav,.cr-sea .cr-ly.wav2{width:3000px}
+.cr-wtr{position:absolute;left:-36px;top:-8px;width:72px;height:30px;transform-origin:50% 100%;animation:crbob 2s ease-in-out infinite}
+.cr-wtr .net{position:absolute;left:0;right:0;top:0;height:10px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#1b2a55 0 45%,#2f86ff 46% 62%,#cfeeff 63% 100%);box-shadow:0 0 12px #5fc8ffaa}
+.cr-wtr .leg{position:absolute;top:6px;width:4px;height:16px;border-radius:2px;background:#cfeeff}
+.cr-wtr .leg.l{left:12px;transform:rotate(12deg)}.cr-wtr .leg.r{right:12px;transform:rotate(-12deg)}
+.cr-wtr .buoy{position:absolute;left:4px;right:4px;top:20px;height:8px;border-radius:50%;background:repeating-linear-gradient(90deg,#ff5a5a 0 10px,#fff 10px 20px);box-shadow:0 3px 6px #0008}
+.cr-wtr small{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font:700 11px/1 ALS Sirius Pro,system-ui,sans-serif;color:#cfeeff;text-shadow:0 1px 2px #000;white-space:nowrap}
+.cr-wo.wtr.boing .cr-wtr{animation:crwboing .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes crwboing{0%{transform:scaleY(1)}20%{transform:scale(1.15,.55)}55%{transform:scale(.92,1.2)}100%{transform:scale(1)}}
+.cr-bought{margin:0 16px 12px;padding:12px 14px;border-radius:14px;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#2f86ff33,#2f86ff14);border:1.5px solid #5fc8ff;box-shadow:inset 0 0 24px #2f86ff22;color:#fff}
+.cr-bought .ic{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#2f86ff;font-size:18px;box-shadow:0 0 14px #5fc8ffaa}
+.cr-bought b{display:block;font:700 15px/20px ALS Sirius Pro,system-ui,sans-serif}
+.cr-bought small{display:block;margin-top:2px;font:400 12px/16px ALS Sirius Pro,system-ui,sans-serif;color:#cfe3ffcc}
+.cr-bought.flash{animation:crbought 1.6s ease-out}
+@keyframes crbought{0%{transform:scale(.96);box-shadow:0 0 0 0 #5fc8ffcc,inset 0 0 24px #2f86ff22}35%{transform:scale(1.02);box-shadow:0 0 0 10px #5fc8ff00,inset 0 0 30px #5fc8ff55}100%{transform:scale(1);box-shadow:0 0 0 0 #5fc8ff00,inset 0 0 24px #2f86ff22}}
 /* ===== нижнее меню и логотип 24/7 ===== */
 #scr{--tabh:64px}
 .tabbar{position:absolute;left:0;right:0;bottom:0;z-index:29;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--tabh) + env(safe-area-inset-bottom,0px));padding:6px 4px env(safe-area-inset-bottom,0px);background:#0e0b16f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -1px 0 #ffffff14;transition:transform .25s cubic-bezier(.3,.8,.3,1)}
@@ -11263,10 +11285,10 @@ const REST_Y=SEA_Y+8-SLH+2;                          /* самолёт лежи�
 const slingHTML=()=>`<div class="cr-sling" style="left:${-SLW/2}px;width:${SLW}px;height:${SLH}px"><i class="cr-sl-rip"></i><i class="cr-sl-rip d2"></i>${CR2BG.sling?`<img class="cr-sl-refl" src="${CR2BG.sling.src}" alt="" draggable="false"><img class="cr-sl-img" src="${CR2BG.sling.src}" alt="" draggable="false">`:''}<i class="cr-sl-water"></i></div>`;
 /* ночной фон: бесшовные слои с параллаксом (k — доля скорости мира), луна стоит, волны моря едут со скоростью мира */
 const BGL=[['sky',.05,0],['city',.18,SEA_Y-68],['isl',.42,SEA_Y-72]];const WAVE_W=120;
-const lyHTML=([k,f,top])=>{const L=CR2BG[k];return `<div class="cr-ly ${k}" data-k="${f}" data-tw="${L.w}" style="top:${top}px;height:${L.h}px;width:${L.w*Math.ceil(420/L.w+1)}px;background-image:url(${L.src});background-size:${L.w}px ${L.h}px;--tw:${L.w}px;--d:${(L.w/(f*24)).toFixed(1)}s"></div>`};
+const lyHTML=([k,f,top])=>{const L=CR2BG[k];return `<div class="cr-ly ${k}" data-k="${f}" data-tw="${L.w}" style="top:${top}px;height:${L.h}px;left:${-Math.ceil(900/L.w)*L.w}px;width:${L.w*Math.ceil(2400/L.w+1)}px;background-image:url(${L.src});background-size:${L.w}px ${L.h}px;--tw:${L.w}px;--d:${(L.w/(f*24)).toFixed(1)}s"></div>`};
 function stageHTML(){
  return `<div class="cr-stage" id="crStage"><div class="cr-cam" id="crCam">
-  <div class="cr-bg" id="crBg">${lyHTML(BGL[0])}<img class="cr-moon" src="${CR2BG.moon.src}" alt="" draggable="false">${lyHTML(BGL[1])}<div class="cr-sea" style="top:${SEA_Y}px"><i class="cr-glint"></i><i class="cr-path"></i><div class="cr-ly wav2" data-k="1" data-tw="${WAVE_W}" style="--tw:${WAVE_W}px;--d:${(WAVE_W/14).toFixed(1)}s"></div><div class="cr-ly wav" data-k="1" data-tw="${WAVE_W}" style="--tw:${WAVE_W}px;--d:${(WAVE_W/24).toFixed(1)}s"></div></div>${lyHTML(BGL[2])}</div>
+  <div class="cr-bg" id="crBg"><i class="cr-space" id="crSpace"></i>${lyHTML(BGL[0])}<img class="cr-moon" src="${CR2BG.moon.src}" alt="" draggable="false">${lyHTML(BGL[1])}<div class="cr-sea" style="top:${SEA_Y}px"><i class="cr-glint"></i><i class="cr-path"></i><div class="cr-ly wav2" data-k="1" data-tw="${WAVE_W}" style="--tw:${WAVE_W}px;--d:${(WAVE_W/14).toFixed(1)}s"></div><div class="cr-ly wav" data-k="1" data-tw="${WAVE_W}" style="--tw:${WAVE_W}px;--d:${(WAVE_W/24).toFixed(1)}s"></div></div>${lyHTML(BGL[2])}</div>
   <div class="cr-world" id="crWorld"></div>
   <div class="cr-planes" id="crPlanes"></div>
   <div class="cr-fx" id="crFx"></div></div>
@@ -11285,6 +11307,9 @@ function buyHTML(){if(P.view!=='buy')return '';const left=MAXQ-P.bought;const pp
  return `<div class="cr-qty"><div class="cr-step"><button type="button" data-cr-step="-1" aria-label="Меньше билетов" ${P.qty<=1?'disabled':''}>−</button><div class="v"><b>${P.qty}</b><small>${plural(P.qty)}</small></div><button type="button" data-cr-step="1" aria-label="Больше билетов" ${P.qty>=left?'disabled':''}>+</button></div><div class="cr-tabs" role="tablist">${QTY.map(q=>`<button type="button" role="tab" aria-selected="${P.qty===q}" class="${P.qty===q?'on':''}" data-cr-q="${q}" ${q>left?'disabled':''}>${q}</button>`).join('')}</div></div>${ppb}`}   /* купленные билеты текущего тиража — в «Моих билетах», как в покере */
 function tixHTML(d){if(!d||!d.mine)return '';
  return `<div class="cr-tix" id="crTix">${d.tickets.map((t,i)=>{const st=t.st||'fly';return `<span class="cr-t ${st}${st==='land'&&t.cat>=6?' big':''}" data-i="${i}">${st==='fly'?'✈':st==='sea'?'💧 0 ₽':bpLabel(d.wins[i])}</span>`}).join('')}</div>`}
+/* плашка после покупки: сколько билетов и на какой тираж — подсвечена, при покупке вспыхивает */
+function boughtHTML(){if(P.view!=='buy'||!P.bought)return '';const fl=P.boughtAt&&Date.now()-P.boughtAt<1500;
+ return `<div class="cr-bought${fl?' flash':''}" role="status"><span class="ic">✈</span><div><b>Куплено ${P.bought} ${plural(P.bought)}</b><small>Тираж № ${String(P.no).padStart(5,'0')} · полёт через <span class="cr-bt">${timer()}</span></small></div></div>`}
 function infoHTML(){return `<div class="p2-info cr-info"><h3>Как играть?</h3><p>Купите билеты и смотрите полёт. Самолёт отскакивает от денег, как от батута, и сумма растёт. Ракета сбивает его вниз и отнимает часть суммы. ⚡ Ускорение несёт самолёт вперёд, 🛡 щит отражает одну ракету. Самолёт сел — забираете сумму. Сбили — выигрыша нет.</p>
  <div class="p2-th"><span>Где сел самолёт</span><span>Выигрыш за билет</span></div>
  ${[8,7,6,5,4,3,2,1].map(c=>`<div class="cr-row"><span class="cr-rx${c===8?' gold':''}">${c===8?'★':'🏝'}</span><b>${c===8?'Золотая звезда':`Остров «${CAT[c].n}»`}</b><em class="${c===8?'sp':''}">${c===8?'Суперприз':fmt(CAT[c].v)+' ₽'}</em></div>`).join('')}
@@ -11304,24 +11329,24 @@ window.CR2_rerender=()=>{try{if(P.view==='buy')render()}catch(e){}};
 function render(){if(!mounted())return;const sc=root.scrollTop;
  const live=P.view==='live';
  if(P.tab!=='game'){root.innerHTML=`<div class="p2 cr p2-page">${topHTML()}${pageHTML()}</div>`;root.scrollTop=sc;navSync();const h=$('#p2ResHost');if(h)h.innerHTML='';return}
- root.innerHTML=`<div class="p2 cr${live?' is-live':''}">${topHTML()}<div class="cr-wrap">${stageHTML()}${live?'':histHTML()}</div>${live?tixHTML(P.draw):''}${buyHTML()}${legalHTML()}</div>${footHTML()}`;root.scrollTop=sc;navSync();
+ root.innerHTML=`<div class="p2 cr${live?' is-live':''}">${topHTML()}${boughtHTML()}<div class="cr-wrap">${stageHTML()}${live?'':histHTML()}</div>${live?tixHTML(P.draw):''}${buyHTML()}${legalHTML()}</div>${footHTML()}`;root.scrollTop=sc;navSync();
  const host=$('#p2ResHost');if(host)host.innerHTML=resHTML();
  if(live&&P.draw&&P.draw.anim)P.draw.anim.attach();else idleStage()}
-function tick(){if(!mounted())return;const t=$('.p2-tm',root);if(t){t.textContent=timer();t.classList.toggle('hot',P.next-Date.now()<10000)}const b=$('.p2-bar b',root);if(b)b.style.width=barW()+'%';
+function tick(){if(!mounted())return;const t=$('.p2-tm',root);if(t){t.textContent=timer();t.classList.toggle('hot',P.next-Date.now()<10000)}const b=$('.p2-bar b',root);if(b)b.style.width=barW()+'%';const bt=$('.cr-bt',root);if(bt)bt.textContent=timer();
 }
 /* перед тиражом: самолёт заряжен в рогатку, фон плывёт */
 function idleStage(){const w=$('#crWorld',root),pl=$('#crPlanes',root),st=$('#crStage',root),h=$('#crHud',root);if(!w)return;st.classList.add('idle');
  const sx=HX-16,tip=SEA_Y+8-SLH+6;
  w.innerHTML=`<div class="cr-wo sling" style="transform:translate(${sx}px,${SEA_Y+8}px)">${slingHTML()}</div>`;
  pl.innerHTML=`<svg class="cr-band" viewBox="0 0 360 280" preserveAspectRatio="none"><path d="M${sx-SLW*.38} ${tip}L${HX-28} ${REST_Y+5}L${sx+SLW*.38} ${tip}"/></svg><div class="cr-hero idle" style="transform:translate(${HX-6}px,${REST_Y}px) rotate(-.1rad)">${plane('hero',PW)}</div>`;
- if(h)h.innerHTML=`<div class="cr-hint">${P.bought?`Ваших билетов в тираже: ${P.bought}. Самолёт полетит за все`:'Купите билеты — самолёт полетит за все ваши билеты'}</div>`;tick()}
+ if(h)h.innerHTML=P.bought?'':`<div class="cr-hint">Купи билеты — самолёт полетит за все твои билеты</div>`;tick()}
 
 /* ---------- покупка ---------- */
 function buy(){const n=P.qty;if(!n)return;const cost=n*PAY();if(window.PP)PP.units=n;
  const prev=bpFunding.get(ID);if(prev)bpFunding.delete(ID);
  const ok=charge(cost);const r=bpFunding.get(ID);if(prev)bpFunding.set(ID,prev);if(!ok)return;
- P.rounds.push({round:r,n});P.bought+=n;{const l=MAXQ-P.bought;if(P.qty>l)P.qty=l}
- SFX&&SFX.click&&SFX.click();toast(`Куплено ${n} ${plural(n)} на тираж № ${String(P.no).padStart(5,'0')}`);render()}
+ P.rounds.push({round:r,n});P.bought+=n;P.boughtAt=Date.now();{const l=MAXQ-P.bought;if(P.qty>l)P.qty=l}
+ SFX&&SFX.click&&SFX.click();render()}
 
 /* ---------- полёт ----------
    Один самолёт — ваш лучший билет. Его запускают из рогатки, дальше — баллистика:
@@ -11330,6 +11355,7 @@ function buy(){const n=P.qty;if(!n)return;const cost=n*PAY();if(window.PP)PP.uni
    С выигрышем — мягкое приводнение, без выигрыша — последняя ракета сбивает самолёт в море. */
 const V=150,GRV=560,HX=118,SEA=SEA_Y,TR=1.05,LAND_Y=SEA_Y-24;   /* LAND_Y — центр самолёта на палубе */            /* скорость мира, гравитация, x самолёта, море, момент выстрела */
 const MULT=[0,1,2,5,10,20,50,400,400];
+const WTR_Y=SEA_Y-16;                                /* высота сетки батута на воде */
 const ADDS=[1,2,3,4,5,8,10,15,20,25,30,40,50,100,150,200,300];
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 /* цепочка бонусов и ракет, которая заканчивается ровно на множителе target (0 — проигрыш) */
@@ -11360,7 +11386,7 @@ const xLabel=(v,star)=>star?'★':'x'+fmt(v);
    Ракета прилетает в самолёт и сбивает его вниз — дальше он падает на следующий шарик-батут.
    ⚡ Ускорение: на вершине самолёт подхватывает ускоритель и несколько секунд летит вперёд не падая (мир ускоряется).
    🛡 Щит: подхваченный щит отражает следующую ракету — сумма не меняется. */
-const NOOP=o=>o.op==='boost'||o.op==='shield'||o.op==='block';
+const NOOP=o=>o.op==='boost'||o.op==='shield'||o.op==='block'||o.op==='water';
 function simulate(ops){const YF=SEA-40,dt=1/120,Y=[],X=[];let t=0,x=0,y=REST_Y,vy=0,vx=V,phase='launch',b0=-1,b1=-1,bY=0;
  const ev=[];let k=0,next=TR;const out={ev,Y,X,dt};
  /* состояние параболы от текущего момента: время до вершины и высота вершины */
@@ -11371,10 +11397,11 @@ function simulate(ops){const YF=SEA-40,dt=1/120,Y=[],X=[];let t=0,x=0,y=REST_Y,v
  function plan(y,vy,o){const {ta,ya}=apexOf(y,vy);
   if(!o)return 0;
   if(o.op==='boost'||o.op==='shield')return Math.max(.12,ta);            /* подхватывает на вершине */
+  if(o.op==='water')return Math.max(.1,fallTo(y,vy,WTR_Y));               /* батут на воде: падает до самой воды */
   if(o.op==='block'||isRocket(o)){let u=vy<0?ta+ri(0,18)/100:ri(14,30)/100; /* ракета догоняет у вершины / на спуске */
    while(u>.1&&yAt(y,vy,u)>YF-34)u-=.03;return Math.max(.1,u)}
   /* шарик-батут ниже вершины: самолёт падает на него сверху */
-  const base=Math.max(ya,y);let yt=Math.min(YF,base+ri(55,115));if(yt<base+18)yt=Math.min(YF+6,base+18);return Math.max(.06,fallTo(y,vy,yt))}
+  const base=Math.max(ya,y);let yt=Math.min(YF,base+(base<40?ri(180,340):ri(55,115)));if(yt<base+18)yt=Math.min(YF+6,base+18);return Math.max(.06,fallTo(y,vy,yt))}
  const apex0=ri(84,104);
  for(let i=0;i<120*150;i++){
   if(t>=TR&&phase==='launch'){phase='fly';vy=-Math.sqrt(2*GRV*(y-apex0));next=TR+plan(y,vy,ops[0])}
@@ -11382,8 +11409,9 @@ function simulate(ops){const YF=SEA-40,dt=1/120,Y=[],X=[];let t=0,x=0,y=REST_Y,v
    if(o.op==='kill'){phase='fall';vy=Math.max(vy,80)}
    else if(o.op==='/'){vy=Math.min(Math.max(vy,0)+ri(150,210),Math.max(90,(YF-y)*3.2))}                  /* удар ракеты: резко вниз */
    else if(o.op==='boost'){b0=t;b1=t+o.d;bY=y;vy=0;ev[ev.length-1].d=o.d}
+   else if(o.op==='water'){const ap=o.h||ri(-900,-420);ev[ev.length-1].h=ap;vy=-Math.sqrt(2*GRV*Math.max(40,y-ap))}   /* батут на воде: подкидывает в небо, почти в космос */
    else if(NOOP(o)){}                                                   /* щит / отражённая ракета — траектория та же */
-   else{const ap=Math.max(70,Math.min(y-40,ri(70,135)));vy=-Math.sqrt(2*GRV*Math.max(20,y-ap))}  /* батут */
+   else{const ap=y<150?y-ri(30,80):Math.max(70,Math.min(y-40,ri(70,135)));vy=-Math.sqrt(2*GRV*Math.max(20,y-ap))}  /* шарик-батут; высоко в небе — короткий подскок, дальше вниз */
    k++;
    if(k===ops.length&&o.op!=='kill'){phase='glide';out.tG=t+.35}
    else if(k<ops.length){if(o.op==='boost')next=b1+plan(bY,0,ops[k]);else next=t+plan(y,vy,ops[k])}}
@@ -11402,14 +11430,16 @@ function simulate(ops){const YF=SEA-40,dt=1/120,Y=[],X=[];let t=0,x=0,y=REST_Y,v
   t+=dt}
  out.end=t;return out}
 /* растягиваем полёт до 30–60 с ускорителями (и иногда щитом) — сумма от этого не меняется */
-function withPowerups(ops){const goal=ri(31,52);
+function withPowerups(ops){const goal=ri(32,50);
  for(let tr=0;tr<8;tr++){const o=ops.map(x=>({...x}));
-  const slots=()=>o.map((x,i)=>i).filter(i=>i<o.length-1&&['+','*'].includes(o[i].op)&&!NOOP(o[i+1]));
-  if(Math.random()<.6){const sl=slots();if(sl.length){const j=pick(sl);o.splice(j+1,0,{op:'shield',n:0},{op:'block',n:0})}}
-  const s0=simulate(o),T0=(s0.tW||s0.tS||s0.end);let def=goal-T0;
-  const nb=Math.max(def>3?1:0,Math.ceil(def/6));
-  for(let b=0;b<nb;b++){const sl=slots();if(!sl.length)break;const j=sl[Math.floor((b+.5)*sl.length/nb)]??pick(sl);o.splice(j+1,0,{op:'boost',n:0,d:Math.max(3.5,Math.min(6,def/nb))})}
-  const s1=simulate(o),T1=s1.tW||s1.tS||s1.end;if(T1>=28&&T1<=62)return o;if(tr===7)return o}
+  const slots=()=>o.map((x,i)=>i).filter(i=>i<o.length-1&&['+','*','/'].includes(o[i].op)&&!NOOP(o[i+1]));
+  if(Math.random()<.4){const sl=slots().filter(i=>o[i].op!=='/');if(sl.length){const j=pick(sl);o.splice(j+1,0,{op:'shield',n:0},{op:'block',n:0})}}
+  if(Math.random()<.3){const sl=slots().filter(i=>o[i].op!=='/');if(sl.length){const j=pick(sl);o.splice(j+1,0,{op:'boost',n:0,d:3})}}   /* ускорение — редко и одно */
+  const s0=simulate(o),T0=(s0.tW||s0.tS||s0.end);const def=goal-T0;
+  /* полёт растягиваем батутами на воде: каждый подкидывает самолёт высоко в небо (~4 с в воздухе) */
+  const nb=Math.max(1,Math.min(5,Math.round(def/4.2)));
+  for(let b=0;b<nb;b++){const sl=slots();if(!sl.length)break;const j=sl[Math.floor((b+.5)*sl.length/nb)]??pick(sl);o.splice(j+1,0,{op:'water',n:0})}
+  const s1=simulate(o),T1=s1.tW||s1.tS||s1.end;if(T1>=28&&T1<=64)return o;if(tr===7)return o}
  return ops}
 const EZ={io:u=>u*u*(3-2*u),in:u=>u*u,out:u=>1-(1-u)*(1-u)};
 function makeAnim(d){
@@ -11425,7 +11455,7 @@ function makeAnim(d){
  let v=0;const vals=ev.map(e=>(v=applyOp(v,e),v));
  /* сколько рублей даёт / забирает каждое событие (считаем заранее — на шариках сразу видно сумму) */
  const DL=(()=>{let a=0;return ev.map(e=>{const b=a;a=applyOp(a,e);return e.op==='kill'?-b*PRICE:(a-b)*PRICE})})();
- const rubLab=(e,i)=>e.op==='boost'?'Ускорение':e.op==='shield'?'Щит':e.op==='block'?'Щит!':e.op==='star'?'★':(DL[i]>=0?'+':'−')+fmt(Math.abs(DL[i]))+' ₽';
+ const rubLab=(e,i)=>e.op==='water'?'Батут':e.op==='boost'?'Ускорение':e.op==='shield'?'Щит':e.op==='block'?'Щит!':e.op==='star'?'★':(DL[i]>=0?'+':'−')+fmt(Math.abs(DL[i]))+' ₽';
  const A={d,M,end:sim.end+.2,t:0,started:0,attached:false,ev};
  /* билеты раскрываются в финале — после посадки или падения, по очереди */
  const tEnd=sim.tW||sim.tS||sim.end-1;d.tickets.forEach((t,i)=>{t.st='fly';t.at=tEnd+.25+Math.min(i,30)*.04});
@@ -11436,6 +11466,7 @@ function makeAnim(d){
   let back='',front='';
   ev.forEach((e,i)=>{const wx=HX+e.x;
    if(isRocket(e)||e.op==='block')front+=`<div class="cr-rocket${e.op==='kill'?' kill':''}${e.op==='block'?' blk':''}" data-i="${i}">${spr('rocket',40)}</div>`;
+   else if(e.op==='water')back+=wo(wx,WTR_Y,'wtr',`<div class="cr-wtr"><i class="net"></i><i class="leg l"></i><i class="leg r"></i><i class="buoy"></i><small>Батут</small></div>`);
    else if(e.op==='boost'||e.op==='shield')back+=wo(wx,e.y,'bon pu '+e.op,`<div class="cr-pu"><i>${e.op==='boost'?'⚡':'🛡'}</i><small>${e.op==='boost'?'Ускорение':'Щит'}</small></div>`);
    else back+=wo(wx,e.y+14,'bon'+(DL[i]>=500?' mul':'')+(e.op==='star'?' star':''),`<div class="cr-bon"><b>${rubLab(e,i)}</b></div>`)});
   back+=wo(SLX,SEA+8,'sling',slingHTML());
@@ -11443,13 +11474,13 @@ function makeAnim(d){
   const xs=sim.X,xAt=wx=>{let lo=0,hi=xs.length-1;while(lo<hi){const m=(lo+hi)>>1;if(xs[m]<wx)lo=m+1;else hi=m}return lo};
   const farX=(sim.xW||xs[xs.length-1])+260;
   for(let wx=60;wx<farX;wx+=ri(38,64)){   /* суммы в рублях длиннее «+2» — шариков вдвое меньше, чтобы не было каши */
-   const yy=ri(46,SEA-46),i=xAt(wx-HX),py=sim.Y[i];if(Math.abs(yy-py)<44)continue;if(ev.some(e=>Math.abs(HX+e.x-wx)<36&&Math.abs(e.y-yy)<40))continue;
+   const i=xAt(wx-HX),py=sim.Y[i],yy=Math.min(SEA-46,Math.max(-1100,py+ri(-190,190)));if(Math.abs(yy-py)<44)continue;if(ev.some(e=>Math.abs(HX+e.x-wx)<36&&Math.abs(e.y-yy)<40))continue;
    const big=Math.random()<.28,r=big?pick([500,1000,2000]):pick([100,100,200,200,300]);back+=wo(wx,yy,'bon deco'+(big?' mul':''),`<div class="cr-bon"><b>+${fmt(r)} ₽</b></div>`)}
   if(sim.tW)back+=wo(HX+sim.xW-46,LAND_Y+17,'deck',`<div class="cr-deck"><i></i></div>`);
   w.innerHTML=back;fx.innerHTML=front;
   pl.innerHTML=`<svg class="cr-band" id="crBand" viewBox="0 0 360 280" preserveAspectRatio="none"><path d=""/></svg><div class="cr-puffs" id="crPuffs">${'<i></i>'.repeat(28)}</div><div class="cr-hero" id="crHero">${plane('hero',PW)}</div><div class="cr-tag" id="crTag"><div class="cr-stack" id="crStack"></div><b id="crAmt"></b></div>`;
   hud.innerHTML=`<div class="cr-mult"><b id="crX">0 ₽</b><small id="crXs">Рогатка заряжена…</small></div>`+(d.mine?`<div class="cr-count"><span>✈ <b id="crFly">${d.tickets.length}</b></span><span>✓ <b id="crLand">0</b></span><span>💧 <b id="crSea">0</b></span><span class="sum">Выигрыш <b id="crSum">0</b> ₽</span></div>`:'');
-  A.el={w,pl,fx,hud,st,cam:$('#crCam',root),ly:$$('#crBg .cr-ly',root).map(e=>[e,+e.dataset.k,+e.dataset.tw]),hero:$('#crHero',root),tag:$('#crTag',root),stk:$('#crStack',root),amt:$('#crAmt',root),pf:$$('#crPuffs i',root).map(e=>({e,wx:0,y:0,t0:-9})),band:$('#crBand path',root),wo:$$('.cr-wo',root),rk:$$('.cr-rocket',root),sl:$('.cr-wo.sling',root)};A.attached=true;A.shake=0;A.ze=1.15;A.pi=0;A.pt=0;
+  A.el={w,pl,fx,hud,st,cam:$('#crCam',root),ly:$$('#crBg .cr-ly',root).map(e=>[e,+e.dataset.k,+e.dataset.tw]),hero:$('#crHero',root),tag:$('#crTag',root),stk:$('#crStack',root),amt:$('#crAmt',root),pf:$$('#crPuffs i',root).map(e=>({e,wx:0,y:0,t0:-9})),band:$('#crBand path',root),wo:$$('.cr-wo',root),rk:$$('.cr-rocket',root),sl:$('.cr-wo.sling',root),sp:$('#crSpace',root)};A.attached=true;A.shake=0;A.ze=1.15;A.pi=0;A.pt=0;
   if(A.done)frame(performance.now())};
  function frame(now){
   if(!A.started)A.started=now;const t=A.done?A.end:Math.min(A.end,(now-A.started)/1000);A.dt=t-A.t;A.t=t;
@@ -11459,7 +11490,7 @@ function makeAnim(d){
  let cur=0,star=false,ei=0;
  function draw(t){const E=A.el,sx=S(t),hy=y(t);
   for(const [e,k,tw] of E.ly)e.style.transform=`translate3d(${(-((sx*k)%tw)).toFixed(1)}px,0,0)`;
-  for(const o of E.wo){const x=+o.dataset.wx-sx;o.style.transform=`translate3d(${x.toFixed(1)}px,${o.dataset.y}px,0)`;o.style.visibility=x<-160||x>540?'hidden':'visible'}
+  for(const o of E.wo){const x=+o.dataset.wx-sx;o.style.transform=`translate3d(${x.toFixed(1)}px,${o.dataset.y}px,0)`;o.style.visibility=x<-700||x>1300?'hidden':'visible'}
   /* рогатка: натяжение и выстрел */
   let px=HX,ang=0;const pull=t<TR?EZ.io(Math.max(0,Math.min(1,(t-.25)/(TR-.3)))):0;
   if(t<TR){px=HX-6-26*pull;ang=-.18*pull;if(pull>0&&!A.creak){A.creak=1;SFX.sling&&SFX.sling(0)}}
@@ -11486,15 +11517,23 @@ function makeAnim(d){
   if(sim.tS&&t>=sim.tS&&!A.splashed){A.splashed=1;splash(E.fx,HX,SEA+4);E.hero.style.opacity=0;A.shake=1;flash('sea');sub('Самолёт в море · выигрыш 0 ₽');SFX&&SFX.lose&&SFX.lose()}
   if(sim.tW&&t>=sim.tW&&!A.landed){A.landed=1;A.shake=.35;flash('gold');dust(E.fx,HX-8,LAND_Y+18);sub(star?'Суперприз!':'Посадка!');SFX.win&&SFX.win();const h=E.hud;if(h)h.insertAdjacentHTML('beforeend',`<div class="cr-win"><small>Выигрыш</small><b>${bpLabel(TOT)}</b></div>`)}
   /* камера: ведёт самолёт по высоте, на событиях — толчок зума */
-  const zt=t<TR?1.15:onWater||A.splashed?1.12:1;A.ze+=(zt-A.ze)*Math.min(1,(A.dt||0)*3);const z=A.ze+(A.kick||0);A.kick=Math.max(0,(A.kick||0)-(A.dt||0)*.5);
+  const zt=t<TR?1.15:onWater||A.splashed?1.12:1;A.ze+=(zt-A.ze)*Math.min(1,(A.dt||0)*3);
+  /* камера по высоте: самолёт уходит вверх — камера отъезжает (до 0,3), спускается — снова приближает */
+  const PIV=SEA+34,dist=PIV-hyy,zaT=dist>230?Math.max(.36,230/dist):1;A.za=(A.za??1)+(zaT-(A.za??1))*Math.min(1,(A.dt||0)*2.2);
+  const z=A.ze*A.za+(A.kick||0);A.kick=Math.max(0,(A.kick||0)-(A.dt||0)*.5);
   A.shake=Math.max(0,A.shake-(A.dt||0)*2.4);const k=A.shake*A.shake*7,shx=(Math.random()-.5)*k,shy=(Math.random()-.5)*k;
-  const fy=Math.max(120,Math.min(190,hyy));E.cam.style.transform=`translate3d(${shx.toFixed(1)}px,${shy.toFixed(1)}px,0) translate(${HX}px,${fy.toFixed(1)}px) scale(${z.toFixed(3)}) translate(${-HX}px,${(-fy).toFixed(1)}px)`;
+  const fy0=Math.max(120,Math.min(190,hyy)),bl=Math.min(1,(1-A.za)*5),fy=fy0+(PIV-fy0)*bl;
+  const my=fy-(fy-hyy)*z,lift=A.za<.98?Math.max(0,130-my):0;   /* выше кадра — камера едет вверх за самолётом (море уходит вниз) */
+  E.cam.style.transform=`translate3d(${shx.toFixed(1)}px,${(shy+lift).toFixed(1)}px,0) translate(${HX}px,${fy.toFixed(1)}px) scale(${z.toFixed(3)}) translate(${-HX}px,${(-fy).toFixed(1)}px)`;
+  if(E.sp)E.sp.style.opacity=Math.max(0,Math.min(1,(-hyy-80)/520)).toFixed(2);
   /* статусы билетов */
   let fly=0,land=0,sea=0,sum=0;d.tickets.forEach((tk,i)=>{if(tk.st==='fly'&&t>=tk.at){tk.st=tk.cat?'land':'sea';const c=$(`.cr-t[data-i="${i}"]`,root);if(c){c.className='cr-t '+tk.st+(tk.cat>=6?' big':'');c.textContent=tk.cat?bpLabel(d.wins[i]):'💧 0 ₽';c.classList.add('pop')}}
    if(tk.st==='fly')fly++;else if(tk.st==='land')land++;else sea++});
   /* выигрыш внизу = сумма над самолётом: в конце это ровно общий выигрыш тиража */
   const q=id=>$('#'+id,root);if(q('crFly')){q('crFly').textContent=fly;q('crLand').textContent=land;q('crSea').textContent=sea;q('crSum').textContent=fmt(A.splashed?0:amtOf(cur))}}
  function hit(e,hy,i){const E=A.el;
+  if(e.op==='water'){const b=E.wo.find(o=>o.classList.contains('wtr')&&Math.abs(+o.dataset.wx-HX-e.x)<1);if(b){b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing')}
+   spray(E.fx,HX,WTR_Y+6);A.shake=.55;A.kick=.05;sub('Батут на воде — подкинуло в небо!');floatTxt(E.fx,HX+8,hy-26,'Батут!','good');SFX.twang&&SFX.twang();haptic&&haptic(18);return}
   if(e.op==='boost'){const b=E.wo.find(o=>o.classList.contains('pu')&&Math.abs(+o.dataset.wx-HX-e.x)<1);if(b)b.classList.add('got');
    E.hero.classList.add('boost');setTimeout(()=>E.hero.classList.remove('boost'),e.d*1000);A.kick=.04;sub('Ускорение! Летит вперёд не падая');floatTxt(E.fx,HX+8,hy-26,'⚡ Ускорение','good');SFX.price&&SFX.price();return}
   if(e.op==='shield'){const b=E.wo.find(o=>o.classList.contains('pu')&&Math.abs(+o.dataset.wx-HX-e.x)<1);if(b)b.classList.add('got');
@@ -11524,7 +11563,7 @@ function floatTxt(fx,x,y,txt,kind){const b=document.createElement('div');b.class
 function boom(fx,x,y){const b=document.createElement('div');b.className='cr-boom';b.style.left=x+'px';b.style.top=y+'px';fx.appendChild(b);setTimeout(()=>b.remove(),800)}
 function splash(fx,x,y){const s=document.createElement('div');s.className='cssplash cr-splash';s.style.left=x+'px';s.style.top=y+'px';s.innerHTML=Array.from({length:11},(_,i)=>`<i style="--a:${(i-5)*14}deg;--d:${.8+Math.random()*.4}"></i>`).join('');fx.appendChild(s);setTimeout(()=>s.remove(),1500)}
 function dust(fx,x,y){const s=document.createElement('div');s.className='cr-dust';s.style.left=x+'px';s.style.top=y+'px';s.innerHTML='<i></i><i></i><i></i><i></i><i></i>';fx.appendChild(s);setTimeout(()=>s.remove(),1200)}
-function spray(fx,x,y){const s=document.createElement('div');s.className='cr-spray';s.style.left=x+'px';s.style.top=y+'px';s.innerHTML=Array.from({length:9},(_,i)=>`<i style="--a:${-150-i*5}deg;--d:${.6+Math.random()*.5}"></i>`).join('');fx.appendChild(s);setTimeout(()=>s.remove(),1400)}
+function spray(fx,x,y){const s=document.createElement('div');s.className='cssplash cr-spray';s.style.left=x+'px';s.style.top=y+'px';s.innerHTML=Array.from({length:9},(_,i)=>`<i style="--a:${-150-i*5}deg;--d:${.6+Math.random()*.5}"></i>`).join('');fx.appendChild(s);setTimeout(()=>s.remove(),1400)}
 
 async function runDraw(){
  const mine=P.bought>0,n=mine?P.bought:3;
