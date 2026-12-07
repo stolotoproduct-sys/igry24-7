@@ -11332,7 +11332,7 @@ window.CR2_rerender=()=>{try{if(P.view==='buy')render()}catch(e){}};
 function render(){if(!mounted())return;const sc=root.scrollTop;
  const live=P.view==='live';
  if(P.tab!=='game'){root.innerHTML=`<div class="p2 cr p2-page">${topHTML()}${pageHTML()}</div>`;root.scrollTop=sc;navSync();const h=$('#p2ResHost');if(h)h.innerHTML='';return}
- root.innerHTML=`<div class="p2 cr${live?' is-live':''}">${topHTML()}<div class="cr-wrap">${boughtHTML()}${stageHTML()}${live?'':histHTML()}</div>${live?tixHTML(P.draw):''}${buyHTML()}${legalHTML()}</div>${footHTML()}`;root.scrollTop=sc;navSync();
+ root.innerHTML=`<div class="p2 cr${live?' is-live':''}">${topHTML()}<div class="cr-wrap">${boughtHTML()}${stageHTML()}${live?'':histHTML()}</div>${buyHTML()}${legalHTML()}</div>${footHTML()}`;root.scrollTop=sc;navSync();
  const host=$('#p2ResHost');if(host)host.innerHTML=resHTML();
  if(live&&P.draw&&P.draw.anim)P.draw.anim.attach();else idleStage()}
 function tick(){if(!mounted())return;const t=$('.p2-tm',root);if(t){t.textContent=timer();t.classList.toggle('hot',P.next-Date.now()<10000)}const b=$('.p2-bar b',root);if(b)b.style.width=barW()+'%';const bt=$('.cr-bt',root);if(bt)bt.textContent=timer();
