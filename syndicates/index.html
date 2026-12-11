@@ -498,6 +498,7 @@ body{font-family:var(--ft);background:#0f0f0f}
 .sset svg{width:18px;height:18px;color:rgba(255,255,255,.5)}
 .btn svg{width:20px;height:20px}
 .presets .pre b.psum{font-size:14px;white-space:nowrap;letter-spacing:-.2px}
+.field.stk{min-width:0;height:68px;padding-top:6px;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;padding:0 18px;border-radius:22px}.field.stk label{font-size:12px;font-weight:500;color:var(--mut,#999)}.field.stk input{text-align:left;font-size:18px;width:100%}
 .scr-create .field .suf{position:absolute;right:16px;bottom:15px;font-weight:600;color:var(--mut,#888)}.scr-create .field{position:relative}
 .csumv{margin-left:auto;font-family:var(--fd);font-size:18px;font-weight:900;white-space:nowrap}
 </style>
@@ -1054,14 +1055,17 @@ function packBlock(){
       <span class="xs mut mt4">Комбинации сформируются автоматически после закрытия сбора</span>
     </div>`:`
   <div class="col gap8">
-    <div class="field"><label for="csum">Сумма сбора, ₽</label><input id="csum" inputmode="numeric" placeholder="от ${rub(lot.price)}" value="${c.sumInput&&+c.sumInput?fmt(+c.sumInput):''}" data-in="c.sumInput"></div>
-    <div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><span class="small mut">=</span><input class="cntbox" id="ccnt" inputmode="numeric" value="${c.count||''}" placeholder="0" data-in="c.count" aria-label="Количество билетов"><span class="small mut">${plural(c.count||0,['билет','билета','билетов'])} по ${rub(lot.price)}</span></div>
+    <div class="row gap8" style="align-items:stretch">
+      <div class="field stk" style="flex:1 1 0"><label for="csum">Сумма сбора, ₽</label><input id="csum" inputmode="numeric" placeholder="от ${rub(lot.price)}" value="${c.sumInput&&+c.sumInput?fmt(+c.sumInput):''}" data-in="c.sumInput"></div>
+      <div class="field stk" style="flex:0 0 116px"><label for="ccnt">Билетов</label><input id="ccnt" inputmode="numeric" placeholder="0" value="${c.count||''}" data-in="c.count"></div>
+    </div>
+    <span class="xs mut">${rub(lot.price)} за билет</span>
     ${odd?`<span class="xs" style="color:#ffb84d">На ${rub(typed)} помещается ${fmt(c.count||0)} ${plural(c.count||0,['билет','билета','билетов'])} — сбор ${rub(snap)}</span>`:''}
     ${createSum(c)>LIMIT_LEFT?limitErr():''}
     ${SHOW_SLIDER?`<div class="stepper"><button data-a="step" data-v="-1" aria-label="Меньше" ${(c.count||0)<=1?'disabled':''}>−</button><div class="trk"><input class="rng" type="range" min="1" max="999" value="${c.count||1}" data-in="c.count" id="crng" aria-label="Количество ставок ползунком"><span>999</span></div><button class="plus" data-a="step" data-v="1" aria-label="Больше" ${(c.count||0)>=999?'disabled':''}>+</button></div>`:''}
   </div>
   <div class="presets">
-    ${presets.map(p=>`<button class="pre ${c.count===p?'on':''}" data-a="preset" data-v="${p}" aria-label="${rub(p*lot.price)}, ${p} билетов"><b class="psum">${fmtK(p*lot.price)}</b><em>${fmt(p)} бил.</em></button>`).join('')}
+    ${presets.map(p=>`<button class="pre ${c.count===p?'on':''}" data-a="preset" data-v="${p}" aria-label="${rub(p*lot.price)}, ${p} билетов"><b>${fmt(p)}</b><em>${rub(p*lot.price)}</em></button>`).join('')}
   </div>
   `}`;
 }
