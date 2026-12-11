@@ -1058,12 +1058,12 @@ function packBlock(){
     </div>`:`
   <div class="col gap8">
     <div class="sumcnt">
-      <div class="col gap6" style="min-width:0"><label class="small" for="csum" style="font-weight:600">Сумма сбора</label><div class="field fin"><input id="csum" inputmode="numeric" placeholder="от ${rub(lot.price)}" value="${c.sumInput&&+c.sumInput?fmt(+c.sumInput):''}" data-in="c.sumInput"><span class="mut">₽</span></div></div>
+      <div class="col gap6" style="min-width:0"><label class="small" for="csum" style="font-weight:600">Сумма сбора</label><div class="field fin"><input id="csum" inputmode="numeric" placeholder="от ${rub(lot.price)}" value="${c.sumInput&&+c.sumInput?((document.activeElement&&document.activeElement.id==='csum')?c.sumInput:fmt(+c.sumInput)):''}" data-in="c.sumInput"><span class="mut">₽</span></div></div>
       <span class="eq">=</span>
       <div class="col gap6" style="min-width:0"><label class="small" for="ccnt" style="font-weight:600">Билетов</label><div class="field fin"><input id="ccnt" inputmode="numeric" placeholder="0" value="${c.count||''}" data-in="c.count"><span class="mut">шт.</span></div></div>
     </div>
     <span class="xs mut">${rub(lot.price)} за билет</span>
-    ${odd?`<span class="xs" style="color:#ffb84d">На ${rub(typed)} помещается ${fmt(c.count||0)} ${plural(c.count||0,['билет','билета','билетов'])} — сбор ${rub(snap)}</span>`:''}
+    ${c.rounded?`<span class="xs" style="color:#ffb84d">Округлили ${rub(c.rounded)} до ${rub(snap)} — это ${fmt(c.count||0)} ${plural(c.count||0,['билет','билета','билетов'])} по ${rub(lot.price)}</span>`:''}
     ${createSum(c)>LIMIT_LEFT?limitErr():''}
     ${SHOW_SLIDER?`<div class="stepper"><button data-a="step" data-v="-1" aria-label="Меньше" ${(c.count||0)<=1?'disabled':''}>−</button><div class="trk"><input class="rng" type="range" min="1" max="999" value="${c.count||1}" data-in="c.count" id="crng" aria-label="Количество ставок ползунком"><span>999</span></div><button class="plus" data-a="step" data-v="1" aria-label="Больше" ${(c.count||0)>=999?'disabled':''}>+</button></div>`:''}
   </div>
@@ -1604,13 +1604,18 @@ phone.addEventListener('input',e=>{
   let v=el.value;
   if(el.type!=='range' && p!=='q') v=v.replace(/\D/g,'').slice(0,7);
   if(p==='c.count'&&el.type==='range'){S.c.count=+v; S.c.sumInput=String(S.c.count*lotC().price); S.c.generated=true; const b=document.getElementById('ccnt'); if(b)b.value=v; const m=document.getElementById('csumv'); if(m)m.textContent='= '+rub(S.c.count*lotC().price); return;}
-  if(p==='c.count'){S.c.count=Math.min(100000,+v||0); S.c.sumInput=String(S.c.count*lotC().price); S.c.generated=true; render(); return;}
+  if(p==='c.count'){S.c.rounded=null; S.c.count=Math.min(100000,+v||0); S.c.sumInput=String(S.c.count*lotC().price); S.c.generated=true; render(); return;}
   setPath(p,v);
   if(p==='c.contrib') S.c.pq=null; if(p==='j.amount') S.j.pq=null;
+  if(p==='c.sumInput'||p==='c.count') S.c.rounded=null;
   if(p==='c.sumInput'){const lot=lotC(); const cnt=Math.floor((+v||0)/lot.price); S.c.count=cnt>=1?cnt:0; S.c.generated=S.c.count>0;}
   render();
 });
 phone.addEventListener('change',e=>{if(e.target.type==='range')render()});
+function snapSum(){ if(!S.c) return; const pr=lotC().price; const typed=+(S.c.sumInput||0); if(!typed) return;
+  const cnt=Math.max(1,Math.floor(typed/pr)); const snap=cnt*pr; if(snap===typed) return; S.c.count=cnt; S.c.generated=true; S.c.rounded=typed; S.c.sumInput=String(snap); render(); }
+phone.addEventListener('focusout',e=>{ if(e.target.id==='csum') setTimeout(()=>{ const ae=document.activeElement; if(!(ae&&ae.id==='csum')) snapSum(); },0); });
+phone.addEventListener('keydown',e=>{ if(e.target.id==='csum'&&e.key==='Enter'){ e.target.blur(); } });
 // horizontal lists: wheel + mouse drag
 phone.addEventListener('wheel',e=>{const h=e.target.closest('.hscroll'); if(h&&h.scrollWidth>h.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){h.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 let drag=null;
