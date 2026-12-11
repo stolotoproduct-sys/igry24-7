@@ -499,8 +499,10 @@ body{font-family:var(--ft);background:#0f0f0f}
 .btn svg{width:20px;height:20px}
 .presets .pre b.psum{font-size:14px;white-space:nowrap;letter-spacing:-.2px}
 .scr-create .trk{overflow:hidden}.scr-create .trk::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(24px + (100% - 48px) * var(--pf,0));background:var(--red);border-radius:24px}
+.trk.cs{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.trk.cs .thumb{position:absolute;top:0;left:calc((100% - 48px) * var(--pf,0));width:48px;height:48px;border-radius:50%;z-index:2;background:#0b0b0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='14'%3E%3Crect x='2' y='1' width='2.4' height='12' rx='1.2' fill='%23fff'/%3E%3Crect x='7.6' y='1' width='2.4' height='12' rx='1.2' fill='%23fff'/%3E%3C/svg%3E") center/12px 14px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .rng{touch-action:none}
-.ticks{position:relative;height:16px;margin:-6px 60px 0}.ticks span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--mut,#888);white-space:nowrap}.ticks span:last-child{transform:translateX(-80%)}
+.ticks{position:relative;height:16px;margin:-6px 58px 0}.ticks span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--mut,#888);white-space:nowrap}.ticks span:last-child{transform:translateX(-80%)}
 .sumcnt{display:grid;grid-template-columns:minmax(0,1fr) auto 120px;align-items:end;gap:10px}.sumcnt .eq{height:52px;display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--mut,#999)}
 .field.fin{min-width:0;width:100%;align-self:stretch;padding:0 16px;gap:6px}.field.fin input{text-align:left}
 .field.stk{min-width:0;height:68px;padding-top:6px;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;padding:0 18px;border-radius:22px}.field.stk label{font-size:12px;font-weight:500;color:var(--mut,#999)}.field.stk input{text-align:left;font-size:18px;width:100%}
@@ -1046,7 +1048,7 @@ function combosBlock(c){return `<div class="card2 row" style="padding:10px 10px 
     <div class="row gap8"><button class="icbtn" style="width:40px;height:40px;background:var(--s3)" ${c.gen>=5?'disabled':''} data-a="regen" aria-label="Сгенерировать заново">${I.regen}</button><button class="chip" data-a="dl">${I.dl} Скачать</button></div>
   </div>${c.gen>=5?'<span class="xs mut" style="margin-top:-8px">Обновлять комбинации можно 5 раз — попытки закончились</span>':''}`}
 const SHOW_SLIDER=true; const MAXT=20000; // нелинейный слайдер: шаг растёт с количеством
-const tStep=n=>n<100?1:n<1000?10:n<10000?100:1000;
+const tStep=n=>n<100?1:n<1000?10:25;
 const tNice=n=>{n=Math.max(1,Math.min(MAXT,n)); const st=tStep(n); return Math.max(1,Math.round(n/st)*st)};
 const pos2cnt=p=>tNice(Math.exp(p/1000*Math.log(MAXT)));
 const cnt2pos=n=>Math.round(Math.log(Math.max(1,n))/Math.log(MAXT)*1000);
@@ -1070,9 +1072,8 @@ function packBlock(){
       <span class="eq">=</span>
       <div class="col gap6" style="min-width:0"><label class="small" for="ccnt" style="font-weight:600">Билетов</label><div class="field fin"><input id="ccnt" inputmode="numeric" placeholder="0" value="${c.count||''}" data-in="c.count"><span class="mut">шт.</span></div></div>
     </div>
-    <span class="xs mut">${rub(lot.price)} за билет</span>
     ${c.rounded?`<span class="xs" style="color:#ffb84d">Округлили ${rub(c.rounded)} до ${rub(snap)} — это ${fmt(c.count||0)} ${plural(c.count||0,['билет','билета','билетов'])} по ${rub(lot.price)}</span>`:''}
-    ${SHOW_SLIDER?`<div class="stepper"><button data-a="step" data-v="-1" aria-label="Меньше" ${(c.count||0)<=1?'disabled':''}>−</button><div class="trk" id="ctrk" style="--pf:${cnt2pos(c.count||1)/1000}"><input class="rng" type="range" min="0" max="1000" step="1" value="${cnt2pos(c.count||1)}" data-in="c.pos" id="crng" aria-label="Количество билетов ползунком"></div><button class="plus" data-a="step" data-v="1" aria-label="Больше" ${(c.count||0)>=MAXT?'disabled':''}>+</button></div>
+    ${SHOW_SLIDER?`<div class="stepper"><button data-a="step" data-v="-1" aria-label="Меньше" ${(c.count||0)<=1?'disabled':''}>−</button><div class="trk cs" id="ctrk" data-slider role="slider" aria-label="Количество билетов" aria-valuemin="1" aria-valuemax="${MAXT}" aria-valuenow="${c.count||1}" style="--pf:${cnt2pos(c.count||1)/1000}"><b class="thumb"></b></div><button class="plus" data-a="step" data-v="1" aria-label="Больше" ${(c.count||0)>=MAXT?'disabled':''}>+</button></div>
     <div class="ticks">${[1,100,1000,MAXT].map(n=>`<span style="left:calc(24px + (100% - 48px) * ${cnt2pos(n)/1000})">${fmt(n)}</span>`).join('')}</div>`:''}
     ${createSum(c)>LIMIT_LEFT?limitErr():''}
   </div>
@@ -1620,6 +1621,14 @@ phone.addEventListener('input',e=>{
   render();
 });
 phone.addEventListener('change',e=>{if(e.target.type==='range')render()});
+function slideTo(tr,x){const r=tr.getBoundingClientRect(); const f=Math.max(0,Math.min(1,(x-r.left-24)/(r.width-48))); const n=pos2cnt(f*1000);
+  S.c.count=n; S.c.sumInput=String(n*lotC().price); S.c.generated=true; S.c.rounded=null;
+  tr.style.setProperty('--pf',cnt2pos(n)/1000); tr.setAttribute('aria-valuenow',n);
+  const q=id=>document.getElementById(id); if(q('ccnt'))q('ccnt').value=n; if(q('csum'))q('csum').value=fmt(n*lotC().price);}
+phone.addEventListener('pointerdown',e=>{const tr=e.target.closest&&e.target.closest('[data-slider]'); if(!tr||!S.c) return; e.preventDefault();
+  tr.setPointerCapture(e.pointerId); slideTo(tr,e.clientX);
+  const mv=ev=>slideTo(tr,ev.clientX); const up=()=>{tr.removeEventListener('pointermove',mv); tr.removeEventListener('pointerup',up); tr.removeEventListener('pointercancel',up); render();};
+  tr.addEventListener('pointermove',mv); tr.addEventListener('pointerup',up); tr.addEventListener('pointercancel',up);});
 function snapSum(){ if(!S.c) return; const pr=lotC().price; const typed=+(S.c.sumInput||0); if(!typed) return;
   const cnt=Math.max(1,Math.floor(typed/pr)); const snap=cnt*pr; if(snap===typed) return; S.c.count=cnt; S.c.generated=true; S.c.rounded=typed; S.c.sumInput=String(snap); render(); }
 phone.addEventListener('focusout',e=>{ if(e.target.id==='csum') setTimeout(()=>{ const ae=document.activeElement; if(!(ae&&ae.id==='csum')) snapSum(); },0); });
