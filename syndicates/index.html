@@ -969,7 +969,7 @@ SCREENS.create = () => {
       </div>
 
       <div class="h1 mt8">Ставка</div>
-      <div class="seg"><button class="${c.mode==='pack'?'on':''}" data-a="set" data-k="c.mode" data-v="pack">Классическая</button><button class="${c.mode==='numbers'?'on':''}" data-a="set" data-k="c.mode" data-v="numbers">Развёрнутая</button></div>
+      <button class="sel" data-a="sheet" data-t="mode"><span class="col" style="gap:2px;text-align:left"><span>${c.mode==='numbers'?'Развёрнутая':'Классическая'}</span><span class="xs mut" style="font-weight:400">${c.mode==='numbers'?'Числа выбираете сами':'Комбинации подберём автоматически'}</span></span><span class="mut" style="display:inline-flex">${I.chev}</span></button>
       ${c.mode==='numbers'?numbersBlock():packBlock()}
       ${lot.fast&&(st===1||st===2)?`<div class="note"><span class="ex">!</span><span>В быстрых лотереях сбор короткий. С фиксированной суммой синдикат чаще распадается — включите «Играть на собранную сумму, если всю не соберём».</span></div>`:''}
 
@@ -1367,6 +1367,7 @@ function sheetHTML(){
       <b class="small" style="display:block;margin-top:16px">Лотерея</b>
       <div class="row gap8 mt8" style="justify-content:flex-start;flex-wrap:wrap">${LOTTERIES.map(l=>`<button class="ltile ${(d.lots||[]).includes(l.id)?'on':''}" data-a="cfLot" data-v="${l.id}" aria-label="${l.name}">${LICON[l.id]?`<img src="${LICON[l.id]}" alt="" style="width:40px;height:40px">`:l.short}</button>`).join('')}</div>
       ${sheetFoot('cfApply','cfReset')}</div></div></div>`;}
+  if(sh.t==='mode') return wrap('Тип ставки',`<div class="list">${[['pack','Классическая','Комбинации подберём автоматически · можно скачать файлом',true],['numbers','Развёрнутая','Числа в билетах выбираете сами, до 10 билетов',false]].map(([v,t,d,rec])=>`<button data-a="pickMode" data-v="${v}"><span class="col" style="text-align:left"><span>${t}${rec?' <span class="tag" style="margin-left:6px">Рекомендуем</span>':''}</span><span class="xs mut">${d}</span></span><span class="radio ${S.c.mode===v?'on':''}"></span></button>`).join('')}</div>`);
   if(sh.t==='lot') return wrap('Лотерея',`<div class="list">${LOTTERIES.map(l=>`<button data-a="pickLot" data-v="${l.id}"><span class="row gap12" style="justify-content:flex-start">${lic(l)}<span class="col"><span>${l.name}</span><span class="xs mut">СП ${spText(l)} · ПФ ${PF}% · ставка ${rub(l.price)}${l.fast?' · тираж каждые 15 мин':''}</span></span></span><span class="radio ${S.c.lot===l.id?'on':''}"></span></button>`).join('')}</div>`);
   if(sh.t==='draw'){ const lot=lotC(); const ds=drawsFor(lot);
     return wrap('Тираж',`<div class="xs mut" style="margin-bottom:6px">Доступен тираж, на который уже идут продажи. Сбор закрывается за 30 минут до тиража.</div><div class="list">${ds.map(d=>`<button ${d.blocked?'disabled style="opacity:.4;cursor:default"':''} data-a="${d.blocked?'':'pickDraw'}" data-v="${d.num}"><span class="col"><span>${drawLabel(d).replace('Тираж ','')}</span>${d.blocked?'<span class="xs mut">не успеем собрать — сбор уже закрыт</span>':`<span class="xs mut">ПФ ${PF}%</span>`}</span>${d.blocked?'':`<span class="radio ${S.c.draw===d.num?'on':''}"></span>`}</button>`).join('')}</div>`);
@@ -1498,6 +1499,7 @@ phone.addEventListener('click',e=>{
     case 'tog': {if(d.k==='fullKyc'){setKyc(!S.fullKyc);render();break} const v=!getPath(d.k); setPath(d.k,v); if(d.k==='c.allLimit'){S.c.contrib=''} if(d.k==='c.keep'){} render(); break;}
     case 'sheet': S.sheet={t:d.t}; S._keepSheet=false; render(); break;
     case 'closeSheet': S.sheet=null; render(); break;
+    case 'pickMode': S.c.mode=d.v; S.sheet=null; render(); break;
     case 'pickLot': {S.c.lot=d.v; const lot=L(d.v); S.c.tickets=[emptyTicket(lot)]; S.c.draw=firstDraw(lot); S.c.contrib=''; S.c.count=S.c.count||1; S.c.sumInput=String(S.c.count*lot.price); S.sheet=null; render(); break;}
     case 'pickDraw': S.c.draw=+d.v; S.sheet=null; render(); break;
     case 'num': {const lot=lotC(); const t=S.c.tickets[+d.ti]; const f=lot.fields[+d.fi]; const arr=t.sel[+d.fi]; const n=+d.n; const i=arr.indexOf(n);
