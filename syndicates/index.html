@@ -851,7 +851,7 @@ SCREENS.home = () => `<div class="screen">
       </div>
     </div>
     ${banners()}
-    ${S.searchOpen?`<div class="pad mt16 row gap8">
+    ${S.emptyCat?'':S.searchOpen?`<div class="pad mt16 row gap8">
       <div class="field" style="flex:1;height:48px;padding:0 16px;box-shadow:inset 0 0 0 1.5px var(--s4);background:transparent"><input id="qsearch" style="text-align:left;font-weight:500;font-size:14px" placeholder="Поиск по ID синдиката или никнейму основателя" value="${S.q||''}" data-in="q" aria-label="Поиск по ID синдиката или никнейму основателя"></div>
       <button class="icbtn" style="width:48px;height:48px;border-radius:14px" data-a="searchClose" aria-label="Закрыть поиск">${I.close}</button>
     </div>`:`<div class="pad mt16 row gap8" style="justify-content:flex-start">
@@ -861,7 +861,15 @@ SCREENS.home = () => `<div class="screen">
       <div class="hscroll qlots ${S.quickLot?'hasq':''}" style="margin:0;padding:5px 0 0;flex:1">${LOTTERIES.map(l=>`<button class="lic ${S.quickLot===l.id?'qon':''}" data-a="quickLot" data-v="${l.id}" aria-label="${l.name}${S.quickLot===l.id?' — сбросить':''}">${lic(l).replace(/^<span class="lic">|<\/span>$/g,'')}${S.quickLot===l.id?'<span class="qx" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l4 4M7 3l-4 4"/></svg></span>':''}</button>`).join('')}</div>
     </div>`}
     <div class="pad col gap12 mt16">
-      ${(()=>{const q=(S.q||'').trim().toLowerCase();
+      ${S.emptyCat?`<div class="card col gap12" style="align-items:center;text-align:center;padding:24px 16px">
+        <div class="illu" style="height:120px;width:100%">${people(3)}</div>
+        <b class="h3">Сейчас нет активных синдикатов</b>
+        <span class="small mut" style="line-height:1.45">Все сборы закрыты. Создайте свой синдикат — он появится в каталоге, и к нему смогут присоединиться другие игроки.</span>
+        <button class="btn center mt8" data-a="startCreate">Создать синдикат</button>
+        <button class="btn ghost center" data-a="rules">Как это работает</button>
+      </div>
+      <span class="h3 mt8">Последние выигрыши</span>
+      <div class="hscroll">${[['564 029','Только что'],['12 503','1 час назад'],['88 200','вчера']].map(w=>`<div class="card2" style="min-width:140px"><b>${w[0]} ₽</b><div class="xs mut">${w[1]}</div></div>`).join('')}</div>`:(()=>{const q=(S.q||'').trim().toLowerCase();
         if(S.searchOpen&&q){const r=SYN.filter(x=>String(x.id).includes(q.replace(/\D/g,'')||'#')||x.owner.toLowerCase().includes(q));
           return `<span class="h3">Найдено: ${r.length}</span>${r.map(synCard).join('')||'<div class="card small mut" style="text-align:center">Ничего не нашли. Проверьте ID или никнейм основателя.</div>'}`;}
         if(catSortOn()||catFiltOn()){const r=catList();
@@ -1392,7 +1400,7 @@ function sheetHTML(){
         ${toggleRow('fullKyc','Полная идентификация',S.fullKyc,false)}
         ${toggleRow('failPay','Ошибка следующей оплаты',!!S.failPay,false)}
         <span class="xs mut" style="margin:-6px 0 4px">Лимит 200 000 ₽, подсказки новичкам скрываются.</span>
-        <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('invite','Приглашение по ссылке')}${jump('invFull','Приглашение: сумма собрана')}${jump('invDis','Приглашение: синдикат распущен')}${jump('invGone','Приглашение: тираж прошёл')}${jump('closed','Сбор закрыт')}${jump('closeOnPay','Сбор закроется во время оплаты')}${jump('dissolve','Распустить свой синдикат')}${jump('payout','Вывод выигрыша')}${jump('push','Уведомления')}${jump('rules','Как это работает')}</div>
+        <div class="col">${jump('home','Каталог')}${jump('join','Карточка + вступление')}${jump('create','Создание')}${jump('my','Мои синдикаты')}${jump('kyc','Лимиты / KYC')}${jump('emptyCat','Каталог: нет активных синдикатов')}${jump('invite','Приглашение по ссылке')}${jump('invFull','Приглашение: сумма собрана')}${jump('invDis','Приглашение: синдикат распущен')}${jump('invGone','Приглашение: тираж прошёл')}${jump('closed','Сбор закрыт')}${jump('closeOnPay','Сбор закроется во время оплаты')}${jump('dissolve','Распустить свой синдикат')}${jump('payout','Вывод выигрыша')}${jump('push','Уведомления')}${jump('rules','Как это работает')}</div>
         <div class="row gap8"><button class="chip" data-a="resetBanners">Вернуть баннеры</button><button class="chip" data-a="pj" data-v="reset">Сбросить всё</button></div>
       </div>`:''}
     </div>`);}
@@ -1500,13 +1508,15 @@ function topupHTML(){
 
 function ownDemo(){let o=S.my.find(x=>x.owner); if(!o){o={lot:'4x20',id:359,draw:'сегодня, 18:35',status:'Сбор средств',total:7500,got:4650,contrib:1950,share:26,owner:true,win:null}; S.my.unshift(o);} return o;}
 function pjump(j,id){S.sheet=null; S.err=null; S.busy=null; S.invState=null;
-  if(j==='reset'){setKyc(false);Object.assign(S,{hideOnb:false,hideLim:false,walletOpen:false,screen:'home',sheet:null,c:null,j:null,my:[],returnHome:true,protoOpen:false,failPay:false,failClose:false}); SYN[0].got=2000; render(); return;}
+  if(j==='reset'){setKyc(false);Object.assign(S,{hideOnb:false,hideLim:false,walletOpen:false,screen:'home',sheet:null,c:null,j:null,my:[],returnHome:true,protoOpen:false,failPay:false,failClose:false,emptyCat:false}); SYN[0].got=2000; render(); return;}
   if(j==='join'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',quitSP:false,quitPF:false,infoOpen:{}}; S.sheet={t:'syn'}; render(); return;}
   if(j==='closeOnPay'){S.failClose=true; pjump('join'); toast('Следующая оплата вступления: сбор закроется'); return;}
   if(j==='create'){if(!S.c)S.c=newCreate(); go('create'); return;}
   if(j==='closed'){go('home'); S.jTixOpen=false; S.j={id:SYN[0].id,amount:'',closed:true,infoOpen:{}}; S.sheet={t:'syn'}; render(); return;}
   if(j==='rules'){S.onbFrom={screen:S.screen}; S.onbStep=0; go('onb'); return;}
   if(['invClosed','invFull','invDis','invGone'].includes(j)){S.invState={invClosed:'closed',invFull:'full',invDis:'dis',invGone:'gone'}[j]; go('invite'); return;}
+  if(j==='emptyCat'){S.emptyCat=true; S.searchOpen=false; go('home'); return;}
+  if(j==='home'){S.emptyCat=false; go('home'); return;}
   if(j==='own'){const o=ownDemo(); S.archId=o.id; S.memAll=false; go('arch'); return;}
   if(j==='dissolve'){const o=ownDemo(); S.archId=o.id; S.memAll=false; go('arch'); S.sheet={t:'synset'}; S._keepSheet=false; render(); return;}
   if(j==='payout'){const m=MY_ARCHIVE.find(x=>x.id===301); m.status='payout'; S.archId=301; S.memAll=false; go('arch'); return;}
@@ -1744,6 +1754,7 @@ function renderPanel(){
     <button data-j="profile">Профиль и лимиты</button>
     <button data-j="kyc">Лимиты / KYC</button>
     <button data-j="rules">Как это работает</button>
+    <button data-j="emptyCat">Каталог: нет активных синдикатов</button>
     <button data-j="invite">Приглашение по ссылке</button>
     <button data-j="invFull">Приглашение: сумма собрана</button>
     <button data-j="invDis">Приглашение: синдикат распущен</button>
