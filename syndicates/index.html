@@ -306,7 +306,7 @@ body{font-family:var(--ft);background:#0f0f0f}
   background:radial-gradient(circle at 34% 28%,#fff 0%,#ffe9a8 18%,#f5b800 55%,#a86f00 100%);box-shadow:0 4px 8px -2px rgba(0,0,0,.5)}
 .ball.r{background:radial-gradient(circle at 34% 28%,#fff 0%,#ffb0ab 16%,var(--red) 55%,#8f120d 100%);color:#fff}
 /* syndicate card */
-.scard{background:linear-gradient(180deg,var(--s1) 0%,var(--s1) 18%,color-mix(in srgb,var(--red) 55%,var(--s1)) 58%,var(--red) 100%);overflow:hidden;box-shadow:0 18px 40px -24px rgba(242,49,43,.9)}
+.scard{--heat:.8;background:linear-gradient(180deg,var(--s1) 0%,var(--s1) 18%,color-mix(in srgb,var(--red) calc(var(--heat)*70%),var(--s1)) 58%,color-mix(in srgb,var(--red) calc(var(--heat)*125%),var(--s1)) 100%);overflow:hidden;box-shadow:0 18px 40px -24px color-mix(in srgb,rgba(242,49,43,.9) calc(var(--heat)*125%),transparent);transition:background .4s}
 .scard .mut,.scard .xs.mut{color:rgba(255,255,255,.62)}
 .scard .bar{background:rgba(255,255,255,.25)}.scard .bar i{background:#fff}
 .scard .tag{background:rgba(0,0,0,.35)}
@@ -318,6 +318,10 @@ body{font-family:var(--ft);background:#0f0f0f}
   -webkit-mask:radial-gradient(closest-side at 50% 100%,#000 30%,transparent 100%);mask:radial-gradient(closest-side at 50% 100%,#000 30%,transparent 100%)}
 .chars img{position:relative;height:118px;width:auto;margin:0 -16px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .chars img.c{height:146px;z-index:1}
+.chars.n1 img.c{height:150px}
+.chars.n4 img{height:104px;margin:0 -20px}.chars.n4 img.c{height:136px}
+.chars.n5 img{height:90px;margin:0 -25px}.chars.n5 img.c{height:130px}
+.chars.n4 img.c2,.chars.n5 img.c2{height:116px;z-index:1}
 .graf{position:absolute;font-family:var(--fg);color:var(--red);font-size:40px;line-height:1;transform:rotate(-12deg);z-index:3;
   text-shadow:0 0 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 6px 16px rgba(0,0,0,.4);pointer-events:none}
 /* illustrations */
@@ -575,8 +579,8 @@ function drawLabel(d){
 const now0 = Date.now();
 const SYN = [
   {id:315, lot:'4x20', draw:'сегодня в 18:35', total:2400, got:2000, bets:16, people:3, type:'Классическая', strat:2, owner:'kolyanchik78', ends: now0+ (10*60+57)*1000},
-  {id:357, lot:'5x36', draw:'сегодня в 19:00', total:15000, got:6300, bets:187, people:9, type:'Классическая', strat:3, owner:'Екатерина1412', ends: now0+ (52*60+12)*1000},
-  {id:358, lot:'7x49', draw:'сегодня в 21:35', total:1500, got:600, bets:15, people:4, type:'Развёрнутая', strat:1, owner:'vikki777', ends: now0+ (3*3600+40*60)*1000,
+  {id:357, lot:'5x36', draw:'сегодня в 19:00', total:15000, got:3600, bets:187, people:2, type:'Классическая', strat:3, owner:'Екатерина1412', ends: now0+ (52*60+12)*1000},
+  {id:358, lot:'7x49', draw:'сегодня в 21:35', total:1500, got:150, bets:15, people:1, type:'Развёрнутая', strat:1, owner:'vikki777', ends: now0+ (3*3600+40*60)*1000,
    tickets:[[[3,8,12,19,27,33,41,45]],[[1,7,14,22,29,36,40]],[[5,9,16,23,30,38,44,47]]]},
   {id:364, lot:'4x20', draw:'сегодня в 22:00', total:435000, got:187500, bets:2900, people:23, type:'Развёрнутая', strat:1, owner:'bigplay_77', ends: now0+ (4*3600+5*60)*1000,
    tickets:[[[1,4,7,9,12,15,18],[2,5,8,11,14,17,20]],[[2,6,10,13,16,19],[1,3,7,9,12,15,18]],[[3,5,8,11,14,17,20],[4,6,10,13,16,19]],[[1,2,3,4,5,6],[7,8,9,10,11,12]],[[13,14,15,16,17,18],[1,5,9,13,17,20]],[[2,4,6,8,10],[3,6,9,12,15,18]],[[11,13,15,17,19,20],[2,4,6,8,10]],[[5,10,15,18,20],[1,6,11,16,19]]]},
@@ -741,6 +745,15 @@ function tixViewOld(lot,tix,drawn){
     ${drawn?`<span class="xs mut">Совпало: ${hit.join(' + ')}</span>`:''}</div>`}).join('')}</div>`;
 }
 const CH=[['purple','mustache','redhair'],['glasses','redhair','shorthair'],['shorthair','mustache','glasses'],['redhair','purple','glasses'],['glasses','mustache','purple']];
+/* Логика карточки синдиката:
+   heat — краснота фона 10…80 %: от доли собранной суммы (для сбора без лимита — от числа участников)
+     <20 % → 10 · 20–39 % → 30 · 40–59 % → 50 · 60–79 % → 65 · ≥80 % («почти собрали») → 80
+   chars — сколько персонажей на карточке: = числу участников, максимум 5 */
+const HEAT_STEPS=[[.8,80],[.6,65],[.4,50],[.2,30],[0,10]];
+function heatOf(s){const p=s.total? s.got/s.total : Math.min(1,((s.people||1)-1)/4); return HEAT_STEPS.find(([t])=>p>=t)[1];}
+const CH5=['redhair','purple','mustache','glasses','shorthair'];
+function crowd(n,seed=0,graf=''){n=Math.max(1,Math.min(5,n||1)); const pick=Array.from({length:n},(_,i)=>CH5[(seed+i)%5]); const mid=Math.floor(n/2);
+  return `<div class="chars n${n}">${graf?`<span class="graf" style="right:14px;bottom:30px">${graf}</span>`:''}${pick.map((c,i)=>`<img ${i===mid?'class="c"':Math.abs(i-mid)===1&&n>=4?'class="c2"':''} src="img/${c}.webp" alt="">`).join('')}</div>`}
 function people(v=0,graf=''){const c=CH[v%CH.length];return `<div class="chars">${graf?`<span class="graf" style="right:14px;bottom:30px">${graf}</span>`:''}<img src="img/${c[0]}.webp" alt=""><img class="c" src="img/${c[1]}.webp" alt=""><img src="img/${c[2]}.webp" alt=""></div>`}
 function toggleRow(key,label,on,info){
   return `<button class="toggle" data-a="tog" data-k="${key}"><span>${label}${info?`<span class="info" data-a="info" data-k="${key}">i</span>`:''}</span><span class="sw ${on?'on':''}"></span></button>`;
@@ -827,7 +840,7 @@ SCREENS.kyc = () => `<div class="screen">
 function synCard(s){
   const lot=L(s.lot); const p=s.total? s.got/s.total*100 : 100;
   const share = s.total? Math.round(300/s.total*100) : null;
-  return `<button class="scard" data-a="openSyn" data-id="${s.id}">
+  return `<button class="scard" style="--heat:${heatOf(s)/100}" data-heat="${heatOf(s)}" data-a="openSyn" data-id="${s.id}">
     <div class="row" style="align-items:flex-start"><div class="row gap12" style="justify-content:flex-start">${lic(lot)}<div class="col"><span class="small" style="font-weight:700">${lot.name}</span><span class="xs mut">ID ${s.id} · ${s.draw}</span><span class="xs mut">ПФ ${PF}%</span></div></div><span class="tag">${typeName(s.strat)}</span></div>
     ${s.prelim?`<span class="tag" style="align-self:flex-start;background:var(--s2)">Предварительный тираж</span>`:''}
     <div class="col"><span class="xs mut">Суперприз</span><span class="big">${spText(lot,s.prelim)}</span></div>
@@ -837,7 +850,7 @@ function synCard(s){
       <div class="bar"><i style="width:${p}%"></i></div>
       <span class="xs mut">${dissolveText(s.strat)} · ${s.people} участн.</span>
     </div>
-    ${people(s.id,(s.ends-Date.now())<15*60000?'скоро':(s.total&&s.total>=100000?'большой куш':''))}
+    ${crowd(s.people,s.id,(s.ends-Date.now())<15*60000?'скоро':(s.total&&s.total>=100000?'большой куш':''))}
     <div class="joinbar"><span>Вступить</span><span data-cd="${s.ends}">${clock((s.ends-Date.now())/1000)}</span></div>
   </button>`;
 }
@@ -1770,10 +1783,16 @@ function renderPanel(){
     <button data-j="payout">Вывод выигрыша</button>
     <button data-j="push">Уведомления</button>
   </div>
+  <div class="pk" style="flex-direction:column;align-items:stretch;gap:6px"><b style="font-size:12px">Карточка ID ${SYN[0].id}: краснота и персонажи</b>
+    <span style="font-size:12px">Собрано ${Math.round(SYN[0].got/SYN[0].total*100)}% → фон ${heatOf(SYN[0])}%</span><input type="range" min="0" max="100" step="5" value="${Math.round(SYN[0].got/SYN[0].total*100)}" data-jr="got">
+    <span style="font-size:12px">Участников: ${SYN[0].people} → персонажей ${Math.min(5,SYN[0].people)}</span><input type="range" min="1" max="6" step="1" value="${Math.min(6,SYN[0].people)}" data-jr="ppl"></div>
   <label class="pk"><input type="checkbox" ${S.failPay?'checked':''} data-j="failTog"> Ошибка следующей оплаты</label>
   <label class="pk"><input type="checkbox" ${S.fullKyc?'checked':''} data-j="kycTog"> Полная идентификация</label>
   <div class="jl"><button data-j="banners">Вернуть баннеры</button><button data-j="reset">↺ Сбросить всё</button></div>${st}`;
 }
+document.getElementById('panel').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.jr; if(!k)return;
+  if(k==='got') SYN[0].got=Math.round(SYN[0].total*(+e.target.value)/100); else SYN[0].people=+e.target.value;
+  if(S.screen!=='home'){S.sheet=null; S.screen='home';} S.searchOpen=false; S.emptyCat=false; S.cs=null; S.cf2={}; S.quickLot=null; render(); const c=phone.querySelector('.scard'); if(c) c.scrollIntoView({block:'center'});});
 document.getElementById('panel').addEventListener('click',e=>{
   const b=e.target.closest('[data-j]'); if(!b)return; const j=b.dataset.j;
   if(j==='kycTog'){setKyc(!S.fullKyc); render(); return;}
