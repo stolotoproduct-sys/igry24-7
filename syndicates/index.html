@@ -749,6 +749,7 @@ const CH=[['purple','mustache','redhair'],['glasses','redhair','shorthair'],['sh
    heat — краснота фона 10…80 %: от доли собранной суммы (для сбора без лимита — от числа участников)
      <20 % → 10 · 20–39 % → 30 · 40–59 % → 50 · 60–79 % → 65 · ≥80 % («почти собрали») → 80
    chars — сколько персонажей на карточке: = числу участников, максимум 5 */
+const BIG_SP=30000000; // «большой куш»: суперприз тиража от 30 млн ₽
 const HEAT_STEPS=[[.8,80],[.6,65],[.4,50],[.2,30],[0,10]];
 function heatOf(s){const p=s.total? s.got/s.total : Math.min(1,((s.people||1)-1)/4); return HEAT_STEPS.find(([t])=>p>=t)[1];}
 const CH5=['redhair','purple','mustache','glasses','shorthair'];
@@ -850,7 +851,7 @@ function synCard(s){
       <div class="bar"><i style="width:${p}%"></i></div>
       <span class="xs mut">${dissolveText(s.strat)} · ${s.people} участн.</span>
     </div>
-    ${crowd(s.people,s.id,(s.ends-Date.now())<15*60000?'скоро':(s.total&&s.total>=100000?'большой куш':''))}
+    ${crowd(s.people,s.id,(s.ends-Date.now())<15*60000?'скоро':(lot.sp>=BIG_SP?'большой куш':''))}
     <div class="joinbar"><span>Вступить</span><span data-cd="${s.ends}">${clock((s.ends-Date.now())/1000)}</span></div>
   </button>`;
 }
