@@ -306,7 +306,15 @@ body{font-family:var(--ft);background:#0f0f0f}
   background:radial-gradient(circle at 34% 28%,#fff 0%,#ffe9a8 18%,#f5b800 55%,#a86f00 100%);box-shadow:0 4px 8px -2px rgba(0,0,0,.5)}
 .ball.r{background:radial-gradient(circle at 34% 28%,#fff 0%,#ffb0ab 16%,var(--red) 55%,#8f120d 100%);color:#fff}
 /* syndicate card */
-.scard{--heat:.8;background:linear-gradient(180deg,var(--s1) 0%,var(--s1) 18%,color-mix(in srgb,var(--red) calc(var(--heat)*70%),var(--s1)) 58%,color-mix(in srgb,var(--red) calc(var(--heat)*125%),var(--s1)) 100%);overflow:hidden;box-shadow:0 18px 40px -24px color-mix(in srgb,rgba(242,49,43,.9) calc(var(--heat)*125%),transparent);transition:background .4s}
+.scard{--heat:.8;--k:1;overflow:hidden;box-shadow:0 18px 40px -24px rgb(255 54 44 / calc(var(--k)*.7));background:linear-gradient(180deg,#333338,#1f1f24)}
+.scard.bg1{background:radial-gradient(ellipse 100% 58% at 50% 100%,rgb(255 54 44 / calc(var(--k)*0.85)),transparent 72%),linear-gradient(180deg,#333338,#1f1f24)}
+.scard.bg2{background:radial-gradient(circle at 90% 4%,rgba(255,255,255,.16),transparent 40%),linear-gradient(140deg,color-mix(in srgb,#ff3d30 calc(var(--k)*100%),#3d3d45) 0%,#3d3d45 85%)}
+.scard.bg3{background:radial-gradient(ellipse 45% 70% at 50% -12%,rgba(255,255,255,.17),transparent 72%),radial-gradient(ellipse 50% 22% at 50% 82%,rgb(255 54 44 / calc(var(--k)*0.7)),transparent 75%),#121214}
+.scard.bg4{background:radial-gradient(circle at 92% 86%,rgb(255 54 44 / calc(var(--k)*0.75)),transparent 48%),linear-gradient(180deg,transparent 25%,#1f1f24 70%),radial-gradient(rgba(255,255,255,.18) 1.2px,transparent 1.7px) 0 0/19px 19px,linear-gradient(180deg,#333338,#1f1f24)}
+.scard.bg5{background:radial-gradient(circle at 0% 92%,rgb(255 54 44 / calc(var(--k)*0.8)),transparent 52%),repeating-linear-gradient(60deg,rgba(255,255,255,.045) 0 8px,transparent 8px 26px),linear-gradient(180deg,#333338,#1f1f24)}
+.scard.bg6{background:radial-gradient(ellipse 55% 60% at 0% 60%,rgb(255 54 44 / calc(var(--k)*0.85)),transparent 75%),radial-gradient(circle at 100% 30%,rgba(255,255,255,.18),transparent 45%),linear-gradient(180deg,#333338,#1f1f24)}
+.scard.bg7{background:radial-gradient(circle at 50% 78%,rgb(255 54 44 / calc(var(--k)*0.65)),transparent 30%),radial-gradient(circle at 50% 78%,transparent 20%,#26262b 58%),repeating-conic-gradient(from 0deg at 50% 78%,rgb(255 54 44 / calc(var(--k)*0.55)) 0 9deg,transparent 9deg 20deg),linear-gradient(180deg,#333338,#1f1f24)}
+.scard.bg8{background:radial-gradient(circle at 5% 22%,rgb(255 54 44 / calc(var(--k)*0.5)),transparent 26%),radial-gradient(circle at 85% 10%,rgba(255,255,255,.12),transparent 22%),radial-gradient(circle at 60% 72%,rgb(255 54 44 / calc(var(--k)*0.65)),transparent 30%),radial-gradient(circle at 8% 88%,rgba(255,255,255,.1),transparent 22%),radial-gradient(circle at 95% 92%,rgb(255 54 44 / calc(var(--k)*0.55)),transparent 24%),linear-gradient(180deg,#333338,#1f1f24)}
 .scard .mut,.scard .xs.mut{color:rgba(255,255,255,.62)}
 .scard .bar{background:rgba(255,255,255,.25)}.scard .bar i{background:#fff}
 .scard .tag{background:rgba(0,0,0,.35)}
@@ -322,8 +330,8 @@ body{font-family:var(--ft);background:#0f0f0f}
 .chars.n4 img{height:104px;margin:0 -20px}.chars.n4 img.c{height:136px}
 .chars.n5 img{height:90px;margin:0 -25px}.chars.n5 img.c{height:130px}
 .chars.n4 img.c2,.chars.n5 img.c2{height:116px;z-index:1}
-.graf{position:absolute;font-family:var(--fg);color:var(--red);font-size:40px;line-height:1;transform:rotate(-12deg);z-index:3;
-  text-shadow:0 0 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 6px 16px rgba(0,0,0,.4);pointer-events:none}
+.graf{position:absolute;font-family:var(--fg);color:#fff;font-size:40px;line-height:.9;transform:rotate(-6deg);z-index:3;
+  text-shadow:3px 4px 0 rgba(255,54,44,.9);pointer-events:none}
 /* illustrations */
 .illu{background:radial-gradient(120% 95% at 50% 100%,var(--red) 0%,color-mix(in srgb,var(--red) 35%,var(--s1)) 55%,var(--s1) 100%)}
 .illu .chars{height:100%;margin:0}
@@ -749,12 +757,13 @@ const CH=[['purple','mustache','redhair'],['glasses','redhair','shorthair'],['sh
    heat — краснота фона 10…80 %: от доли собранной суммы (для сбора без лимита — от числа участников)
      <20 % → 10 · 20–39 % → 30 · 40–59 % → 50 · 60–79 % → 65 · ≥80 % («почти собрали») → 80
    chars — сколько персонажей на карточке: = числу участников, максимум 5 */
+/* Фон: 8 рисунков (1 Лучи · 2 Диагональ · 3 Прожектор · 4 Точки · 5 Полосы · 6 Два свечения · 7 Вспышка · 8 Боке), номер = ID mod 8 + 1; краснота рисунка × Heat/80 */
 const BIG_SP=30000000; // «большой куш»: суперприз тиража от 30 млн ₽
 const HEAT_STEPS=[[.8,80],[.6,65],[.4,50],[.2,30],[0,10]];
 function heatOf(s){const p=s.total? s.got/s.total : Math.min(1,((s.people||1)-1)/4); return HEAT_STEPS.find(([t])=>p>=t)[1];}
 const CH5=['redhair','purple','mustache','glasses','shorthair'];
 function crowd(n,seed=0,graf=''){n=Math.max(1,Math.min(5,n||1)); const pick=Array.from({length:n},(_,i)=>CH5[(seed+i)%5]); const mid=Math.floor(n/2);
-  return `<div class="chars n${n}">${graf?`<span class="graf" style="right:14px;bottom:30px">${graf}</span>`:''}${pick.map((c,i)=>`<img ${i===mid?'class="c"':Math.abs(i-mid)===1&&n>=4?'class="c2"':''} src="img/${c}.webp" alt="">`).join('')}</div>`}
+  return `<div class="chars n${n}">${graf?`<span class="graf" style="right:16px;top:6px">${graf}</span>`:''}${pick.map((c,i)=>`<img ${i===mid?'class="c"':Math.abs(i-mid)===1&&n>=4?'class="c2"':''} src="img/${c}.webp" alt="">`).join('')}</div>`}
 function people(v=0,graf=''){const c=CH[v%CH.length];return `<div class="chars">${graf?`<span class="graf" style="right:14px;bottom:30px">${graf}</span>`:''}<img src="img/${c[0]}.webp" alt=""><img class="c" src="img/${c[1]}.webp" alt=""><img src="img/${c[2]}.webp" alt=""></div>`}
 function toggleRow(key,label,on,info){
   return `<button class="toggle" data-a="tog" data-k="${key}"><span>${label}${info?`<span class="info" data-a="info" data-k="${key}">i</span>`:''}</span><span class="sw ${on?'on':''}"></span></button>`;
@@ -841,7 +850,7 @@ SCREENS.kyc = () => `<div class="screen">
 function synCard(s){
   const lot=L(s.lot); const p=s.total? s.got/s.total*100 : 100;
   const share = s.total? Math.round(300/s.total*100) : null;
-  return `<button class="scard" style="--heat:${heatOf(s)/100}" data-heat="${heatOf(s)}" data-a="openSyn" data-id="${s.id}">
+  return `<button class="scard bg${s.id%8+1}" style="--heat:${heatOf(s)/100};--k:${heatOf(s)/80}" data-heat="${heatOf(s)}" data-bg="${s.id%8+1}" data-a="openSyn" data-id="${s.id}">
     <div class="row" style="align-items:flex-start"><div class="row gap12" style="justify-content:flex-start">${lic(lot)}<div class="col"><span class="small" style="font-weight:700">${lot.name}</span><span class="xs mut">ID ${s.id} · ${s.draw}</span><span class="xs mut">ПФ ${PF}%</span></div></div><span class="tag">${typeName(s.strat)}</span></div>
     ${s.prelim?`<span class="tag" style="align-self:flex-start;background:var(--s2)">Предварительный тираж</span>`:''}
     <div class="col"><span class="xs mut">Суперприз</span><span class="big">${spText(lot,s.prelim)}</span></div>
