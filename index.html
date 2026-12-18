@@ -5528,7 +5528,7 @@ const GAMES={
  fly:{n:'Остров удачи',t:'Crash Games',img:'x_fly',price:50,c:'#2fb6ff',b:'linear-gradient(180deg,#2f9bff,#0a52e0)',sec:'crash',bg:'radial-gradient(ellipse at 50% 0,#12307a,#0a1b55 50%,#050c2a)',acc:'linear-gradient(180deg,#2f86ff,#0a52e0)',accs:'rgba(40,120,255,.7)'},
  hilo:{n:'Больше / Меньше',img:'q_hilo',prize:1000000,price:50,c:'#16b35e',b:'linear-gradient(180deg,#22c96b,#07893f)',sec:'quick',bg:'radial-gradient(ellipse at 50% 0,#0b5a33,#042414 55%,#02120a)',acc:'linear-gradient(180deg,#22c96b,#07893f)',accs:'rgba(30,200,110,.6)'},
  scale:{n:'Весы',img:'q_scale',prize:2000000,price:50,c:'#ff4f8f',b:'linear-gradient(180deg,#ff5c97,#c8155a)',sec:'quick',bg:'radial-gradient(ellipse at 50% 22%,#5c1030,#250616 52%,#10030a)',acc:'linear-gradient(180deg,#ff5c97,#c8155a)',accs:'rgba(255,79,143,.7)'},
- race:{n:'Гонка чётности',img:'q_race',prize:7000000,price:50,c:'#ffc21a',b:'linear-gradient(180deg,#ffd23a,#e09a00)',sec:'quick',bg:'radial-gradient(ellipse at 50% 22%,#3b2d0a,#1a1306 52%,#0a0703)',acc:'linear-gradient(180deg,#ffd23a,#e09a00)',accs:'rgba(255,200,40,.6)'},
+ race:{n:'Гонка чётности',img:'q_race',prize:7000000,price:50,c:'#ffc21a',b:'linear-gradient(180deg,#ffd23a,#e09a00)',sec:'quick',bg:'linear-gradient(180deg,#08060f 0,#0a0812 55%,#07060c 100%)',acc:'linear-gradient(180deg,#ffd23a,#e09a00)',accs:'rgba(255,200,40,.6)'},
  index:{n:'Индекс удачи',img:'q_index',prize:7000000,price:50,c:'#19d3b4',b:'linear-gradient(180deg,#2ce8c4,#0a8f7c)',sec:'quick',bg:'radial-gradient(ellipse at 50% 18%,#073c44,#03202a 50%,#010b10)',acc:'linear-gradient(180deg,#22d8b8,#0a7f6e)',accs:'rgba(44,240,200,.6)'},
  sap:{n:'Сапёр',img:'q_sap',prize:1000000,price:50,c:'#19c3b0',b:'linear-gradient(180deg,#22d3bf,#0a8f80)',sec:'quick',bg:'radial-gradient(ellipse at 50% -8%,#0f3a52,#08202f 48%,#050d16 85%)',acc:'linear-gradient(180deg,#22d3bf,#0a8f80)',accs:'rgba(25,224,207,.6)'},
  fly:{n:'Остров удачи',t:'Crash Games',img:'x_fly',price:50,c:'#2fb6ff',b:'linear-gradient(180deg,#2f9bff,#0a52e0)',sec:'crash',bg:'radial-gradient(ellipse at 50% 0,#12307a,#0a1b55 50%,#050c2a)',acc:'linear-gradient(180deg,#2f86ff,#0a52e0)',accs:'rgba(40,120,255,.7)'},
@@ -12539,6 +12539,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(SH.classLi
 /* гонка: сцена на всю верхнюю часть экрана, сверху плавное затемнение */
 #game.qgx-full{isolation:isolate}
 #game.qgx-full>.qgx-bg{position:absolute;left:0;right:0;top:0;z-index:-1;pointer-events:none}
+#game.qgx-full{background:#08060f!important}
 .qstage:has(.qgx-host)>:is(.arch,.floor,.qplat,.qswoosh,.qspark){display:none}
 .qgx-host{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .qstage:has(.qgx-host) .qf-arr{z-index:3}
