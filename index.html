@@ -8073,7 +8073,7 @@ lvSeed();renderLossback();lvBooting=false;
   /* ники в рейтинге показываем не полностью: начало, *** и последний символ (ural-1***7) */
   const TM_NICKS=['ural-1987','phantom770','igoribura','220320084711','fokinasv1226','Galina2546','via8096','mefa_1','goshara228','lucky_ivan5','marina.k84','den4ik2009','olga_star7','kotofey13','sergey7778','nastya_m22','vova_rostov','alexkrd91','tanya1405','max_power3','irinka88','dmitriy_spb','zhenya300','kirill.v12','natali555','artem_0807','svetik22','pavel1985','yulia_sun4','roman_kzn9','elena7414','nikita_77','oksana031','andrey_m5','katya_lux1','igor2402','vika_love8','stas_omsk6','lena_bel11','misha2020'];
   window.tmNick=i=>{const n=TM_NICKS[i%TM_NICKS.length];return n.length<=4?n[0]+'***'+n.slice(-1):n.slice(0,Math.max(2,n.length-3))+'***'+n.slice(-1)};
-  const make=(id,name,kicker,theme,games,start,end,factor=1,joined=false)=>({id,name,kicker,theme,games,start,end,joined,joinedAt:joined?start:null,points:joined?84:0,claimed:false,prizes:prizes.map(n=>n*factor),players:Array.from({length:40},(_,i)=>({id:'p'+i,name:tmNick(i),points:Math.max(1,Math.round((360/Math.pow(i+1,.65))*10)/10)}))});
+  const make=(id,name,kicker,theme,games,start,end,factor=1,joined=false)=>({id,name,kicker,theme,games,start,end,joined,joinedAt:joined?start:null,points:joined?46:0,claimed:false,prizes:prizes.map(n=>n*factor),players:Array.from({length:39},(_,i)=>({id:'p'+i,name:tmNick(i),points:Math.max(1,Math.round((360/Math.pow(i+1,.65))*10)/10)}))});
   const tournaments=[make('sprint','Спринт 24/7','Быстрые игры','violet',quick,now-6*HOUR,now+18*HOUR,1,true),make('classic','Кубок классики','Карты · рулетка · дайс','gold',classic,now-12*HOUR,now+36*HOUR,2),make('rapid','Рапидо: большая гонка','Моментальные игры','pink',instant,now-24*HOUR,now+4*24*HOUR,4),make('weekend','Выходные на высоте','Быстрые игры + Crash','blue',[...quick,'fly'],now+24*HOUR,now+3*24*HOUR,3),make('masters','Кубок мастеров','Все игры','gold',[...quick,...classic,...instant,'fly'],now+3*24*HOUR,now+10*24*HOUR,10)];
   const credited=new WeakSet();
   const state=(t,time=Date.now())=>time<t.start?'soon':time<t.end?'live':'ended';
@@ -12684,7 +12684,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(SH.classLi
 .qp-row .pt{font:600 14px/1 Inter,sans-serif;display:flex;align-items:center;gap:4px}
 .qp-row .pt .qf-cupi{width:18px;height:18px}
 .qp-row.me{background:#2c4a73}
-.qp-me{position:sticky;bottom:96px;z-index:2;margin-top:8px;box-shadow:0 -8px 16px -4px rgba(0,0,0,.6)}
+.qp-me{position:sticky;bottom:-38px;z-index:2;margin-top:8px;box-shadow:0 -8px 16px -4px rgba(0,0,0,.6);transition:opacity .15s}
+.qp-me.off{opacity:0;pointer-events:none}
 .qp-gap{text-align:center;color:#6d7286;font-size:13px;letter-spacing:3px;margin:6px 0}
 .qp-empty{color:#a9aec0;text-align:center;margin:60px 20px;font-size:14px}
 .qp p{font:400 14px/20px Inter,sans-serif;color:#d9dce6;margin:0 0 14px}
@@ -12699,6 +12700,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(SH.classLi
 .qp-btn svg{width:18px;height:18px;flex:none}
 .qp-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#1a1c26;color:#fff;font:600 14px/1 Inter,sans-serif}
 html.desk #scr #game .qp{padding-bottom:24px}
+html.desk #scr #game .qp-me{bottom:-8px}
 </style>
 <script>
 window.QGX=(()=>{
@@ -13005,7 +13007,7 @@ const IC={
 const LAUREL=c=>`<svg viewBox="0 0 10 20" aria-hidden="true"><path d="M7.5 2Q3 6 3.5 11T8 19" fill="none" stroke="${c}" stroke-width="1.1"/><g fill="${c}"><ellipse cx="6.6" cy="4.2" rx="1.9" ry="3" transform="rotate(40 6.6 4.2)"/><ellipse cx="4.3" cy="8.6" rx="1.9" ry="3" transform="rotate(18 4.3 8.6)"/><ellipse cx="4.2" cy="13.2" rx="1.9" ry="3" transform="rotate(-12 4.2 13.2)"/><ellipse cx="6.4" cy="17.2" rx="1.9" ry="3" transform="rotate(-40 6.4 17.2)"/></g></svg>`;
 const MEDAL=['#f3c048','#b8c4ff','#c98a4a'];
 let QP=null;
-function qpClose(){if(!QP)return;clearInterval(QP.tm);QP.el.remove();const b=$('#gBody');if(b)b.style.display='';QP=null}
+function qpClose(){if(!QP)return;clearInterval(QP.tm);QP.io&&QP.io.disconnect();QP.el.remove();const b=$('#gBody');if(b)b.style.display='';QP=null}
 window.qpClose=qpClose;
 const AVC=['#7a4b3a','#3a5a7a','#5a3a7a','#3a7a5a','#7a6a3a','#7a3a4a'];
 function qpRow(p){
@@ -13020,13 +13022,12 @@ function qpRank(gid){
   if(!t)return `<div class="qp-head"><h2>Рейтинг</h2></div><p class="qp-empty">Сейчас нет турнира по этой игре.</p>`;
   const r=tmModel.rank(t),me=r.find(p=>p.id==='me');
   const top=r.slice(0,3),rest=r.slice(3);
-  const far=me&&me.place>15;let list;
-  if(far){const i=rest.findIndex(p=>p.id==='me');list=rest.slice(0,8).map(qpRow).join('')+'<div class="qp-gap">• • •</div>'+rest.slice(Math.max(8,i-3),i).map(qpRow).join('')+rest.slice(i+1,i+4).map(qpRow).join('')}
-  else list=rest.slice(0,14).map(qpRow).join('');
+  /* все 40 мест; своё место закреплено над меню, пока строка «Вы» в списке не видна на экране */
+  const list=rest.map(qpRow).join(''),pin=me&&me.place>3;
   return `<div class="qp-head"><h2>Рейтинг</h2><span class="qp-chip" data-qp-left>${IC.clock}${qpLeft(t)}</span></div>
    <div class="qp-top" aria-label="Топ-3 закреплены">${top.map(qpRow).join('')}</div>
    <div class="qp-list">${list}</div>
-   ${far?`<div class="qp-me">${qpRow(me)}</div>`:''}
+   ${pin?`<div class="qp-me" data-qp-me>${qpRow(me)}</div>`:''}
    ${!t.joined?'<p class="qp-empty" style="margin:20px">Сыграйте в любую быструю игру — и вы появитесь в рейтинге.</p>':''}`;
 }
 function qpRules(gid,opts,sheet){
@@ -13044,7 +13045,9 @@ function qpShow(kind,gid,opts,sheet){
   qpClose();const gs=$('#game');const tabs=$('.qf-tabs',gs);
   const el=h(`<section class="qp qp-${kind}" aria-label="${kind==='rank'?'Турниры':'Правила'}">${kind==='rank'?qpRank(gid):qpRules(gid,opts,sheet)}</section>`);
   gs.insertBefore(el,tabs);$('#gBody').style.display='none';
-  QP={el,kind,tm:setInterval(()=>{const c=$('[data-qp-left]',el);if(c&&kind==='rank'){const t=tmModel.tournaments.find(x=>x.games.includes(gid));if(t)c.innerHTML=IC.clock+qpLeft(t)}},30000)};
+  const pinEl=$('[data-qp-me]',el),own=$('.qp-list .qp-row.me',el);
+  let io=null;if(pinEl&&own&&'IntersectionObserver' in window){io=new IntersectionObserver(([e])=>pinEl.classList.toggle('off',e.isIntersecting),{root:el,rootMargin:'0px 0px -96px 0px',threshold:.6});io.observe(own)}
+  QP={el,kind,io,tm:setInterval(()=>{const c=$('[data-qp-left]',el);if(c&&kind==='rank'){const t=tmModel.tournaments.find(x=>x.games.includes(gid));if(t)c.innerHTML=IC.clock+qpLeft(t)}},30000)};
   const tb=$('[data-qp-terms]',el);if(tb)tb.onclick=()=>sheet('Правила игры',`<p class="qf-p">${opts.rules}</p>`);
 }
 const w1=qfWire;
