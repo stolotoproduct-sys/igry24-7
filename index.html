@@ -2195,6 +2195,13 @@ html.bonus-orig .header-stb{display:flex!important;align-items:center;gap:4px}
 .co-o.on small{color:#ffe28c}
 .co-tm{display:flex;align-items:center;justify-content:center;gap:5px;height:24px;border-radius:12px;background:#14161f;border:1.5px solid #f4cf79;font-size:13px;font-weight:800}
 .co-tm i,.co-tm svg{width:13px;height:13px;display:grid}
+/* окно оплаты: исходы — такие же простые кнопки, как в игре (подпись + коэффициент), таймер справа в шапке */
+.co-opts{grid-template-columns:1fr .84fr 1fr;align-items:stretch}
+.co-o{height:auto;min-height:48px;padding:7px 4px;border-radius:12px;border-width:1px;justify-content:center;gap:1px}
+.co-o b{font-size:16px;line-height:20px;font-weight:600;white-space:nowrap}.co-o.long b{font-size:13px;line-height:16px;white-space:normal;text-align:center}
+.co-o small{font-size:12px;line-height:14px;color:#b6b6b8}.co-o.on small{color:#ffe28c}
+.co-hd>.co-tm{position:absolute;right:44px;top:50%;transform:translateY(-50%);padding:0 8px;border:0;background:rgba(255,255,255,.14);font-size:12px;font-weight:700}
+.co-hd>.co-tm b{font-size:12px;font-weight:700}
 .stb-co h4{margin:0 0 8px;font-size:17px;font-weight:800}
 .co-ck{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:15px;cursor:pointer}
 .co-ck input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;flex:none;margin:0}
@@ -6505,7 +6512,7 @@ function quickShell(root,g,cfg){
    <div class="qstage"><div class="arch l"></div><div class="arch r"></div><div class="floor"></div><div class="qplat"></div>
     ${cfg.pill?'':'<div class="qstreak">Серия <b>0</b>/10</div>'}${cfg.stage}<div class="qres"></div></div>
    <div class="tg-timer qtm"><div><small>До тиража</small><b>${mmss(qLeft(gid))}</b></div><div class="bar"><i></i></div></div>
-   <div class="qopts">${cfg.opts.map((o,i)=>`<button data-i="${i}"><b>${o}</b><span>x${QK[i]}</span></button>`).join('')}</div>
+   <div class="qopts">${cfg.opts.map((o,i)=>`<button data-i="${i}"><b>${o}</b><span>x${QK[i].toFixed(2)}</span></button>`).join('')}</div>
    <div class="qlbl">Сумма ставки</div>
    <div class="qamt"><button data-d="-1">−</button><div class="qv"></div><button data-d="1">+</button></div>
    <div class="qmul">${QMUL.map(m=>`<button data-m="${m}">x${m}</button>`).join('')}</div>
@@ -6833,7 +6840,7 @@ GAME_IMPL.fly=(root,g)=>{
     <div class="csbon"><img class="bi" src="${IMG.i_bonus}" alt="">Бонусы <b>0</b></div>
     <div class="csres"></div>
   </div>
-  <div class="qopts">${FLY_ISL.map((t,i)=>`<button data-i="${i}"><b><i class="dot" style="background:${t.dot}"></i>${t.n}</b><span>x${QK[i]}</span></button>`).join('')}</div>
+  <div class="qopts">${FLY_ISL.map((t,i)=>`<button data-i="${i}"><b><i class="dot" style="background:${t.dot}"></i>${t.n}</b><span>x${QK[i].toFixed(2)}</span></button>`).join('')}</div>
   <div class="csbet">
    <div class="qlbl" style="margin:0 0 8px">Ставка</div>
    <div class="qamt"><button data-d="-1">−</button><div class="qv"></div><button data-d="1">+</button></div>
@@ -6859,7 +6866,7 @@ GAME_IMPL.fly=(root,g)=>{
     world.style.transform=`translateX(${(-SC).toFixed(1)}px)`;wave.style.backgroundPositionX=(-SC*.9).toFixed(1)+'px';
   }
   function renderWorld(cols,xs,idle){
-    isls.innerHTML=cols.map((c,j)=>`<div class="csisl${idle&&j<3?' idle':''}" data-c="${c}" style="left:${xs[j].toFixed(1)}px">${flyIsle(FLY_ISL[c])}<span class="pick">ВАШ ВЫБОР</span><em class="k">x${QK[c]}</em></div>`).join('');
+    isls.innerHTML=cols.map((c,j)=>`<div class="csisl${idle&&j<3?' idle':''}" data-c="${c}" style="left:${xs[j].toFixed(1)}px">${flyIsle(FLY_ISL[c])}<span class="pick">ВАШ ВЫБОР</span><em class="k">x${QK[c].toFixed(2)}</em></div>`).join('');
     selUpd();
   }
   const idleXs=W=>[W*.165,W*.5,W*.835];
@@ -9461,9 +9468,9 @@ let STB_CO={wallet:true,bonus:true,method:'sbp'};
 function stbCheckout(o){
   const g=GAMES[o.gid];let sel=o.sel;
   const m=h(`<div class="stb-co" role="dialog" aria-label="Способ оплаты"><div class="in">
-    <div class="co-hd"><b>${g.t||g.n}</b><button class="co-x" aria-label="Закрыть">✕</button></div>
+    <div class="co-hd"><b>${g.t||g.n}</b><div class="co-tm" aria-label="До тиража"><i>${QF_IC.clock}</i><b></b></div><button class="co-x" aria-label="Закрыть">✕</button></div>
     <p class="co-prize"></p>
-    <div class="co-opts">${o.opts.map((t,i)=>`${i===1?'<div class="mid"><div class="co-tm"><i>'+QF_IC.clock+'</i><b></b></div>':''}<button class="co-o" data-i="${i}"><small>x${QK[i]}</small><b>${t}</b></button>${i===1?'</div>':''}`).join('')}</div>
+    <div class="co-opts">${o.opts.map((t,i)=>`<button class="co-o${t.length>9?' long':''}" data-i="${i}"><b>${t}</b><small>${qfK(i)}</small></button>`).join('')}</div>
     <h4>Способ оплаты</h4>
     <label class="co-ck"><input type="checkbox" data-co="wallet"><span>Оплатить кошельком <em data-co-w></em></span></label>
     <label class="co-ck"><input type="checkbox" data-co="bonus"><span>Списать бонусы <em data-co-b></em></span></label>
