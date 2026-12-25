@@ -1916,6 +1916,26 @@ html.no-wager .header-wager,html.no-wager .g-wallet-bonus{display:none!important
 .qf .qgo{margin-top:8px;width:100%}
 .qf .bp-funding-note{margin:8px 0 0;font-size:11px;text-align:center;opacity:.75}
 .qf .bp-funding-note:empty{display:none}
+/* первый экран быстрой игры — ровно высота окна: лишняя высота уходит поровну над и под сценой, блок оплаты прижат к низу;
+   ниже — юр. блок, его видно только при прокрутке (вместе с ним поднимается и блок оплаты) */
+.qf-first{display:flex;flex-direction:column;min-height:100%}
+.qf-first>*{flex-shrink:0}
+/* меню игры висит поверх прокрутки: первый экран заканчивается над меню (кнопка «Оплатить» и промокод всегда над ним),
+   юр. блок начинается под меню и выезжает при прокрутке; работает на любой высоте экрана */
+#game.qf-on .qf-tabs{position:absolute;left:0;right:0;bottom:0;background:rgba(20,22,32,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#game.qf-on .g-body.qf{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:74px}
+.qf-first>.qstage{flex:1 1 100px;height:auto;min-height:100px;max-height:300px;margin-top:auto;margin-bottom:auto}
+/* низкие экраны (SE, старые Android): сцена ужимается, чтобы «Оплатить» и промокод всё равно стояли над меню */
+@media (max-height:720px){.qf-first>.qstage>:not(.qf-arr):not(.qres){zoom:.72}.qf-first .qf-top{margin-bottom:0}}
+.qf-legal{margin:28px 0 4px;display:flex;flex-direction:column;gap:10px}
+.qf-lg1,.qf-lg2{border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.qf-lg1{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.qf-lg1 img{width:24px;height:24px;flex:none}
+.qf-lg1 p{margin:0;font-size:12px;line-height:16px;font-weight:600;color:#fff}
+.qf-lg1 small{display:inline;margin-left:4px;font-weight:400;color:rgba(255,255,255,.5)}
+.qf-lg2{padding:10px 12px;font-size:10px;line-height:16px;color:rgba(255,255,255,.65)}
+.qf-lgt{margin:0;font-size:12px;line-height:16px;color:rgba(255,255,255,.35)}
+.qf-lgt a{color:inherit;text-decoration:underline}
 
 /* правила/награды в листе */
 .qf-p{font-size:14px;line-height:1.5;color:#c9cfdc;margin:0 0 12px}
@@ -3965,7 +3985,7 @@ h1,h2,.acf-body h3,.pf-acc-main b,.ac-who .ac-rt b,.pf-bal-row b{font-family:ALS
    ===================================================================== */
 :root{--g4-font:ALS Sirius Pro,'Roboto Flex',Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
 body,button,input,select,textarea{font-family:var(--g4-font)}
-@media (min-width:501px){.phone{width:384px;height:824px}.scr{width:360px;height:800px;border-radius:48px}}
+@media (min-width:501px){.phone{width:384px;height:836px}.scr{width:360px;height:812px;border-radius:48px}}   /* рамка = размер макетов в Figma (360×812) */
 .ic{display:block;flex:none}
 .ic16{width:16px;height:16px}.ic20{width:20px;height:20px}.ic24{width:24px;height:24px}
 
@@ -5038,6 +5058,34 @@ html.desk #game[data-g="pk2"] .p2-dk{padding-top:24px}
 .p2-stabs button.on{background:linear-gradient(180deg,#b072f0,#8d45dc);color:#fff}
 .p2-sbody{overflow:auto;min-height:0;scrollbar-width:thin;border-radius:16px}
 .p2-sbody .p2-info,.p2-sbody .p2-pg{padding-top:0}
+/* ===== Покер 2.0 по макету Figma (24.12): карты тиража, числа под картами, шторка итога, правила с лотереями ===== */
+.p2-cap2{color:#ffffff59}
+.p2-table:not(.live) .p2-msg.big small{color:#ffffff66}
+.p2-hint.wait{color:#ffffff8c}
+.p2-dn{margin:-4px 0 0;font-size:10px;line-height:12px;font-weight:400;color:#ffffff73;letter-spacing:.2px;text-align:center;white-space:nowrap}
+.p2-tix{align-items:flex-start}   /* пара по высоте карт, чтобы числа билета стояли под картами, а не на них */
+.p2-table.live .p2-tix{padding-bottom:22px!important;flex-shrink:0}
+.p2-pair .p2-no{bottom:-15px;font-size:10px;line-height:12px;font-weight:400;color:#ffffff73;white-space:nowrap;letter-spacing:.2px}
+.p2-table.live{height:424px}
+.p2-step>button{display:grid;place-items:center}.p2-step>button svg{width:20px;height:20px}
+.p2-rtop{margin:0;font-size:12px;line-height:16px;color:#ffffff73;text-align:center}
+.p2-sheet .p2-dn{margin:-6px 0 0}
+.p2-sheet>.p2-xr{top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#ffffff1f;color:#fff;display:grid;place-items:center;padding:0}
+.p2-xr svg{width:20px;height:20px}
+.p2-sum.none b{font-size:18px;line-height:24px;font-weight:700;background:none;color:#fff;-webkit-text-fill-color:#fff}
+.p2-fld i.drawn,.p2-fld .g4 i.drawn{box-shadow:none;border:0;background:#d9a44138;color:#f4cf79}
+.p2-fld .g4 i.hit{background:#d9a441;color:#1a1204}
+.p2-leg i.drawn{box-shadow:none;background:#d9a4414d}
+.p2-lots{display:flex;gap:4px;padding:4px;margin:4px 0 12px;border-radius:12px;background:#ffffff0f}
+.p2-lots button{flex:1;height:32px;border:0;border-radius:9px;background:none;color:#ffffff99;font:700 13px/16px inherit;font-family:inherit;cursor:pointer}
+.p2-lots button.on{background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1px #d9a441}
+.p2-pth{margin:0;font-size:14px;line-height:18px;font-weight:800}
+.p2-ptn{margin:2px 0 4px;font-size:11px;line-height:14px;color:#ffffff73}
+.p2-th{align-items:flex-end;gap:8px}.p2-th>span:first-child{flex:1}.p2-th .g{width:56px;text-align:center}.p2-th .v{width:96px;text-align:right}
+.p2-rh{align-items:center}.p2-rh b{flex:1;min-width:0}
+.p2-cat{flex:none;width:56px;height:22px;display:grid;place-items:center;border-radius:11px;background:#ffffff14;font-style:normal;font-size:12px;line-height:16px;font-weight:700;color:#ffffffcc}
+.p2-rh em{flex:none;width:96px;text-align:right;color:#fff}
+
 .p2-main{min-width:0}
 /* архив быстрых игр: лёгкие строки, единые слова исходов */
 .qa-lot{display:flex;align-items:center;gap:8px;flex:1;min-width:0;margin-left:6px}
@@ -5101,6 +5149,9 @@ html.desk #game[data-g="pk2"] .p2-dk{padding-top:24px}
 .qa-c-rr{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px}
 .qa-c-st{font-style:normal;font-size:13px;font-weight:700;color:#fff}
 .qa-c-st.lose{color:#9aa3b8}.qa-c-st.win{color:#5fd08a}
+/* «Мои результаты»: купил и жду тиража (макет Ч12.4) — выбранный исход, «Ждём тираж» золотом, в строке ставки отсчёт до тиража */
+.qa-c-st.wait{color:#f4cf79}.qa-c-tm b{font-weight:400;font-variant-numeric:tabular-nums}
+.qa-c.pend{box-shadow:inset 0 0 0 1px #f4cf7959}
 </style>
 </head>
 <body>
@@ -8871,7 +8922,7 @@ function qfWire(root,gid,sheet,opts){
   btn.onclick=e=>{e.stopPropagation();if(!menu.hidden)return close();menu.innerHTML=qfMenuHtml(gid);menu.hidden=false;btn.setAttribute('aria-expanded','true');
     $$('[data-qf-go]',menu).forEach(b=>b.onclick=()=>{close();if(b.dataset.qfGo!==gid)openGame(b.dataset.qfGo)})};
   const outside=e=>{if(!sel.contains(e.target))close()};document.addEventListener('click',outside);
-  const mt=setInterval(()=>{if(menu.hidden)return;$$('[data-qf-left]',menu).forEach(e=>e.textContent=mmss(qLeft(e.dataset.qfLeft)))},250);
+  const mt=setInterval(()=>{$$('[data-qf-no]',root).forEach(e=>{const v=QFA.n[e.dataset.qfNo];if(v&&e.textContent!=String(v))e.textContent=v});if(menu.hidden)return;$$('[data-qf-left]',menu).forEach(e=>e.textContent=mmss(qLeft(e.dataset.qfLeft)))},250);
   $$('.qf-arr',root).forEach(b=>b.onclick=()=>qfStep(gid,+b.dataset.d));
   const g=GAMES[gid];
   const all=$('.qf-all',root);if(all)all.onclick=()=>sheet('Все награды',`<div class="qf-rw">${opts.rewards()}</div>`);
@@ -8908,10 +8959,17 @@ function qfSeries(root,n,prize){
 }
 function plural(n,a,b,c){const m=n%10,k=n%100;return m===1&&k!==11?a:m>=2&&m<=4&&(k<12||k>14)?b:c}
 
+/* блок с юр. информацией под игрой (макет МС «Главная/ игра/ оплатить», 3762:87601): первый экран — игра до кнопки оплаты,
+   блок виден только при докрутке, вместе с ним уезжает вверх и блок оплаты */
+const QF_LEGAL='На данной странице представлен дизайн способа игры, предполагающего выбор чётности, для осуществления лотерейных ставок «Больше четных», «Больше нечетных», «Поровну» на тиражи лотереи ВГТЛ-1, алгоритм определение выигрышей № 1 (коммерческое наименование «КЕНО»). Указанному способу игры в дизайне, размещённой на данной странице, присвоено наименование «Спорим?». Остальные способы игры в лотерею «КЕНО», в том числе способ игры, предполагающий выбор чётности, доступны на странице <a href="https://www.stoloto.ru/keno2/game" target="_blank" rel="noopener">stoloto.ru/keno2/game</a>';
+function qfLegal(gid){return `<section class="qf-legal" aria-label="Информация о способе игры">
+  <div class="qf-lg1"><img src="${QF_LOT_IMG}" alt=""><p>Это отображение способа игры «Выбор чётности»<small>Тираж № <span data-qf-no="${gid}">${(typeof QFA!=='undefined'&&QFA.n[gid])||''}</span></small></p></div>
+  <div class="qf-lg2">В игре представлены три варианта визуализации способа игры «Выбор чётности»: вариант, расположенный слева, обозначает выбор «Больше чётных», по центру — «Поровну», справа — «Больше нечётных».</div>
+  <p class="qf-lgt">${QF_LEGAL}</p></section>`}
 quickShell=function(root,g,cfg){
   const gid=$('#game').dataset.g;qdStart();
   root.classList.add('qk','qf');root.style.setProperty('--qr',cfg.rgb);
-  root.innerHTML=`${qfTop(gid)}
+  root.innerHTML=`<div class="qf-first">${qfTop(gid)}
    <div class="qstage"><div class="arch l"></div><div class="arch r"></div><div class="floor"></div><div class="qplat"></div>
     ${cfg.stage}<div class="qres"></div>
     <button class="qf-arr l" data-d="-1" aria-label="Предыдущая игра">${QF_IC.l}</button><button class="qf-arr r" data-d="1" aria-label="Следующая игра">${QF_IC.r}</button></div>
@@ -8922,7 +8980,7 @@ quickShell=function(root,g,cfg){
      <button class="qf-q" data-q="half">/2</button><button class="qf-q" data-q="min">Min</button><button class="qf-q" data-q="max">Max</button>
      <button class="qf-mul" aria-label="Удвоить ставку"><b>×2</b><small>удвоить ставку</small></button>
    </div>
-   <div class="qf-stbrow" data-stb-row></div><button class="btn qgo"></button><div class="bp-funding-note"></div>`;
+   <div class="qf-stbrow" data-stb-row></div><button class="btn qgo"></button><div class="bp-funding-note"></div></div>${qfLegal(gid)}`;
   const RULES=cfg.rules+' Тираж проходит по таймеру: сделайте ставку до его окончания — результат определится в момент тиража. Минимальная ставка — 50 ₽: меняйте сумму кнопками − и + (шаг 50 ₽), /2, Min и Max, а кнопкой ×2 удваивайте ставку (максимум 5 000 ₽). Коэффициенты: левый вариант — x1.7, средний — x2, правый — x1.7. 10 побед подряд — суперприз. За каждый верный прогноз начисляются кубки турнира: 1 кубок за каждые 10 ₽ выигрыша. Все ставки и тиражи — во вкладке «Архив».';
   const RULES2=typeof bonusMode==='function'&&bonusMode()==='orig'?RULES.replace('10 побед подряд — суперприз.','Серия: с 3 верных прогнозов подряд копится награда в бонусах Столото (20, 40, 80 … 2 560), её можно забрать в любой момент — серия начнётся заново; ошибка обнуляет серию.'):RULES;
   rules(root,RULES2);$('.rules',root).hidden=true;
@@ -9219,10 +9277,10 @@ function qfGameTag(gid){const g=GAMES[gid];return `<span class="qa-g"><img src="
 const qfHead=(t,n)=>`<span class="qa-c-t">${qfTime(t)}${n?`<small>№${n}</small>`:''}<img class="qa-c-lot" src="${QF_LOT_IMG}" alt="Рапидо"></span>`;
 function qfBetCard(b){
   const wait=b.status==='wait',win=b.status==='win';
-  const line=wait?`Ставка: ${money(b.amt)}<i>${QF_LOT[b.sel]}</i>`:win?`Ставка: ${money(b.amt)} <span class="qa-c-ar">⟶</span> <b>${money(b.win)}</b>`:`Ставка: ${money(b.amt)}<i>${QF_LOT[b.sel]}</i>`;
+  const line=wait?`Ставка: ${money(b.amt)}<i class="qa-c-tm">Тираж через <b data-qa-left="${b.gid}">${mmss(qLeft(b.gid))}</b></i>`:win?`Ставка: ${money(b.amt)} <span class="qa-c-ar">⟶</span> <b>${money(b.win)}</b>`:`Ставка: ${money(b.amt)}<i>${QF_LOT[b.sel]}</i>`;
   return `<article class="qa-c bet${wait?' pend':''}" ${b.draw?`data-qa-draw="${b.gid}:${b.draw}"`:''} tabindex="0">
     <div class="qa-c-l">${qfHead(b.dt||b.t,b.n)}${qfGameTag(b.gid)}<span class="qa-c-s">${line}</span></div>
-    <div class="qa-c-rr">${wait?`<span class="qa-chip wait">Через <i data-qa-left="${b.gid}">${mmss(qLeft(b.gid))}</i></span><em class="qa-c-st">Ждём тираж</em>`:`${qfChip(b.out)}<em class="qa-c-st ${b.status}">${win?'Победа':'Проигрыш'}</em>`}</div>
+    <div class="qa-c-rr">${wait?`${qfChip(b.sel)}<em class="qa-c-st wait">Ждём тираж</em>`:`${qfChip(b.out)}<em class="qa-c-st ${b.status}">${win?'Победа':'Проигрыш'}</em>`}</div>
   </article>`;
 }
 function qfDrawRow(d){
@@ -10402,14 +10460,15 @@ function navSync(){const n=$('#p2Nav');if(!n)return;$$('[data-p2-tab]',n).forEac
 const no5=n=>String(n).padStart(5,'0');
 const tm=t=>{const d=new Date(t),today=new Date().toDateString()===d.toDateString();return (today?'сегодня':d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
 /* демо-архив: несколько прошедших тиражей, в двух — билеты игрока */
-function seedHist(){if(H().length)return;const t=Date.now();[[1,6,1],[0,0,2],[1,10,3],[0,0,4],[0,0,5],[0,0,6],[0,0,7],[0,0,8],[1,4,70],[0,0,71],[1,8,96]].forEach(([mine,n,off],i)=>{const d={tickets:mine?Array.from({length:n},()=>({cat:C.rollCat()})):[]};d.no=P.no-off;d.mine=!!mine;if(!mine)d.tickets=[];d.wins=d.tickets.map(x=>x.cat?C.prize(x.cat>=9?8:x.cat,P.sp):0);d.total=d.wins.reduce((a,b)=>a+b,0);d.shown=5;d.paid=true;d.sold=900+Math.round(Math.random()*900);d.tickets.forEach(x=>x.open=true);numify(d);H().push(d)})}
+function seedHist(){if(H().length)return;const t=Date.now();[[1,6,1],[0,0,2],[1,10,3],[0,0,4],[0,0,5],[0,0,6],[0,0,7],[0,0,8],[1,4,70],[0,0,71],[1,8,96]].forEach(([mine,n,off],i)=>{const d={tickets:mine?Array.from({length:n},()=>({cat:C.rollCat()})):[]};d.no=P.no-off;d.mine=!!mine;if(!mine)d.tickets=[];d.wins=d.tickets.map(x=>x.cat?C.prize(C.kb?x.cat:(x.cat>=9?8:x.cat),P.sp):0);d.total=d.wins.reduce((a,b)=>a+b,0);d.shown=5;d.paid=true;d.sold=900+Math.round(Math.random()*900);d.tickets.forEach(x=>x.open=true);numify(d);H().push(d)})}
 
 /* ---------- числа «Рапидо»: 8 из 20 + 1 из 4. Карты — визуализация этих чисел ---------- */
 /* категория в игре → сколько угадано (k из 8, + доп. число) */
-const KB={8:[8,1],9:[8,1],7:[8,0],6:[7,1],5:[7,0],4:[6,1],3:[6,0],2:[5,1],1:[5,0]};
+const KB=C.kb||{8:[8,1],9:[8,1],7:[8,0],6:[7,1],5:[7,0],4:[6,1],3:[6,0],2:[5,1],1:[5,0]};
+const SPC=C.spCat||8;  /* категория суперприза: в Покере — роял-флеш (9), в Острове — 8 */
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const R20=()=>Array.from({length:20},(_,i)=>i+1);
-function numify(d){if(d.nums)return;const all=shuf(R20());d.nums=all.slice(0,8).sort((a,b)=>a-b);d.bonus=1+Math.floor(Math.random()*4);d.sp=d.sp||P.sp;d.spWon=d.tickets.some(t=>t.cat>=8);
+function numify(d){if(d.nums)return;const all=shuf(R20());d.nums=all.slice(0,8).sort((a,b)=>a-b);d.bonus=1+Math.floor(Math.random()*4);d.sp=d.sp||P.sp;d.spWon=d.tickets.some(t=>t.cat>=SPC);
  const rest=R20().filter(n=>!d.nums.includes(n));let ser=1000+Math.floor(Math.random()*8000);
  d.tickets.forEach(t=>{let [k,b]=t.cat?KB[t.cat]:[Math.floor(Math.random()*5),0];if(!t.cat&&k===4)b=0;
   t.nums=[...shuf(d.nums.slice()).slice(0,k),...shuf(rest.slice()).slice(0,8-k)].sort((a,b)=>a-b);t.bn=b?d.bonus:[1,2,3,4].filter(x=>x!==d.bonus)[Math.floor(Math.random()*3)];t.k=k;t.b=b;t.ser=ser++});
@@ -10421,13 +10480,13 @@ function field(d,t){const g=n=>{const m=t.nums.includes(n),h=d.nums.includes(n);
  return `<span class="p2-fld"><span class="g20">${R20().map(g).join('')}</span><span class="g4">${[1,2,3,4].map(n=>`<i class="${t.bn===n&&d.bonus===n?'hit':t.bn===n?'mine':d.bonus===n?'drawn':''}">${n}</i>`).join('')}</span></span>`}
 function tkHTML(d,t,i,anchor,inSh){const w=d.wins[i];return `<div class="p2-tk2${inSh?' sh':''}"${inSh?'':` role="button" tabindex="0" data-p2-draw="${d.no}"`}${anchor?` id="p2dg${d.no}"`:''}><div class="p2-tk2-l"><b>№${String(t.ser).padStart(6,'0')} <span class="p2-tk2-dot">•</span> ${hm(AT(d))}</b><small>в игре: ${t.cat?C.name(t.cat):(C.none||'без комбинации')}</small><span class="p2-chip ${w?'win':''}">${w?'Выигрыш '+fmt(w)+' ₽':'Без выигрыша'}</span>${inSh?'':'<span class="p2-tk2-more">Подробнее<i aria-hidden="true">›</i></span>'}</div>${field(d,t)}</div>`}
 /* таблица итогов: угадано → в игре → выигрыш, число выигрышных комбинаций */
-const CATROWS=[[8,'8 + 1'],[7,'8'],[6,'7 + 1'],[5,'7'],[4,'6 + 1'],[3,'6'],[2,'5 + 1'],[1,'5']];
+const CATROWS=C.catRows||[[8,'8 + 1'],[7,'8'],[6,'7 + 1'],[5,'7'],[4,'6 + 1'],[3,'6'],[2,'5 + 1'],[1,'5']];
 function drawSheet(no){const d=H().find(x=>x.no===+no);if(!d)return;let host=$('#p2Dsh');if(!host){host=document.createElement('div');host.id='p2Dsh';$('#game').appendChild(host)}
- const cnt=c=>{const base={8:0,7:0,6:1,5:3,4:8,3:22,2:58,1:190}[c];return d.spWon&&c===8?1:Math.round(base*(d.sold/1200))+d.tickets.filter(t=>t.cat===c||(c===8&&t.cat>=8)).length};
+ const cnt=c=>{const base=(C.catBase||{8:0,7:0,6:1,5:3,4:8,3:22,2:58,1:190})[c]||0;return d.spWon&&c===SPC?1:Math.round(base*(d.sold/1200))+d.tickets.filter(t=>t.cat===c||(c===SPC&&t.cat>=SPC)).length};
  const my=d.mine?`<h3 class="p2-pg-h">Мои билеты в этом тираже</h3>${d.tickets.map((t,i)=>({t,i})).sort((a,b)=>d.wins[b.i]-d.wins[a.i]||a.t.ser-b.t.ser).map(({t,i})=>tkHTML(d,t,i,false,true)).join('')}`:'';
  host.innerHTML=`<div class="p2-dsh-bg" data-p2-dclose><div class="p2-dsh" role="dialog" aria-label="Тираж № ${no5(d.no)}"><i class="p2-grab"></i><button type="button" class="p2-x" data-p2-dclose aria-label="Закрыть">✕</button>
   <div class="p2-dsh-h"><b>Тираж № ${no5(d.no)}</b><small>${hm(AT(d))} · ${dayL(AT(d))}</small>${numsRow(d)}</div>
-  <h3 class="p2-pg-h">Итоги розыгрыша</h3><div class="p2-tbl"><div class="hd"><span>Угадано</span><span>В игре</span><span>Комбинаций</span><span>Выигрыш</span></div>${CATROWS.map(([c,l])=>`<div><span>${l}</span><span>${C.rowName(c)}</span><span>${fmt(cnt(c))}</span><span>${c===8?'Суперприз':fmt(C.prize(c,d.sp))+' ₽'}</span></div>`).join('')}</div>
+  <h3 class="p2-pg-h">Итоги розыгрыша</h3><div class="p2-tbl"><div class="hd"><span>Угадано</span><span>В игре</span><span>Комбинаций</span><span>Выигрыш</span></div>${CATROWS.map(([c,l])=>`<div><span>${l}</span><span>${C.rowName(c)}</span><span>${fmt(cnt(c))}</span><span>${c===SPC?'Суперприз':fmt(C.prize(c,d.sp))+' ₽'}</span></div>`).join('')}</div>
   <h3 class="p2-pg-h">Статистика тиража</h3><div class="p2-stat"><div><small>Куплено билетов</small><b>${fmt(d.sold)}</b></div><div><small>Выигрышных комбинаций</small><b>${fmt(CATROWS.reduce((a,[c])=>a+cnt(c),0))}</b></div><div><small>Суперприз</small><b>${fmt(d.sp)} ₽</b></div></div>
   <p class="p2-pg-sub">В архиве показана сумма суперприза на начало тиража, которая разыгрывалась в этом тираже</p>${my}</div></div>`;
  requestAnimationFrame(()=>host.firstElementChild&&host.firstElementChild.classList.add('show'))}
@@ -10439,10 +10498,11 @@ function pageHTML(){
  if(P.tab==='tickets'){const mine=H().filter(d=>d.mine&&(P.tkF!=='win'||d.total));
   const cur=P.bought?`<div class="p2-tk cur"><div class="p2-ar-h"><b>Тираж № ${no5(P.no)}</b><span class="p2-chip wait">Ждёт тиража</span></div><div class="p2-tk-row"><span class="p2-mini"><img src="${C.back}" alt=""><img src="${C.back}" alt=""></span><span><b>${P.bought} ${plural(P.bought)} · ${fmt(P.bought*C.price)} ₽</b><small>Розыгрыш через ${C.timer()}</small></span></div></div>`
    :'';
-  return `<div class="p2-pg"><h2>Мои билеты</h2>${cur}<div class="p2-seg" role="tablist"><button type="button" class="${P.tkF!=='win'?'on':''}" data-p2-tkf="all">Все</button><button type="button" class="${P.tkF==='win'?'on':''}" data-p2-tkf="win">С выигрышем</button></div><div class="p2-leg"><span><i class="hit"></i>совпало</span><span><i class="mine"></i>твоё, не выпало</span><span><i class="drawn"></i>выпало, не твоё</span></div>
+  return `<div class="p2-pg"><h2>Мои билеты</h2>${cur}<div class="p2-seg" role="tablist"><button type="button" class="${P.tkF!=='win'?'on':''}" data-p2-tkf="all">Все</button><button type="button" class="${P.tkF==='win'?'on':''}" data-p2-tkf="win">С выигрышем</button></div><div class="p2-leg"><span><i class="hit"></i>Совпало</span><span><i class="mine"></i>Твоё, не выпало</span><span><i class="drawn"></i>Выпало</span></div>
   ${mine.length?(()=>{let last='';return mine.map(d=>{const dl=dayL(AT(d)),hd=dl!==last?`<div class="p2-day">${dl}</div>`:'';last=dl;return hd+d.tickets.map((t,i)=>({t,i})).filter(x=>P.tkF!=='win'||d.wins[x.i]).sort((a,b)=>d.wins[b.i]-d.wins[a.i]||a.t.ser-b.t.ser).map(({t,i},k)=>tkHTML(d,t,i,k===0)).join('')}).join('')})():`<p class="p2-pg-sub">${P.tkF==='win'?'Выигрышных билетов пока нет':'Здесь появятся билеты прошедших тиражей'}</p>`}</div>`}
  return `<div class="p2-pg">${C.rules()}<div class="p2-doc"><button type="button" class="p2-doc-r">Полные правила лотереи «Рапидо»<i>›</i></button><button type="button" class="p2-doc-r">Как проверить билет<i>›</i></button><p>Организатор — Минфин России, распространитель — ООО «Столото». Тиражи проводятся с использованием генератора случайных чисел. 18+</p></div></div>`}
 document.addEventListener('click',e=>{if(!R()||!C.mounted())return;
+ const lt=e.target.closest('[data-p2-lot]');if(lt){e.stopPropagation();P.lot=lt.dataset.p2Lot;C.render();return}
  const h=e.target.closest('[data-p2-home]');if(h){e.stopPropagation();$('#gBack').click();return}
  const mk=e.target.closest('[data-p2-mytk]');if(mk){e.stopPropagation();if(C.leave)C.leave();P.tab='tickets';P.tkF='all';C.render();const g=$('#p2dg'+mk.dataset.p2Mytk);if(g)R().scrollTop=g.offsetTop-8;return}
  const dr=e.target.closest('[data-p2-draw]');if(dr){e.stopPropagation();drawSheet(dr.dataset.p2Draw);return}
@@ -10451,7 +10511,7 @@ document.addEventListener('click',e=>{if(!R()||!C.mounted())return;
  const to=e.target.closest('[data-p2-tkopen]');if(to){e.stopPropagation();P.tkOpen=+to.dataset.p2Tkopen;C.render();return}
  const t=e.target.closest('[data-p2-tab],[data-p2-go]');if(t){e.stopPropagation();if(C.leave)C.leave();P.tab=t.dataset.p2Tab||t.dataset.p2Go;P.resOpen=false;if(C.onTab)C.onTab(P.tab);C.render();R().scrollTop=0;return}},true);
 seedHist();
-return {navHTML,navSync,pageHTML,legalHTML,numify,AT,drawAt,realMode,Q15,drawSheet}};
+return {navHTML,navSync,pageHTML,legalHTML,numify,AT,drawAt,realMode,Q15,drawSheet,hm}};
 
 </script>
 <script>
@@ -10463,25 +10523,34 @@ return {navHTML,navSync,pageHTML,legalHTML,numify,AT,drawAt,realMode,Q15,drawShe
    Верх (назад, балансы), оплата (charge → бонусы, уровень, кешбэк) и выплаты — общие с лобби. */
 (function(){
 document.addEventListener('touchstart',()=>{},{passive:true});document.head.insertAdjacentHTML('beforeend',`<style>.p2c .bk{background-image:url(${PK2_ART.back})}</style>`);
-const ID='pk2',PRICE=100,BUY_MS=40000,QTY=[5,10,15,25,50],MAXQ=50;
+/* тираж каждые 15 с (от начала одного тиража до начала следующего); в режиме Real — раз в 15 минут */
+const ID='pk2',PRICE=350,DRAW_MS=15000,QTY=[5,10,15,25,50],MAXQ=50;
 const SUITS2=['♠','♥','♦','♣'],RNM={11:'J',12:'Q',13:'K',14:'A'};
 const rn=r=>RNM[r]||String(r),red=s=>s==='♥'||s==='♦';
-/* таблица выигрышей: категория best7 → [название, описание, выигрыш за билет 100 ₽, пример] */
+/* таблица выигрышей по макету (Figma, «Покер 2.0» после юристов): комбинация = категория лотереи «Рапидо».
+   Категория в игре → угадано чисел: 9 роял-флеш 8+1 (суперприз), 8 стрит-флеш 8+0, 7 каре 7+1, 6 фулл-хаус 7+0,
+   5 флеш 6+1, 4 стрит 6+0, 3 сет 5+1, 2 две пары 5+0, 1 пара 4+1. Играем на столе «Рапидо Про» (билет 350 ₽). */
 const C=(r,s)=>({r,s});
 const PT=[
- [8,'Стрит-флеш','5 карт одной масти подряд','sp',[C(10,'♠'),C(11,'♠'),C(12,'♠'),C(13,'♠'),C(14,'♠')]],
- [7,'Каре','4 карты одного номинала',40000,[C(9,'♠'),C(9,'♥'),C(9,'♦'),C(9,'♣')]],
- [6,'Фулл-хаус','Тройка и пара',5000,[C(13,'♠'),C(13,'♥'),C(13,'♦'),C(4,'♣'),C(4,'♥')]],
- [5,'Флеш','5 карт одной масти',2000,[C(2,'♥'),C(6,'♥'),C(9,'♥'),C(11,'♥'),C(13,'♥')]],
- [4,'Стрит','5 карт подряд',1000,[C(5,'♣'),C(6,'♦'),C(7,'♠'),C(8,'♥'),C(9,'♣')]],
- [3,'Тройка (сет)','3 карты одного номинала',500,[C(7,'♠'),C(7,'♥'),C(7,'♣')]],
- [2,'Две пары','Две пары разных номиналов',200,[C(12,'♠'),C(12,'♦'),C(5,'♣'),C(5,'♥')]],
- [1,'Пара','2 карты одного номинала',100,[C(14,'♦'),C(14,'♣')]]];
-const NAME=c=>c>=9?'Флеш-рояль':c===0?'Без выигрыша':(PT.find(p=>p[0]===c)||[0,'Без выигрыша'])[1];
-const prizeOf=(c,sp)=>{if(c>=8)return sp;const p=PT.find(x=>x[0]===c);return p?p[3]:0};
-/* шансы категорий одного билета (как у тиража «Рапидо», RTP ~61%) */
-const ODDS={real:[[8,.00002],[7,.0001],[6,.001],[5,.003],[4,.006],[3,.02],[2,.06],[1,.18]],
- win:[[8,.01],[7,.02],[6,.05],[5,.08],[4,.1],[3,.16],[2,.2],[1,.3]],lose:[]};
+ [9,'Роял-флеш','10, J, Q, K, A одной масти','8+1',[C(10,'♠'),C(11,'♠'),C(12,'♠'),C(13,'♠'),C(14,'♠')]],
+ [8,'Стрит-флеш','5 карт одной масти подряд','8+0',[C(5,'♥'),C(6,'♥'),C(7,'♥'),C(8,'♥'),C(9,'♥')]],
+ [7,'Каре','4 карты одного номинала','7+1',[C(9,'♠'),C(9,'♥'),C(9,'♦'),C(9,'♣')]],
+ [6,'Фулл-хаус','Сет и пара','7+0',[C(13,'♠'),C(13,'♥'),C(13,'♦'),C(4,'♣'),C(4,'♥')]],
+ [5,'Флеш','5 карт одной масти','6+1',[C(2,'♥'),C(6,'♥'),C(9,'♥'),C(11,'♥'),C(13,'♥')]],
+ [4,'Стрит','5 карт подряд','6+0',[C(5,'♣'),C(6,'♦'),C(7,'♠'),C(8,'♥'),C(9,'♣')]],
+ [3,'Сет','3 карты одного номинала','5+1',[C(7,'♠'),C(7,'♥'),C(7,'♣')]],
+ [2,'Две пары','Две пары разных номиналов','5+0',[C(12,'♠'),C(12,'♦'),C(5,'♣'),C(5,'♥')]],
+ [1,'Пара','2 карты одного номинала','4+1',[C(14,'♦'),C(14,'♣')]]];
+/* выигрыши трёх лотерей (правила, вкладки); в игре — «Рапидо Про» */
+const LOTS={drive:['Драйв',{8:60000,7:3000,6:900,5:300,4:180,3:120,2:60,1:30}],
+ pro:['Про',{8:420000,7:105000,6:21000,5:4200,4:2100,3:1260,2:840,1:420}],
+ ultra:['Ультра',{8:500000,7:50000,6:10000,5:3000,4:2000,3:2000,2:2000,1:2000}]};
+const KBP={9:[8,1],8:[8,0],7:[7,1],6:[7,0],5:[6,1],4:[6,0],3:[5,1],2:[5,0],1:[4,1]};
+const NAME=c=>c===0?'Без выигрыша':(PT.find(p=>p[0]===Math.min(c,9))||[0,'Без выигрыша'])[1];
+const prizeOf=(c,sp)=>c>=9?sp:(LOTS.pro[1][c]||0);
+/* шансы категорий одного билета — как у тиража «Рапидо» (8 из 20 + 1 из 4), RTP ~55% */
+const ODDS={real:[[9,.000002],[8,.000006],[7,.00019],[6,.00057],[5,.0037],[4,.011],[3,.0245],[2,.0734],[1,.0688]],
+ win:[[9,.005],[8,.01],[7,.02],[6,.05],[5,.08],[4,.1],[3,.16],[2,.2],[1,.3]],lose:[]};
 function rollCat(){const t=ODDS[(typeof PCFG!=='undefined'&&PCFG.luck)||'real']||ODDS.real;let r=Math.random();for(const [c,p] of t){if((r-=p)<0)return c}return 0}
 
 /* ---------- оценка руки ---------- */
@@ -10510,7 +10579,7 @@ function boardFor(T){
  return fill([])}
 function shuffleA(a){for(let i=a.length-1;i>0;i--){const j=rndi(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function buckets(board){const rest=DECK.filter(c=>!board.some(b=>key(b)===key(c))),B={};
- for(let i=0;i<rest.length;i++)for(let j=i+1;j<rest.length;j++){let c=b7([...board,rest[i],rest[j]]).cat;if(c===9)c=8;(B[c]=B[c]||[]).push([rest[i],rest[j]])}return B}
+ for(let i=0;i<rest.length;i++)for(let j=i+1;j<rest.length;j++){let c=b7([...board,rest[i],rest[j]]).cat;(B[c]=B[c]||[]).push([rest[i],rest[j]])}return B}
 /* стол подбираем так, чтобы как можно больше билетов получили ровно свою категорию тиража:
    перебираем варианты и берём лучший (лишний выигрыш штрафуем сильнее, чем недобор) */
 function pickCat(cats,t){if(cats.includes(t))return t;const lo=cats.filter(x=>x<t).pop();return lo!==undefined?lo:cats.find(x=>x>t)}
@@ -10523,14 +10592,15 @@ function deal(targets){const uniq=[...new Set(targets)].sort((a,b)=>b-a),T=uniq[
  return {board,tickets}}
 
 /* ---------- состояние (живёт и при закрытой игре) ---------- */
-const P={no:9876,next:Date.now()+BUY_MS,phase:'buy',qty:0,bought:0,rounds:[],sp:12500000,draw:null,view:'buy',resOpen:false,seen:false,tab:'game',hist:[]};
+const P={no:9876,next:Date.now()+DRAW_MS,phase:'buy',qty:0,bought:0,rounds:[],sp:12500000,draw:null,view:'buy',resOpen:false,seen:false,tab:'game',hist:[]};
 let root=null;
 /* общие разделы «Рапидо»: меню, архив, мои билеты, правила (rapido-tabs.js) */
 const RT=RapidoTabs({P,ID,root:()=>root,hist:()=>P.hist,mounted:()=>mounted(),render:()=>render(),leave:()=>{if(fxBusy)fxBusy()},
- name:c=>NAME(c),rowName:c=>c===8?'Стрит-флеш':NAME(c),prize:(c,sp)=>prizeOf(c>=9?8:c,sp),rollCat:()=>rollCat(),back:PK2_ART.back,rules:()=>infoHTML(),
+ name:c=>NAME(c),rowName:c=>NAME(c),prize:(c,sp)=>prizeOf(c,sp),kb:KBP,spCat:9,
+ catRows:[[9,'8 + 1'],[8,'8'],[7,'7 + 1'],[6,'7'],[5,'6 + 1'],[4,'6'],[3,'5 + 1'],[2,'5'],[1,'4 + 1']],catBase:{9:0,8:0,7:0,6:1,5:4,4:13,3:29,2:88,1:82},rollCat:()=>rollCat(),back:PK2_ART.back,rules:()=>infoHTML(),
  price:PRICE,timer:()=>timer(),fmt:n=>fmt(n),plural:n=>plural(n),visual:'покер на трансляции',
  onTab:t=>{if(t==='game'&&P.view==='live'&&P.draw&&P.draw.paid&&!P.draw.mine)P.view='buy'}});
-const {navHTML,navSync,pageHTML,legalHTML,numify,drawAt,realMode,Q15}=RT;
+const {navHTML,navSync,pageHTML,legalHTML,numify,drawAt,realMode,Q15,hm}=RT;
 if(realMode())P.next=drawAt(P.no);
 
 const mounted=()=>root&&root.isConnected&&$('#game').dataset.g===ID;
@@ -10546,34 +10616,37 @@ const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const timer=()=>{const s=Math.max(0,Math.ceil((P.next-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 
 function topHTML(){const live=P.phase==='live'||P.view!=='buy';
- const rpNo=n=>`<small>Тираж № ${n}</small>`;
+ const rpNo=n=>`<small>Про · № ${n}</small>`;
  return `<div class="p2-top"><button type="button" class="p2-dkback" data-p2-dkback aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><path d="M13.9 2.9C14.5 2.4 15.5 2.4 16.1 2.9C16.6 3.5 16.6 4.5 16.1 5.1L9.1 12L16.1 18.9C16.6 19.5 16.6 20.5 16.1 21.1C15.5 21.6 14.5 21.6 13.9 21.1L5.9 13.1L4.9 12L5.9 10.9L13.9 2.9Z"/></g></svg></button><img class="p2-logo" src="${PK2_ART.logo}" alt="Покер"><div class="p2-sp"><div class="l"><small>Суперприз</small><b>${live&&P.view==='live'?'Уточняется':fmt(P.sp)+' ₽'}</b></div><i class="sep"></i>
   <div class="r">${P.view==='live'?`${rpNo(String(P.draw?P.draw.no:P.no).padStart(5,'0'))}<b class="live">Трансляция<em></em></b>`:`${rpNo(String(P.no).padStart(5,'0'))}<b class="p2-tm">${timer()}</b>`}</div>${P.view==='buy'?`<i class="p2-bar"><b style="width:${barW()}%"></b></i>`:''}</div></div>`}
-const barW=()=>Math.max(0,Math.min(100,(P.next-Date.now())/(realMode()?Q15:BUY_MS)*100));
+const barW=()=>Math.max(0,Math.min(100,(P.next-Date.now())/(realMode()?Q15:DRAW_MS)*100));
 
 const rpTable=()=>`<div class="rp-felt">Играем на столе <img src="${RP_IMG}" alt=""> Рапидо Про</div>`;
 function tableHTML(){
  if(P.view==='live'){const d=P.draw;
   const gr=!d.grown;if(gr)setTimeout(()=>{d.grown=true},700);
-  return `<div class="p2-table live${gr?' grow':''}">${rpTable()}<p class="p2-cap2">Общие карты для всех билетов</p><div class="p2-board">${d.board.map((c,i)=>card(c,{open:i<d.shown,cls:'bd'+(d.boardIn?'':' dl'),attr:` style="--i:${i}"`})).join('')}</div>
+  return `<div class="p2-table live${gr?' grow':''}">${rpTable()}<p class="p2-cap2">Карты тиража</p><div class="p2-board">${d.board.map((c,i)=>card(c,{open:i<d.shown,cls:'bd'+(d.boardIn?'':' dl'),attr:` style="--i:${i}"`})).join('')}</div>${d.shown>=5&&d.nums?`<p class="p2-dn">${numLine(d.nums,d.bonus)}</p>`:''}
    ${d.mine?`${tixHead(d)}<div class="p2-tix" id="p2Tix">${d.tickets.map((t,i)=>pairHTML(d,t,i)).join('')}</div>
-   <p class="p2-hint">${hintTxt(d)}</p>`
+   <p class="p2-hint${d.shown<5?' wait':''}">${hintTxt(d)}</p>`
    :`<div class="p2-msg"><b>${d.shown<5?'Идёт трансляция':'Тираж состоялся'}</b><small>${d.shown<5?'Открываем карты стола':'Купи билеты на следующий тираж'}</small></div>`}</div>`}
  const bought=P.bought,paid=P.rounds.reduce((a,x)=>a+x.n,0)*PRICE;
- return `<div class="p2-table">${rpTable()}<p class="p2-cap2">Общие карты для всех билетов</p><div class="p2-board">${slot.repeat(5)}</div>
+ return `<div class="p2-table">${rpTable()}<p class="p2-cap2">Карты тиража</p><div class="p2-board">${slot.repeat(5)}</div>
   ${bought?`<div class="p2-mine"><div class="p2-stack"><img src="${PK2_ART.back}" alt=""><img src="${PK2_ART.back}" alt=""><span>×${bought}</span></div><div class="p2-msg"><b>Ты в тираже № ${String(P.no).padStart(5,'0')}</b><small>${bought} ${plural(bought)} · ${fmt(paid)} ₽</small></div></div>`
-  :`<div class="p2-msg big"><small>Твои карты появятся здесь</small></div>`}</div>`}
+  :`<div class="p2-msg big"><small>Здесь будут результаты розыгрыша</small></div>`}</div>`}
 /* лента билетов на трансляции: номер билета, комбинация и сумма, подсветка карт комбинации */
 function pairHTML(d,t,i){const hl=t.open&&t.cat?comboCards(t.best).map(key):[];const cc=c=>t.open&&t.cat?(hl.includes(key(c))?'hl':'dim'):'';
- return `<button type="button" class="p2-pair${d.dealt?' nd':''}${t.open?' open':''}${t.open&&t.cat?' win':''}" data-p2-t="${i}" style="animation-delay:${d.dealt?0:520+Math.min(i,8)*70}ms" ${d.shown<5?'disabled':''} aria-label="Билет ${i+1}">${t.open?badge(d,t,i):''}${card(t.hole[0],{open:t.open,cls:cc(t.hole[0])})}${card(t.hole[1],{open:t.open,cls:cc(t.hole[1])})}<u class="p2-no">${i+1}</u></button>`}
+ return `<button type="button" class="p2-pair${d.dealt?' nd':''}${t.open?' open':''}${t.open&&t.cat?' win':''}" data-p2-t="${i}" style="animation-delay:${d.dealt?0:520+Math.min(i,8)*70}ms" ${d.shown<5?'disabled':''} aria-label="Билет ${i+1}">${t.open?badge(d,t,i):''}${card(t.hole[0],{open:t.open,cls:cc(t.hole[0])})}${card(t.hole[1],{open:t.open,cls:cc(t.hole[1])})}<u class="p2-no">${t.nums?numLine(t.nums,t.bn):i+1}</u></button>`}
+/* числа тиража и билета под картами: «2 5 7 9 11 14 16 19 | 3» — 8 из 20 и 1 из 4 */
+const numLine=(n,b)=>n.join(' ')+' | '+b;
 const badge=(d,t,i)=>`<em>${NAME(t.cat)}${t.cat&&d.wins?`<i>+${fmt(d.wins[i])} ₽</i>`:'<i>0 ₽</i>'}</em>`;
 function tixHead(d){const o=d.tickets.filter(t=>t.open).length,n=d.tickets.length;
  return `<div class="p2-tixh"><span>Твои билеты · открыто ${o} из ${n}</span>${o<n&&d.shown>=5?'<button type="button" data-p2="openall">Открыть все</button>':''}</div>`}
-const hintTxt=d=>d.shown<5?'Открываем общие карты…':d.tickets.every(t=>t.open)?'':'Выигрыш уже зачислен — карты только показывают результат. Жми на билет, чтобы открыть'
+const hintTxt=d=>d.shown<5?'Открываем карты тиража…':d.tickets.every(t=>t.open)?'':'Выигрыш уже зачислен — карты только показывают результат. Жми на билет, чтобы открыть'
 
 function buyHTML(){if(P.view!=='buy')return '';
  return `<p class="p2-qsub">Одна пара карт — один билет · ${PRICE} ₽</p><div class="p2-qty">${QTY.map(q=>`<button type="button" class="${P.qty===q?'on':''}" data-p2-q="${q}" style="${CHIP[q]||''}">${q}</button>`).join('')}</div>
- <div class="p2-step"><button type="button" data-p2-s="-1" aria-label="Меньше" ${P.qty<=0?'disabled':''}>−</button><div><i>0</i><b>Билеты: ${P.qty}</b><i>${MAXQ}</i></div><button type="button" data-p2-s="1" aria-label="Больше" ${P.qty+P.bought>=MAXQ?'disabled':''}>+</button></div>${window.PP?PP.barHTML(ID,P.qty*PRICE,P.qty):''}`}
+ <div class="p2-step"><button type="button" data-p2-s="-1" aria-label="Меньше" ${P.qty<=0?'disabled':''}>${ICM}</button><div><i>0</i><b>Билеты: ${P.qty}</b><i>${MAXQ}</i></div><button type="button" data-p2-s="1" aria-label="Больше" ${P.qty+P.bought>=MAXQ?'disabled':''}>${ICP}</button></div>${window.PP?PP.barHTML(ID,P.qty*PRICE,P.qty):''}`}
+const ICM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',ICP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 /* под кнопкой: из чего сложится оплата и почему пополнение больше недостающего */
 function payNote(sum){if(!window.PP||!PP.plan||!sum)return '';const p=PP.plan(ID,sum,P.qty);
  if(p.short)return `<p class="p2-pnote">Не хватает ${fmt(Math.ceil(p.short))} ₽${p.topup>Math.ceil(p.short)?` · минимальное пополнение ${fmt(p.topup)} ₽`:''}</p>`;
@@ -10582,10 +10655,13 @@ function payNote(sum){if(!window.PP||!PP.plan||!sum)return '';const p=PP.plan(ID
 const CHIP={5:'--c:#d32f2f;--d:#7a1515',10:'--c:#1e63d6;--d:#0f3a85',15:'--c:#1f9d55;--d:#0f5a30',25:'--c:#2b2b2e;--d:#000',50:'--c:#7b3fe4;--d:#40188c'};
 const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'билет':a>=2&&a<=4&&(b<12||b>14)?'билета':'билетов'};
 
-function infoHTML(){return `<div class="p2-info"><h3>Как играть?</h3><p>Покупайте билеты, смотрите трансляцию, собирайте комбинации и выигрывайте призы. Каждый билет — пара карт; комбинация — лучшая из ваших двух и пяти карт стола.</p>
- <div class="p2-th"><span>Комбинация</span><span>Выигрыш за билет</span></div>
- ${PT.map(([c,n,d,v,ex],i)=>`<div class="p2-row"><div class="p2-rh"><b>${i+1}. ${n}</b><em class="${v==='sp'?'sp':''}">${v==='sp'?'Суперприз':fmt(v)+' ₽'}</em></div><div class="p2-rb"><span class="p2-ex">${ex.map(x=>card(x,{open:true,cls:'xs'})).join('')}</span><small>${d}</small></div></div>`).join('')}
- <p class="p2-note">Это билет «Рапидо Про». Категория выигрыша определяется результатами тиража, она отображается в картах. Карты в разных парах могут повторяться.</p>
+function infoHTML(){const lk=P.lot||'pro',[ln,tab]=LOTS[lk];
+ return `<div class="p2-info"><h3>Как играть?</h3><p>«Покер» — игровое оформление тиражей лотерей «Рапидо Драйв», «Рапидо Про» и «Рапидо Ультра». Билет — ставка в лотерее: 8 чисел из 20 в 1-й части поля и 1 число из 4 во 2-й. Числа тиража и билета показаны картами: чем больше чисел совпало, тем сильнее комбинация и выше выигрыш.</p>
+ <div class="p2-lots" role="tablist">${Object.entries(LOTS).map(([k,[n]])=>`<button type="button" role="tab" aria-selected="${k===lk}" class="${k===lk?'on':''}" data-p2-lot="${k}">${n}</button>`).join('')}</div>
+ <h4 class="p2-pth">Таблица выигрышей «Рапидо ${ln}»</h4><p class="p2-ptn">Угадано чисел: в 1-й части поля (8 из 20) + во 2-й части поля (1 из 4)</p>
+ <div class="p2-th"><span>Комбинация</span><span class="g">Угадано<br>чисел</span><span class="v">Выигрыш</span></div>
+ ${PT.map(([c,n,d,g,ex],i)=>`<div class="p2-row"><div class="p2-rh"><b>${i+1}. ${n}</b><i class="p2-cat">${g}</i><em class="${c>=9?'sp':''}">${c>=9?'Суперприз':fmt(tab[c])}</em></div><div class="p2-rb"><span class="p2-ex">${ex.map(x=>card(x,{open:true,cls:'xs'})).join('')}</span><small>${d}</small></div></div>`).join('')}
+ <p class="p2-note">Выигрыш определяется количеством угаданных чисел по таблице выигрышей лотереи, в которой куплен билет. Комбинация карт — отображение категории выигрыша. Числа тиража и билета видны под картами после их открытия. Карты в разных билетах могут повторяться. Полные условия — в правилах лотереи «Рапидо».</p>
  </div>`}
 
 /* Логотип «Рапидо Про»: надпись на сукне «Играем на столе Рапидо Про» и в юр. плашке */
@@ -10596,13 +10672,16 @@ function footHTML(){if(P.view==='buy'){const sum=P.qty*PRICE,v='Оплатить
  if(P.view==='live'&&P.draw&&P.draw.mine)return `<div class="p2-foot"><button type="button" class="p2-gold" data-p2="result" ${P.draw.shown<5?'disabled':''}>${P.draw.tickets.every(t=>t.open)?'Итог тиража':'Смотреть результат'}</button></div>`;
  return ''}
 
+const XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function resHTML(){const d=P.draw;if(!d||!P.resOpen)return '';
  const best=d.tickets.slice().sort((a,b)=>b.best.sc-a.best.sc)[0],won=d.total>0,hl=best?comboCards(best.best).map(key):[];
- return `<div class="p2-res show" role="dialog" aria-modal="true" aria-labelledby="p2ResT"><div class="p2-sheet${won?' won':''}"><button type="button" class="p2-x" data-p2="close" aria-label="Закрыть">×</button>
-  <small class="p2-cap" id="p2ResT">${won?'Лучшая комбинация':'Тираж № '+String(d.no).padStart(5,'0')}</small><b class="p2-cn">${won?NAME(best.cat):'Без выигрыша'}</b>
-  <div class="p2-rb5">${d.board.map(c=>card(c,{open:true,cls:won?(hl.includes(key(c))?'hl':'dim'):''})).join('')}</div>
-  ${best?`<div class="p2-rh2">${best.hole.map(c=>card(c,{open:true,cls:won?(hl.includes(key(c))?'hl':'dim'):''})).join('')}</div>`:''}
-  <div class="p2-sum"><small>${won?'Твой выигрыш':'В этом тираже'}</small><b>${won?bpLabel(d.total):'без выигрыша'}</b></div>
+ const cap=won?(best.cat>=9?'Суперприз!':'Лучшая комбинация'):'Итог тиража';
+ return `<div class="p2-res show" role="dialog" aria-modal="true" aria-labelledby="p2ResT"><div class="p2-sheet${won?' won':''}"><button type="button" class="p2-x p2-xr" data-p2="close" aria-label="Закрыть">${XI}</button>
+  <p class="p2-rtop">Рапидо Про<br>Тираж № ${String(d.no).padStart(5,'0')} · ${hm(drawAt(d.no))}</p>
+  <small class="p2-cap" id="p2ResT">${cap}</small><b class="p2-cn">${won?NAME(best.cat):'Нет комбинаций'}</b>
+  <div class="p2-rb5">${d.board.map(c=>card(c,{open:true,cls:won?(hl.includes(key(c))?'hl':'dim'):''})).join('')}</div>${d.nums?`<p class="p2-dn">${numLine(d.nums,d.bonus)}</p>`:''}
+  ${best?`<div class="p2-rh2">${best.hole.map(c=>card(c,{open:true,cls:won?(hl.includes(key(c))?'hl':'dim'):''})).join('')}</div>${best.nums?`<p class="p2-dn">${numLine(best.nums,best.bn)}</p>`:''}`:''}
+  <div class="p2-sum${won?'':' none'}"><small>${won?'Твой выигрыш':'В этом тираже'}</small><b>${won?bpLabel(d.total):'Без выигрыша'}</b></div>
   <button type="button" class="p2-gold" data-p2="again">Играть ещё</button><button type="button" class="p2-dark" data-p2="tickets">Мои билеты</button></div></div>`}
 const bpLabel=v=>typeof bpResultMoney==='function'?bpResultMoney(v,ID):fmt(v)+' ₽';
 
@@ -10615,7 +10694,7 @@ function render(){if(!mounted())return;const sc=root.scrollTop,tx=$('#p2Tix',roo
  else root.innerHTML=P.tab==='game'?gameMk():`<div class="p2 p2-page">${topHTML()}${pageHTML()}</div>`;navSync();root.scrollTop=sc;{const t=$('#p2Tix',root);if(t)t.scrollLeft=tx}
  const host=$('#p2ResHost');if(host)host.innerHTML=resHTML();const d=P.draw;if(d&&P.view==='live'&&d.shown>=5&&!d.dealt)setTimeout(()=>d.dealt=true,900)}
 window.P2_rerender=()=>{try{if(P.view==='buy'&&P.tab==='game')render()}catch(e){}};window.P2_draw=()=>runDraw();
-function tick(){if(!mounted())return;const t=$('.p2-tm',root);if(t){t.textContent=timer();t.classList.toggle('hot',P.next-Date.now()<10000)}const b=$('.p2-bar b',root);if(b)b.style.width=barW()+'%'}
+function tick(){if(!mounted())return;const t=$('.p2-tm',root);if(t){t.textContent=timer();t.classList.toggle('hot',P.next-Date.now()<(realMode()?10000:5000))}const b=$('.p2-bar b',root);if(b)b.style.width=barW()+'%'}
 
 /* ---------- покупка ---------- */
 function buy(){const n=P.qty;if(!n)return;const cost=n*PRICE;if(window.PP)PP.units=n;const host=$('#game'),cb=$('.p2-qty button.on',root)||$$('.p2-qty button',root).filter(b=>+b.dataset.p2Q<=n).pop()||$('.p2-qty button',root),chip=host&&cb?{html:cb.outerHTML,r:relTo(host,cb)}:null,from=P.bought;
@@ -10659,9 +10738,13 @@ async function runDraw(){
  const mine=P.bought>0,targets=Array.from({length:P.bought},rollCat);
  const d=deal(mine?targets:[0]);d.no=P.no;d.mine=mine;d.shown=0;if(!mine)d.tickets=[];
  /* выигрыши по билетам и раскладка по оплатам (у докупки — своя оплата) */
- d.wins=d.tickets.map(t=>t.cat?prizeOf(t.cat>=9?8:t.cat,P.sp):0);d.total=d.wins.reduce((a,b)=>a+b,0);numify(d);
+ d.wins=d.tickets.map(t=>t.cat?prizeOf(t.cat,P.sp):0);d.total=d.wins.reduce((a,b)=>a+b,0);numify(d);
  let k=0;d.parts=P.rounds.map(x=>{const s=d.wins.slice(k,k+x.n).reduce((a,b)=>a+b,0);k+=x.n;return {round:x.round,win:s}});
- P.draw=d;P.phase='live';P.no++;P.bought=0;P.rounds=[];P.next=realMode()?drawAt(P.no):Date.now()+BUY_MS+9000;P.qty=0;P.resOpen=false;
+ /* на экране свой прошлый тираж (игрок открывает билеты или смотрит итог), а в новом его билетов нет —
+    тираж проходит в фоне и попадает в архив, экран не перебиваем; к покупке игрок вернётся кнопкой «Играть ещё» */
+ const busy=!mine&&P.draw&&P.draw.mine&&P.view==='live'&&mounted()&&P.tab==='game';
+ if(busy){d.shown=5;P.no++;P.next=realMode()?drawAt(P.no):Date.now()+DRAW_MS;settle(d);P.hist.unshift(d);if(P.hist.length>20)P.hist.pop();tick();return}
+ P.draw=d;P.phase='live';P.no++;P.bought=0;P.rounds=[];P.next=realMode()?drawAt(P.no):Date.now()+DRAW_MS;P.qty=0;P.resOpen=false;
  const watching=mounted()&&P.tab==='game';
  if(watching||!mine){P.view=watching?'live':P.view;render()}
  const see=()=>P.view==='live'&&mounted()&&P.tab==='game';
@@ -10676,7 +10759,7 @@ async function runDraw(){
 /* выплата: каждая оплата получает выигрыш своих билетов и закрывается */
 function settle(d){if(d.paid)return;d.paid=true;
  for(const p of d.parts||[]){if(!p.round)continue;bpFunding.set(ID,p.round);if(p.win)pay(p.win,false,ID);bpFinishRound(ID)}
- if(d.tickets.some(t=>t.cat>=8))P.sp=12500000;else P.sp+=d.tickets.length*7}
+ if(d.tickets.some(t=>t.cat>=9))P.sp=12500000;else P.sp+=d.tickets.length*7}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 function openTicket(i){const d=P.draw;if(!d||d.shown<5)return;const t=d.tickets[i];if(!t||t.open)return;t.open=true;
