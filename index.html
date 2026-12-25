@@ -1924,9 +1924,7 @@ html.no-wager .header-wager,html.no-wager .g-wallet-bonus{display:none!important
    юр. блок начинается под меню и выезжает при прокрутке; работает на любой высоте экрана */
 #game.qf-on .qf-tabs{position:absolute;left:0;right:0;bottom:0;background:rgba(20,22,32,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #game.qf-on .g-body.qf{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:74px}
-.qf-first>.qstage{flex:1 1 100px;height:auto;min-height:100px;max-height:300px;margin-top:auto;margin-bottom:auto}
-/* низкие экраны (SE, старые Android): сцена ужимается, чтобы «Оплатить» и промокод всё равно стояли над меню */
-@media (max-height:720px){.qf-first>.qstage>:not(.qf-arr):not(.qres){zoom:.72}.qf-first .qf-top{margin-bottom:0}}
+.qf-first>.qstage{flex:1 0 226px;height:auto;min-height:226px;max-height:300px;margin-top:auto;margin-bottom:auto}
 .qf-legal{margin:28px 0 4px;display:flex;flex-direction:column;gap:10px}
 .qf-lg1,.qf-lg2{border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
 .qf-lg1{display:flex;align-items:center;gap:10px;padding:10px 12px}
@@ -8966,6 +8964,8 @@ function qfLegal(gid){return `<section class="qf-legal" aria-label="Информ
   <div class="qf-lg1"><img src="${QF_LOT_IMG}" alt=""><p>Это отображение способа игры «Выбор чётности»<small>Тираж № <span data-qf-no="${gid}">${(typeof QFA!=='undefined'&&QFA.n[gid])||''}</span></small></p></div>
   <div class="qf-lg2">В игре представлены три варианта визуализации способа игры «Выбор чётности»: вариант, расположенный слева, обозначает выбор «Больше чётных», по центру — «Поровну», справа — «Больше нечётных».</div>
   <p class="qf-lgt">${QF_LEGAL}</p></section>`}
+/* коэффициент исхода всегда с двумя знаками: x1.70, x2.00 */
+const qfK=i=>'x'+QK[i].toFixed(2);
 quickShell=function(root,g,cfg){
   const gid=$('#game').dataset.g;qdStart();
   root.classList.add('qk','qf');root.style.setProperty('--qr',cfg.rgb);
@@ -8974,7 +8974,7 @@ quickShell=function(root,g,cfg){
     ${cfg.stage}<div class="qres"></div>
     <button class="qf-arr l" data-d="-1" aria-label="Предыдущая игра">${QF_IC.l}</button><button class="qf-arr r" data-d="1" aria-label="Следующая игра">${QF_IC.r}</button></div>
    <div class="qf-line" data-qf-line></div>
-   <div class="qf-opts">${cfg.opts.map((o,i)=>`${i===1?'<div class="mid"><div class="qtm qf-tm"><i>'+QF_IC.clock+'</i><b>'+mmss(qLeft(gid))+'</b></div>':''}<button class="qf-o" data-i="${i}"><small>x${QK[i]}</small><b>${o}</b></button>${i===1?'</div>':''}`).join('')}</div>
+   <div class="qf-opts">${cfg.opts.map((o,i)=>`<button class="qf-o${o.length>9?' long':''}" data-i="${i}"><b>${o}</b><small>${qfK(i)}</small></button>`).join('')}</div>
    <div class="qf-bet">
      <div class="qf-amt"><button data-d="-1" aria-label="Уменьшить">−</button><div class="qv"></div><button data-d="1" aria-label="Увеличить">+</button></div>
      <button class="qf-q" data-q="half">/2</button><button class="qf-q" data-q="min">Min</button><button class="qf-q" data-q="max">Max</button>
@@ -9024,7 +9024,7 @@ quickShell=function(root,g,cfg){
   const history=()=>{const c=[0,1,2].map(i=>hist.filter(x=>x===i).length);
     sheet('Последние результаты',`<div class="rstat" style="grid-template-columns:repeat(3,1fr)">${cfg.opts.map((o,i)=>`<div>${o}<b>${c[i]}</b></div>`).join('')}</div><div class="qbig">${hist.map((o,j)=>badge(o,histW[j])).join('')}</div>`)};
   const rewards=()=>typeof bonusMode==='function'&&bonusMode()==='orig'?stbRewardsHtml(streak()):`<p class="qf-p">Каждый верный прогноз приносит выигрыш сразу и кубки турнира — 1 ${QF_CUP} за каждые 10 ₽ выигрыша. Серия верных прогнозов подряд ведёт к суперпризу. Ошибка обнуляет серию.</p>
-    <div class="qf-rwl">${cfg.opts.map((o,i)=>`<div><span>${o}</span><b>x${QK[i]}</b><em>${money(Math.round(total()*QK[i]))} и ${qfCups(Math.round(total()*QK[i]))} ${QF_CUP}</em></div>`).join('')}</div>
+    <div class="qf-rwl">${cfg.opts.map((o,i)=>`<div><span>${o}</span><b>${qfK(i)}</b><em>${money(Math.round(total()*QK[i]))} и ${qfCups(Math.round(total()*QK[i]))} ${QF_CUP}</em></div>`).join('')}</div>
     <div class="qf-rwt">${range(1,10).map(i=>`<i class="${i<=streak()?'ok':''}${i===10?' j':''}">${i}</i>`).join('')}</div>
     <div class="qf-rwj"><span>10 верных прогнозов подряд</span><b>${money(g.prize)}</b></div>`;
   qfWire(root,gid,sheet,{rewards,history,rules:RULES2});
@@ -9059,6 +9059,7 @@ quickShell=function(root,g,cfg){
   root.addEventListener('qf-upd',upd);
   root.addEventListener('click',e=>{if(e.target.closest('[data-qf-raise]')&&free()){base=Math.max(base,SERIES_MIN);upd()}});
   const pc=G.cleanup;G.cleanup=()=>{if(QI[gid]===inst)delete QI[gid];pc&&pc()};
+  {const sr=$('.qf-sel',root);if(sr&&!$('.qf-tm',sr))sr.insertAdjacentHTML('beforeend','<div class="qtm qf-tm" aria-label="До тиража"><i>'+QF_IC.clock+'</i><b>'+mmss(qLeft(gid))+'</b></div>')}
   const tmr=$('.qf-tm',root),tb=$('b',tmr);
   (async()=>{await sleep(30);let last=-1;while(G.alive&&root.isConnected){
     const left=qLeft(gid),s=Math.ceil(left/1000);
@@ -12637,6 +12638,20 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(SH.classLi
 #game .qf-hdr .header-profile{display:none}
 /* нижнее меню игры по макету: ‹ · Игра · Турниры · Исходы · Правила */
 .qf-tabs button svg{width:24px;height:24px}
+/* исходы — простые кнопки без картинок (макет «4», 3796:98768): подпись 16 Medium, под ней коэффициент 12 серым; таймер — справа в строке выбора игры */
+.qf .qf-opts{grid-template-columns:1fr .84fr 1fr;gap:8px;align-items:stretch}
+.qf .qf-o,.qf .qf-o:has(.qf-oi){height:auto;min-height:48px;padding:7px 4px;border-radius:12px;border-width:1px;justify-content:center;gap:1px}
+.qf .qf-o b{font-size:16px;line-height:20px;font-weight:600;white-space:nowrap}
+.qf .qf-o.long b{font-size:13px;line-height:16px;white-space:normal}
+.qf .qf-o small{font-size:12px;line-height:14px;font-weight:400;color:#b6b6b8}
+.qf .qf-o.on{border-width:1.5px}.qf .qf-o.on small{color:#ffe28c}
+.qf .qf-o .qf-oi{display:none}
+.qf-sel>.qf-tm{position:absolute;right:0;top:50%;transform:translateY(-50%);height:24px;padding:0 8px;gap:4px;border:0;border-radius:12px;background:rgba(255,255,255,.14)}
+.qf-sel>.qf-tm b{font-size:12px;font-weight:700}
+.qf-sel>.qf-tm.hot{background:rgba(255,90,90,.18);color:#ff8a8a}
+.qf-sel>.qf-game{max-width:calc(100% - 148px)}.qf-sel>.qf-game b{max-width:none;min-width:0}
+/* низкие экраны: монетку не уменьшаем — поджимаем только отступы в шапке игры, чтобы «Оплатить» остался над меню */
+@media (max-height:700px){.qf-first .qf-sel{margin-bottom:4px}.qf-first .qf-track{margin-bottom:4px}.qf-first .qf-hint{margin-top:0}.qf .qf-bet{margin-top:6px}}
 .qf-tabs button.on{color:#0b0a12}
 /* разделы внутри игры */
 .qp{flex:1;min-height:0;overflow:auto;padding:4px 16px 110px;color:#fff;-webkit-overflow-scrolling:touch}
@@ -12960,7 +12975,6 @@ const make=gid=>(root,g)=>{
     stage:'<div class="qgx-host"></div>',
     play:async out=>{if(api&&G.alive)await api.play(out);else await sleepQ(DUR[gid])},
     onSelect:sel=>{if(api){api.sel(sel);api.lock(!!QT[gid])}}});
-  $$('.qf-o',root).forEach((b,i)=>{const t=b.querySelector('b');if(t&&!b.querySelector('.qf-oi'))t.insertAdjacentHTML('beforebegin',`<i class="qf-oi">${G0.ic[i]}</i>`)});
   qgxFitStage(root);api=qgxMount(root,gid);
   const gsR=new ResizeObserver(()=>{qgxFitStage(root);const bg=$('#game>.qgx-bg');if(bg)bg.style.height=Math.max(360,qgxRaceH(root))+'px'});gsR.observe($('#game'));
   root.dispatchEvent(new Event('qf-upd'));
@@ -13009,7 +13023,7 @@ function qpRules(gid,opts,sheet){
   const D=['Чётных чисел в выпавшей комбинации больше, чем нечётных','В выпавшей комбинации одинаковое количество чётных и нечётных чисел','Нечётных чисел в выпавшей комбинации больше, чем чётных'];
   return `<h2>Как играть</h2>
    <p>Выбери один из трёх исходов. Результат зависит от количества чётных и нечётных чисел, выпавших в тираже.</p>
-   ${QF_LOT.map((o,i)=>`<div class="qp-opt"><span class="oi">${G0.ic[i]}</span><span><b>${o}<i>${M.opts[i]} · x${QK[i]}</i></b><small>${D[i]}</small></span></div>`).join('')}
+   ${QF_LOT.map((o,i)=>`<div class="qp-opt"><span class="oi">${G0.ic[i]}</span><span><b>${o}<i>${M.opts[i]} · x${QK[i].toFixed(2)}</i></b><small>${D[i]}</small></span></div>`).join('')}
    <p>В разных играх исходы выглядят по-разному, но определяются по одному принципу. Подпись на карточке показывает, какому исходу она соответствует.</p>
    <div class="qp-note">Каждая покупка приносит кубки — даже если серия прервалась. Набирай их, чтобы занять 1-е место в рейтинге и выиграть отдельный приз!</div>
    <p class="qp-legal">На этой странице представлен дизайн разных игр, предполагающих выбор исхода. Исход определяется по результату тиража лотереи «Рапидо» — все быстрые игры разыгрываются в одном тираже.</p>
