@@ -8070,7 +8070,10 @@ lvSeed();renderLossback();lvBooting=false;
  function create(now=Date.now()){
   const quick=['coin','rps','shell','scale','race','sap'],classic=['card','poker','roul','dice'],instant=['rap','tut','mil','loto'];
   const prizes=[15000,10000,6000,4000,3000,2000,2000,2000,1500,1000,1000,1000,500,500,500];
-  const make=(id,name,kicker,theme,games,start,end,factor=1,joined=false)=>({id,name,kicker,theme,games,start,end,joined,joinedAt:joined?start:null,points:joined?84:0,claimed:false,prizes:prizes.map(n=>n*factor),players:Array.from({length:40},(_,i)=>({id:'p'+i,name:'ID '+String(1042+i*137).slice(0,2)+'••'+String(1042+i*137).slice(-2),points:Math.max(1,Math.round((360/Math.pow(i+1,.65))*10)/10)}))});
+  /* ники в рейтинге показываем не полностью: начало, *** и последний символ (ural-1***7) */
+  const TM_NICKS=['ural-1987','phantom770','igoribura','220320084711','fokinasv1226','Galina2546','via8096','mefa_1','goshara228','lucky_ivan5','marina.k84','den4ik2009','olga_star7','kotofey13','sergey7778','nastya_m22','vova_rostov','alexkrd91','tanya1405','max_power3','irinka88','dmitriy_spb','zhenya300','kirill.v12','natali555','artem_0807','svetik22','pavel1985','yulia_sun4','roman_kzn9','elena7414','nikita_77','oksana031','andrey_m5','katya_lux1','igor2402','vika_love8','stas_omsk6','lena_bel11','misha2020'];
+  window.tmNick=i=>{const n=TM_NICKS[i%TM_NICKS.length];return n.length<=4?n[0]+'***'+n.slice(-1):n.slice(0,Math.max(2,n.length-3))+'***'+n.slice(-1)};
+  const make=(id,name,kicker,theme,games,start,end,factor=1,joined=false)=>({id,name,kicker,theme,games,start,end,joined,joinedAt:joined?start:null,points:joined?84:0,claimed:false,prizes:prizes.map(n=>n*factor),players:Array.from({length:40},(_,i)=>({id:'p'+i,name:tmNick(i),points:Math.max(1,Math.round((360/Math.pow(i+1,.65))*10)/10)}))});
   const tournaments=[make('sprint','Спринт 24/7','Быстрые игры','violet',quick,now-6*HOUR,now+18*HOUR,1,true),make('classic','Кубок классики','Карты · рулетка · дайс','gold',classic,now-12*HOUR,now+36*HOUR,2),make('rapid','Рапидо: большая гонка','Моментальные игры','pink',instant,now-24*HOUR,now+4*24*HOUR,4),make('weekend','Выходные на высоте','Быстрые игры + Crash','blue',[...quick,'fly'],now+24*HOUR,now+3*24*HOUR,3),make('masters','Кубок мастеров','Все игры','gold',[...quick,...classic,...instant,'fly'],now+3*24*HOUR,now+10*24*HOUR,10)];
   const credited=new WeakSet();
   const state=(t,time=Date.now())=>time<t.start?'soon':time<t.end?'live':'ended';
@@ -13007,7 +13010,7 @@ window.qpClose=qpClose;
 const AVC=['#7a4b3a','#3a5a7a','#5a3a7a','#3a7a5a','#7a6a3a','#7a3a4a'];
 function qpRow(p){
   const pl=p.place<=3?`<i class="md" style="--m:${MEDAL[p.place-1]}">${p.place}</i>`:p.place;
-  const ini=(p.id==='me'?'Вы':(p.name||'?').split(' ').map(s=>s[0]).join('').slice(0,2));
+  const ini=(p.id==='me'?'Вы':(p.name||'?').charAt(0).toUpperCase());
   const av=p.id==='me'&&IMG.avatar?`<i class="av" style="background:url(${IMG.avatar}) center/cover"></i>`:`<i class="av" style="--av:${AVC[(p.place*7)%AVC.length]}">${ini}</i>`;
   return `<div class="qp-row${p.id==='me'?' me':''}"><span class="pl">${pl}</span>${av}<span class="nm"><b>${p.id==='me'?'Вы':p.name}</b>${p.place<=3&&p.prize?`<em>${money(p.prize)}</em>`:''}</span><span class="pt">${Math.round(p.points).toLocaleString('ru-RU')} ${QF_CUP}</span></div>`;
 }
