@@ -12595,10 +12595,11 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(SH.classLi
 .qf-hint{margin:4px 0 0;font-size:12px;line-height:16px;color:#e3e7f0}
 .qf-hint .big{display:block;font-family:"ALS Chromius VF","ALS Sirius Pro",sans-serif;font-size:36px;line-height:40px;font-weight:700;color:#fff;letter-spacing:-.5px;white-space:nowrap}
 .qf .qf-line{display:none}
-.qf-mul{background:linear-gradient(180deg,#ffd97a,#e9ae45);border:0;color:#2b1a00;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px -8px rgba(233,174,69,.8)}
-.qf-mul b{font-size:28px}
+/* ×2 — как остальные кнопки (белый прозрачный фон), жёлтая только сама цифра: жёлтая заливка остаётся у «Оплатить» */
+.qf-mul{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#f4cf79;box-shadow:none;border-radius:12px}
+.qf-mul b{font-size:28px;background:linear-gradient(180deg,#f4cf79,#d8a648);-webkit-background-clip:text;background-clip:text;color:transparent}
 .qf-mul small{display:none}
-.qf-mul:disabled{background:linear-gradient(180deg,#ffd97a,#e9ae45)}
+.qf-mul:disabled{background:rgba(255,255,255,.08);opacity:.4}
 </style>
 <script>
 /* Быстрые игры — UX по макету «Главная / игра»: без чипа серии и «Все награды», дорожка «1 … кубок», крупный суперприз, ×2 без подписи, «назад» в меню */
