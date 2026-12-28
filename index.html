@@ -8986,7 +8986,7 @@ quickShell=function(root,g,cfg){
     ${cfg.stage}<div class="qres"></div>
     <button class="qf-arr l" data-d="-1" aria-label="Предыдущая игра">${QF_IC.l}</button><button class="qf-arr r" data-d="1" aria-label="Следующая игра">${QF_IC.r}</button></div>
    <div class="qf-line" data-qf-line></div>
-   <div class="qf-opts">${cfg.opts.map((o,i)=>`<button class="qf-o${o.length>9?' long':''}" data-i="${i}"><b>${o}</b><small>${qfK(i)}</small></button>`).join('')}</div>
+   <div class="qf-opts">${cfg.opts.map((o,i)=>`<button class="qf-o" data-i="${i}"><b>${o}</b><small>${qfK(i)}</small></button>`).join('')}</div>
    <div class="qf-bet">
      <div class="qf-amt"><button data-d="-1" aria-label="Уменьшить">−</button><div class="qv"></div><button data-d="1" aria-label="Увеличить">+</button></div>
      <button class="qf-q" data-q="half">/2</button><button class="qf-q" data-q="min">Min</button><button class="qf-q" data-q="max">Max</button>
@@ -9103,7 +9103,7 @@ quickShell=function(root,g,cfg){
 /* ---- Весы: на чаши падают гири, перевесит левая, правая или будет равновесие ---- */
 GAME_IMPL.scale=(root,g)=>{
   const pan=s=>`<div class="vs-hang ${s}"><i class="vs-str"></i><div class="vs-pan"><div class="vs-load"></div></div><b class="vs-sum">—</b></div>`;
-  quickShell(root,g,{rgb:'255,79,143',opts:['Левая чаша','Равно','Правая чаша'],
+  quickShell(root,g,{rgb:'255,79,143',opts:['Левая','Равно','Правая'],
     names:['Перевесила левая чаша','Равновесие','Перевесила правая чаша'],
     badges:[['Л','#a0124a','#ff4f8f'],['=','#3b3346','#b9a8c8'],['П','#a07012','#f5c242']],
     rules:'На каждую чашу весов падают 2–3 гири с разным весом. Угадайте исход: перевесит левая чаша, будет равновесие или перевесит правая чаша.',
@@ -9192,10 +9192,10 @@ const QF_META={
   rps:{opts:['Игрок 1','Ничья','Игрок 2'],names:['Победил игрок 1','Ничья','Победил игрок 2']},
   shell:{opts:['Левый','Средний','Правый'],names:['Шарик под левым','Шарик под средним','Шарик под правым']},
   hilo:{opts:['Красный','Поровну','Синий'],names:['Красный больше','Поровну','Синий больше']},
-  scale:{opts:['Левая чаша','Равно','Правая чаша'],names:['Перевесила левая чаша','Равновесие','Перевесила правая чаша']},
+  scale:{opts:['Левая','Равно','Правая'],names:['Перевесила левая чаша','Равновесие','Перевесила правая чаша']},
   index:{opts:['Вниз','Флэт','Вверх'],names:['Индекс упал','Индекс не изменился','Индекс вырос']},
-  race:{opts:['Больше чётных','Поровну','Больше нечётных'],names:['Первой финишировала красная','Первой финишировала жёлтая','Первой финишировала зелёная']},
-  race2:{opts:['Больше чётных','Поровну','Больше нечётных'],names:['Первой финишировала красная','Первой финишировала жёлтая','Первой финишировала зелёная']}
+  race:{opts:['Красная','Жёлтая','Зелёная'],names:['Первой финишировала красная','Первой финишировала жёлтая','Первой финишировала зелёная']},
+  race2:{opts:['Красная','Жёлтая','Зелёная'],names:['Первой финишировала красная','Первой финишировала жёлтая','Первой финишировала зелёная']}
 };
 const QF_CUP='<svg class="qf-cupi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" fill="#f8c65c"/><path d="M7 6H3v3a4 4 0 0 0 5 4m9-7h4v3a4 4 0 0 1-5 4" stroke="#f8c65c" stroke-width="2" fill="none"/><path d="M12 15v4m-4 2h8" stroke="#f8c65c" stroke-width="2" stroke-linecap="round"/></svg>';
 const qfCups=win=>Math.max(1,Math.round(win/10));
@@ -9476,7 +9476,7 @@ function stbCheckout(o){
   const m=h(`<div class="stb-co" role="dialog" aria-label="Способ оплаты"><div class="in">
     <div class="co-hd"><b>${g.t||g.n}</b><div class="co-tm" aria-label="До тиража"><i>${QF_IC.clock}</i><b></b></div><button class="co-x" aria-label="Закрыть">✕</button></div>
     <p class="co-prize"></p>
-    <div class="co-opts">${o.opts.map((t,i)=>`<button class="co-o${t.length>9?' long':''}" data-i="${i}"><b>${t}</b><small>${qfK(i)}</small></button>`).join('')}</div>
+    <div class="co-opts">${o.opts.map((t,i)=>`<button class="co-o" data-i="${i}"><b>${t}</b><small>${qfK(i)}</small></button>`).join('')}</div>
     <h4>Способ оплаты</h4>
     <label class="co-ck"><input type="checkbox" data-co="wallet"><span>Оплатить кошельком <em data-co-w></em></span></label>
     <label class="co-ck"><input type="checkbox" data-co="bonus"><span>Списать бонусы <em data-co-b></em></span></label>
@@ -12893,9 +12893,9 @@ const G=[
  {id:'coin',n:'Монетка',tag:'ОРЁЛ ИЛИ РЕШКА',c:'47,130,255',sw:['#2f82ff','#f2c14e','#07080d'],o:['Орёл','Ребро','Решка'],ic:[C.coinO,C.coinE,C.coinR],k:['x1.7','x2','x1.7']},
  {id:'rps',n:'КНБ',tag:'КАМЕНЬ · НОЖНИЦЫ · БУМАГА',c:'154,92,255',sw:['#3a6dff','#ff4fa3','#9a5cff'],o:['Игрок 1','Ничья','Игрок 2'],ic:[C.p1,C.draw,C.p2],k:['x1.7','x2','x1.7']},
  {id:'shell',v:'R',n:'Где шарик',tag:'НАПЁРСТКИ',c:'255,70,90',sw:['#e3262f','#ffd166','#2a0a10'],o:['Левый','Средний','Правый'],ic:[C.cups(0),C.cups(1),C.cups(2)],k:['x1.7','x2','x1.7']},
- {id:'scale',n:'Весы',tag:'ЧТО ПЕРЕВЕСИТ',c:'255,79,163',sw:['#ff4fa3','#e3ad45','#2a0a1c'],o:['Левая чаша','Равно','Правая чаша'],ic:[C.scl(-14),C.scl(0),C.scl(14)],k:['x1.7','x2','x1.7']},
- {id:'race',n:'Гонка',tag:'КТО ПЕРВЫЙ НА ФИНИШЕ',c:'255,200,40',sw:['#ff2d4a','#ffc828','#2ee56d'],o:['Больше чётных','Поровну','Больше нечётных'],ic:[C.car(0),C.car(1),C.car(2)],k:['x1.7','x2','x1.7']},
- {id:'race2',n:'Гонка V2',tag:'КТО ПЕРВЫЙ НА ФИНИШЕ',c:'255,200,40',sw:['#ff2d4a','#ffc828','#2ee56d'],o:['Больше чётных','Поровну','Больше нечётных'],ic:[C.car(0),C.car(1),C.car(2)],k:['x1.7','x2','x1.7']}
+ {id:'scale',n:'Весы',tag:'ЧТО ПЕРЕВЕСИТ',c:'255,79,163',sw:['#ff4fa3','#e3ad45','#2a0a1c'],o:['Левая','Равно','Правая'],ic:[C.scl(-14),C.scl(0),C.scl(14)],k:['x1.7','x2','x1.7']},
+ {id:'race',n:'Гонка',tag:'КТО ПЕРВЫЙ НА ФИНИШЕ',c:'255,200,40',sw:['#ff2d4a','#ffc828','#2ee56d'],o:['Красная','Жёлтая','Зелёная'],ic:[C.car(0),C.car(1),C.car(2)],k:['x1.7','x2','x1.7']},
+ {id:'race2',n:'Гонка V2',tag:'КТО ПЕРВЫЙ НА ФИНИШЕ',c:'255,200,40',sw:['#ff2d4a','#ffc828','#2ee56d'],o:['Красная','Жёлтая','Зелёная'],ic:[C.car(0),C.car(1),C.car(2)],k:['x1.7','x2','x1.7']}
 ];
 
 /* хаос-шафл: случайные перестановки с размытием */
@@ -12960,6 +12960,51 @@ function qgxFitStage(root){
   if(over>0)stg.style.setProperty('--qsh',Math.max(130,Math.round(236-over))+'px');
 }
 function qgxRaceH(root){const gs=$('#game'),opts=root.querySelector('.qf-opts');if(!gs||!opts)return 520;const sc=(gs.getBoundingClientRect().width/(gs.offsetWidth||1))||1;return (opts.getBoundingClientRect().top-gs.getBoundingClientRect().top)/sc+50}
+/* ---------- Гонка V2: суперкары сверху ---------- */
+/* спорткар сверху (вектор, нос вверх): своя угловатая форма в духе суперкаров — острый клин, кабина сдвинута вперёд, широкие задние арки, большие боковые воздухозаборники, жалюзи на моторе */
+const SC_P={
+ body:new Path2D('M50 2L64 4L80 11L87 20L90 34L91 52L88 64L86 82L89 96L95 110L98 126L98 176L96 198L90 210L76 216L50 218L24 216L10 210L4 198L2 176L2 126L5 110L11 96L14 82L12 64L9 52L10 34L13 20L20 11L36 4Z'),
+ hood:new Path2D('M50 6L62 8L70 62L30 62L38 8Z'),
+ glass:new Path2D('M31 64L69 64L78 100L22 100Z'),
+ roof:new Path2D('M22 100L78 100L75 128L25 128Z'),
+ engine:new Path2D('M25 128L75 128L73 182L50 190L27 182Z'),
+ intakeR:new Path2D('M86 82L97 114L95 132L84 108Z'),intakeL:new Path2D('M14 82L3 114L5 132L16 108Z'),
+ frontR:new Path2D('M79 18L87 22L90 36L82 30Z'),frontL:new Path2D('M21 18L13 22L10 36L18 30Z'),
+ mirrorR:new Path2D('M86 70L98 64L99 71L87 77Z'),mirrorL:new Path2D('M14 70L2 64L1 71L13 77Z'),
+ lightR:new Path2D('M62 7L80 13L85 20L68 15Z'),lightL:new Path2D('M38 7L20 13L15 20L32 15Z'),
+ splitter:new Path2D('M36 4L50 2L64 4L80 11L79 13L64 7L50 5L36 7L21 13L20 11Z'),
+ rear:new Path2D('M8 204L92 204L90 211L76 216L50 218L24 216L10 211Z'),
+ exhaust:new Path2D('M44 206L56 206L59 211L56 216L44 216L41 211Z')
+};
+function drawSupercar(x,cx,cy,w,C,o={}){
+  const k=w/100;x.save();x.translate(cx-50*k,cy-110*k);x.scale(k,k);x.globalAlpha=o.a==null?1:o.a;
+  x.save();x.translate(3,8);x.fillStyle='rgba(0,0,0,.55)';x.filter='blur(4px)';x.fill(SC_P.body);x.restore();
+  x.fillStyle='#0a0b0f';for(const [wx,wy,wh] of [[0,22,30],[93,22,30],[-1,140,42],[94,140,42]]){x.beginPath();x.roundRect(wx,wy,7,wh,2.5);x.fill()}
+  const g=x.createLinearGradient(0,0,100,0);g.addColorStop(0,C.d);g.addColorStop(.16,C.c);g.addColorStop(.38,C.l);g.addColorStop(.5,C.c);g.addColorStop(.62,C.l);g.addColorStop(.84,C.c);g.addColorStop(1,C.d);
+  x.fillStyle=g;x.fill(SC_P.body);
+  const gv=x.createLinearGradient(0,0,0,220);gv.addColorStop(0,'rgba(255,255,255,.16)');gv.addColorStop(.25,'rgba(255,255,255,0)');gv.addColorStop(.7,'rgba(0,0,0,0)');gv.addColorStop(1,'rgba(0,0,0,.4)');
+  x.fillStyle=gv;x.fill(SC_P.body);
+  /* капот: светлая панель и складки */
+  x.fillStyle='rgba(255,255,255,.12)';x.fill(SC_P.hood);
+  x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=1.2;x.beginPath();x.moveTo(38,8);x.lineTo(30,62);x.moveTo(62,8);x.lineTo(70,62);x.moveTo(50,10);x.lineTo(50,58);x.stroke();
+  x.fillStyle='#0c0e13';[SC_P.splitter,SC_P.intakeR,SC_P.intakeL,SC_P.frontR,SC_P.frontL,SC_P.rear].forEach(p=>x.fill(p));
+  x.fillStyle=C.d;x.fill(SC_P.mirrorR);x.fill(SC_P.mirrorL);
+  const gg=x.createLinearGradient(0,64,0,100);gg.addColorStop(0,'#33465f');gg.addColorStop(1,'#0a0f17');x.fillStyle=gg;x.fill(SC_P.glass);
+  x.fillStyle='rgba(180,220,255,.3)';x.beginPath();x.moveTo(35,66);x.lineTo(47,66);x.lineTo(39,97);x.lineTo(27,97);x.fill();
+  x.fillStyle='#101217';x.fill(SC_P.roof);x.fillStyle='#15181e';x.fill(SC_P.engine);
+  x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.lineJoin='miter';
+  for(let i=0;i<5;i++){const y=136+i*8.5;x.beginPath();x.moveTo(32,y);x.lineTo(50,y+7);x.lineTo(68,y);x.stroke()}
+  x.fillStyle='#2a2e36';x.fill(SC_P.exhaust);
+  /* блики по плечам */
+  x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.4;x.beginPath();
+  x.moveTo(87,24);x.lineTo(89,52);x.moveTo(13,24);x.lineTo(11,52);x.moveTo(95,130);x.lineTo(95,178);x.moveTo(5,130);x.lineTo(5,178);x.stroke();
+  x.fillStyle='#fff7dc';x.fill(SC_P.lightR);x.fill(SC_P.lightL);
+  x.strokeStyle='#ff2438';x.lineWidth=2.4;x.lineCap='round';x.beginPath();
+  x.moveTo(90,198);x.lineTo(72,201);x.moveTo(81,199.5);x.lineTo(79,206);x.moveTo(10,198);x.lineTo(28,201);x.moveTo(19,199.5);x.lineTo(21,206);x.stroke();
+  x.lineWidth=1.5;x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.6)';x.stroke(SC_P.body);
+  if(o.fire){x.fillStyle='rgba(255,160,40,.92)';const fl=9+Math.random()*12;x.beginPath();x.moveTo(45,216);x.lineTo(55,216);x.lineTo(50,216+fl);x.fill();x.fillStyle='rgba(120,200,255,.8)';x.beginPath();x.moveTo(47.5,216);x.lineTo(52.5,216);x.lineTo(50,216+fl*.5);x.fill()}
+  x.restore();
+}
 /* ---------- Гонка V2: простая 2D-гонка, вид сверху (canvas, без 3D и внешних библиотек) ----------
    Три машины по полосам: красная (Больше чётных), жёлтая (Поровну), зелёная (Больше нечётных).
    В покое дорога едет медленно, над выбранной машиной метка «ВАША СТАВКА».
@@ -12967,14 +13012,14 @@ function qgxRaceH(root){const gs=$('#game'),opts=root.querySelector('.qf-opts');
 function race2Scene(st,W0,H0){
   const cv=st.querySelector('canvas.r2d');if(!cv)return null;
   const x=cv.getContext('2d');
-  const CAR=[{c:'#ff3b4e',d:'#9e1426',s:'#ffffff',n:'1'},{c:'#ffc21a',d:'#a87300',s:'#2a1d00',n:'2'},{c:'#27d873',d:'#0d7038',s:'#ffffff',n:'3'}];
+  const CAR=[{c:'#ff2b3d',d:'#8e0f1e',l:'#ff6a74'},{c:'#ffc21a',d:'#9a6a00',l:'#ffe07a'},{c:'#22d36a',d:'#0b6a33',l:'#7af0a8'}];
   const ss=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
   const lerp=(a,b,t)=>a+(b-a)*t;
   let W=0,H=0,dpr=1,rw,rx,lane,cw,ch,baseY;
   function size(w,h){
     W=Math.max(200,Math.round(w));H=Math.max(200,Math.round(h));dpr=Math.min(2,window.devicePixelRatio||1);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';
-    rw=Math.min(W*.78,320);rx=(W-rw)/2;lane=rw/3;cw=Math.min(44,lane*.46);ch=cw*1.92;baseY=H*.66;
+    rw=Math.min(W*.78,320);rx=(W-rw)/2;lane=rw/3;cw=Math.min(46,lane*.48);ch=cw*2.2;baseY=H*.66;
   }
   size(W0,H0);
   let off=0,speed=46,last=performance.now(),raf=0,alive=true,R=null;
@@ -13007,23 +13052,8 @@ function race2Scene(st,W0,H0){
     x.fillStyle='rgba(255,255,255,.9)';x.font='900 10px "Roboto Flex",Inter,sans-serif';x.textAlign='left';x.textBaseline='bottom';x.fillText('ФИНИШ',rx+4,fy-3);
   }
   function car(cx,cy,C,o){
-    x.save();x.globalAlpha=o.a;
-    if(o.glow){x.fillStyle=C.c;x.globalAlpha=o.a*o.glow*.35;x.beginPath();x.ellipse(cx,cy,cw*.95,ch*.68,0,0,7);x.fill();x.globalAlpha=o.a}
-    x.fillStyle='rgba(0,0,0,.5)';rr(cx-cw/2+3,cy-ch/2+6,cw,ch,cw*.32);x.fill();
-    if(o.fire){const fl=6+Math.random()*8;x.fillStyle='rgba(255,170,40,.9)';for(const sx of [-.22,.22]){x.beginPath();x.moveTo(cx+sx*cw-3,cy+ch/2);x.lineTo(cx+sx*cw+3,cy+ch/2);x.lineTo(cx+sx*cw,cy+ch/2+fl);x.fill()}}
-    x.fillStyle='#0c0d11';const tw=cw*.17,th=ch*.2;
-    for(const sy of [-.3,.3])for(const sx of [-1,1])rr(cx+sx*cw/2-(sx<0?tw-2:2),cy+sy*ch-th/2,tw,th,3),x.fill();
-    const g=x.createLinearGradient(cx-cw/2,0,cx+cw/2,0);g.addColorStop(0,C.d);g.addColorStop(.22,C.c);g.addColorStop(.78,C.c);g.addColorStop(1,C.d);
-    x.fillStyle=g;rr(cx-cw/2,cy-ch/2,cw,ch,cw*.34);x.fill();x.lineWidth=2;x.strokeStyle='rgba(0,0,0,.6)';x.stroke();
-    x.fillStyle=C.s;x.globalAlpha=o.a*.85;x.fillRect(cx-cw*.15,cy-ch/2+3,cw*.08,ch-6);x.fillRect(cx+cw*.07,cy-ch/2+3,cw*.08,ch-6);x.globalAlpha=o.a;
-    x.fillStyle='#18202c';rr(cx-cw*.36,cy-ch*.23,cw*.72,ch*.17,6);x.fill();
-    x.fillStyle='rgba(170,210,255,.35)';rr(cx-cw*.3,cy-ch*.215,cw*.24,ch*.045,3);x.fill();
-    x.fillStyle='#18202c';rr(cx-cw*.32,cy+ch*.2,cw*.64,ch*.1,5);x.fill();
-    x.fillStyle='#fff';x.beginPath();x.arc(cx,cy+ch*.03,cw*.21,0,7);x.fill();
-    x.fillStyle='#1c1430';x.font=`900 ${Math.round(cw*.28)}px "Roboto Flex",Inter,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(C.n,cx,cy+ch*.035);
-    x.fillStyle='#fff4c8';rr(cx-cw*.4,cy-ch/2+2,cw*.22,4,2);x.fill();rr(cx+cw*.18,cy-ch/2+2,cw*.22,4,2);x.fill();
-    x.fillStyle='#ff2a40';rr(cx-cw*.4,cy+ch/2-5,cw*.22,3,1.5);x.fill();rr(cx+cw*.18,cy+ch/2-5,cw*.22,3,1.5);x.fill();
-    x.restore();
+    if(o.glow){x.save();x.globalAlpha=(o.a==null?1:o.a)*o.glow*.35;x.fillStyle=C.c;x.beginPath();x.ellipse(cx,cy,cw*.95,ch*.62,0,0,7);x.fill();x.restore()}
+    drawSupercar(x,cx,cy,cw,C,o);
   }
   function pick(cx,cy){
     const t='ВАША СТАВКА';x.font='900 10px "Roboto Flex",Inter,sans-serif';const w=x.measureText(t).width+16,h=20,y=cy-ch/2-30;
