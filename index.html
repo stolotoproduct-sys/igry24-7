@@ -6555,7 +6555,7 @@ function quickShell(root,g,cfg){
   $('.qall',root).onclick=()=>{const c=[0,1,2].map(i=>hist.filter(x=>x===i).length);
     sheet('Последние результаты',`<div class="rstat" style="grid-template-columns:repeat(3,1fr)">${cfg.opts.map((o,i)=>`<div>${o}<b>${c[i]}</b></div>`).join('')}</div><div class="qbig">${hist.map((o,j)=>badge(o,histW[j])).join('')}</div>`)};
   const res=$('.qres',root);let rT;
-  function showRes(t,s,cls){res.className='qres show '+cls;res.innerHTML=`${t}<small>${s}</small>`;clearTimeout(rT);rT=setTimeout(()=>res.classList.remove('show'),2600)}
+  function showRes(t,s,cls){if(typeof gid!=='undefined'&&['horse','pop','fw'].includes(gid))return;res.className='qres show '+cls;res.innerHTML=`${t}<small>${s}</small>`;clearTimeout(rT);rT=setTimeout(()=>res.classList.remove('show'),2600)}
   /* ставка: деньги списываются сразу, результат — на тираже */
   go_.onclick=()=>{
     if(!free())return;const t=total();if(!charge(t))return;
@@ -9045,7 +9045,7 @@ quickShell=function(root,g,cfg){
     <div class="qf-rwj"><span>10 верных прогнозов подряд</span><b>${money(g.prize)}</b></div>`;
   qfWire(root,gid,sheet,{rewards,history,rules:RULES2});
   const res=$('.qres',root);let rT;
-  function showRes(t,s,cls){res.className='qres show '+cls;res.innerHTML=`${t}<small>${s}</small>`;clearTimeout(rT);rT=setTimeout(()=>res.classList.remove('show'),2600)}
+  function showRes(t,s,cls){if(typeof gid!=='undefined'&&['horse','pop','fw'].includes(gid))return;res.className='qres show '+cls;res.innerHTML=`${t}<small>${s}</small>`;clearTimeout(rT);rT=setTimeout(()=>res.classList.remove('show'),2600)}
   const place=s2=>{
     if(!free())return false;if(s2!=null)sel=s2;const t=total();if(!charge(t))return false;
     QT[gid]={sel,base,mult,t,rid:qfBet(gid,sel,t)};showRes('Ставка принята',`${cfg.opts[sel]} · ${money(t)}`,'');upd();return true;
@@ -13380,11 +13380,11 @@ function fwScene(st,W0,H0){
   /* пусковая установка: ящик с подписью, металлическая труба с цветными полосами, свечение у жерла */
   /* спокойная пусковая точка: низкая каменная тумба, короткая тёмная труба и мягкое свечение своего цвета */
   function launcher(x,cx,gy,i,now,lit,loaded){
-    const F=FC[i],pul=.7+.3*Math.sin(now/700+i*2);
+    const F=FC[i],pul=.7+.3*Math.sin(now/700+i*2),T=i?['#3a1f33','#4a2440','#5a2c4e']:['#3a2e18','#4a3a1c','#5c4820'];
     x.save();x.globalCompositeOperation='lighter';const rg=x.createRadialGradient(cx,gy-4,0,cx,gy-4,40);rg.addColorStop(0,`rgba(${F.g},${.28*lit*pul})`);rg.addColorStop(1,`rgba(${F.g},0)`);x.fillStyle=rg;x.fillRect(cx-40,gy-44,80,60);x.restore();
-    x.fillStyle='#1a1228';x.beginPath();x.ellipse(cx,gy,18,4,0,0,7);x.fill();
-    x.fillStyle='#231a33';x.beginPath();x.roundRect(cx-10,gy-8,20,9,3);x.fill();
-    x.fillStyle='#2e2440';x.beginPath();x.roundRect(cx-4.5,gy-22,9,15,2);x.fill();
+    x.fillStyle=T[0];x.beginPath();x.ellipse(cx,gy,18,4,0,0,7);x.fill();
+    x.fillStyle=T[1];x.beginPath();x.roundRect(cx-10,gy-8,20,9,3);x.fill();
+    const tg=x.createLinearGradient(cx-4.5,0,cx+4.5,0);tg.addColorStop(0,T[1]);tg.addColorStop(.45,T[2]);tg.addColorStop(1,T[0]);x.fillStyle=tg;x.beginPath();x.roundRect(cx-4.5,gy-22,9,15,2);x.fill();
     x.fillStyle=F.c[0];x.globalAlpha=.9*lit;x.beginPath();x.arc(cx,gy-23,2.4,0,7);x.fill();x.globalAlpha=1;
   }
   function burst(i,cx,cy,mix){const F=FC[i],n=150,v=185;
@@ -13408,7 +13408,7 @@ function fwScene(st,W0,H0){
       if(sky>0){x.fillStyle=`rgba(${skyC},${sky})`;x.fillRect(0,0,W,H);sky=Math.max(0,sky-dt*.6)}
       amb-=dt;if(!R&&amb<=0){amb=1.6+Math.random()*1.6;const i=Math.random()<.5?0:1,cx=W*(.15+Math.random()*.7),cy=H*(.42+Math.random()*.1);
         for(let k=0;k<26;k++){const a=k/26*6.283;parts.push({x:cx,y:cy,vx:Math.cos(a)*36,vy:Math.sin(a)*36,c:FC[i].c[1],l:.5,dl:.8,h:[],w:1.1})}}
-      const lx=LX(),gy=H*.765;
+      const lx=LX(),gy=H*.8;
       const flying=R&&back>0&&t>=R.lt;
       for(let i=0;i<2;i++){const dim=done&&R.out!==1&&i!==(R.out===0?0:1)?.45:1;x.globalAlpha=dim;launcher(x,lx[i],gy,i,now,!R||!flying?1:.5,!flying);x.globalAlpha=1;
         /* искры фитиля перед стартом */
