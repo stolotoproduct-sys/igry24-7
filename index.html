@@ -13259,6 +13259,7 @@ function popScene(st,W0,H0){
   function mkBg(){
     const c=document.createElement('canvas');c.width=bw;c.height=bh;const m=c.getContext('2d');
     let seed=9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    m.fillStyle='#0f2a4a';m.fillRect(0,0,bw,bh);
     const hor=Math.round(bh*.66),SKY=['#0a1236','#0d1a48','#11245c','#163070'];
     const band=hor/SKY.length;
     for(let i=0;i<SKY.length;i++){const y0=Math.round(i*band),y1=Math.round((i+1)*band);m.fillStyle=SKY[i];m.fillRect(0,y0,bw,y1-y0);
@@ -13307,7 +13308,7 @@ function popScene(st,W0,H0){
     reset(){pops=[0,0];parts=[]},
     draw(x,{W:w,H:h,now,dt,t,R,back,sel,racing,done}){
       if(w!==W||h!==H)lay(w,h);
-      b.drawImage(bgl,0,0);
+      b.clearRect(0,0,bw,bh);b.drawImage(bgl,0,0);
       for(const c of clouds){c.x+=dt*1.5*c.s;if(c.x>bw+12)c.x=-14;cloud(c.x,c.y,c.s)}
       const ctr=C(),r0=7,rmax=Math.min(bw*.17,20);
       if(R&&t>=R.pt&&!R.pop){R.pop=true;if(R.out!==2)boom(0);if(R.out!==0)boom(1)}
