@@ -9202,7 +9202,7 @@ const QF_META={
   race2:{opts:['Красная','Жёлтая','Зелёная'],names:['Первой финишировала красная','Первой финишировала жёлтая','Первой финишировала зелёная']},
   horse:{opts:['Красный','Жёлтый','Зелёный'],names:['Первым пришёл красный жокей','Первым пришёл жёлтый жокей','Первым пришёл зелёный жокей']},
   pop:{opts:['Левый','Оба','Правый'],names:['Первым лопнул левый шар','Лопнули оба сразу','Первым лопнул правый шар']},
-  fw:{opts:['Золотой','Двойной','Розовый'],names:['Выше раскрылся золотой салют','Двойной залп на одной высоте','Выше раскрылся розовый салют']}
+  fw:{opts:['Золотой','Оба','Розовый'],names:['Взорвался только золотой','Взорвались оба салюта','Взорвался только розовый']}
 };
 const QF_CUP='<svg class="qf-cupi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" fill="#f8c65c"/><path d="M7 6H3v3a4 4 0 0 0 5 4m9-7h4v3a4 4 0 0 1-5 4" stroke="#f8c65c" stroke-width="2" fill="none"/><path d="M12 15v4m-4 2h8" stroke="#f8c65c" stroke-width="2" stroke-linecap="round"/></svg>';
 const qfCups=win=>Math.max(1,Math.round(win/10));
@@ -12907,7 +12907,7 @@ const G=[
  {id:'race2',n:'Гонка V2',tag:'КТО ПЕРВЫЙ НА ФИНИШЕ',c:'255,200,40',sw:['#ff2d4a','#ffc828','#2ee56d'],o:['Красная','Жёлтая','Зелёная'],ic:[C.car(0),C.car(1),C.car(2)],k:['x1.7','x2','x1.7']},
  {id:'horse',n:'Скачки',tag:'КТО ПРИДЁТ ПЕРВЫМ',c:'47,209,111',sw:['#ff2b3d','#ffc21a','#22d36a'],o:['Красный','Жёлтый','Зелёный'],ic:[`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#ff2b3d" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#ff2b3d"/></svg>`,`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#ffc21a" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#ffc21a"/></svg>`,`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#22d36a" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#22d36a"/></svg>`],k:['x1.7','x2','x1.7']},
  {id:'pop',n:'Шары',tag:'КАКОЙ ЛОПНЕТ ПЕРВЫМ',c:'47,208,255',sw:['#ff3f6c','#ffe14a','#22c8ff'],o:['Левый','Оба','Правый'],ic:[`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#ff3f6c" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#ff3f6c"/></svg>`,`<svg viewBox="0 0 52 52"><circle cx="17" cy="26" r="10" fill="#ff3f6c"/><circle cx="35" cy="26" r="10" fill="#22c8ff"/></svg>`,`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#22c8ff" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#22c8ff"/></svg>`],k:['x1.7','x2','x1.7']},
- {id:'fw',n:'Салют',tag:'ЧЕЙ САЛЮТ ВЫШЕ',c:'255,111,181',sw:['#ffd23a','#ffffff','#ff6fb5'],o:['Золотой','Двойной','Розовый'],ic:[`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#ffd23a" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#ffd23a"/></svg>`,`<svg viewBox="0 0 52 52"><circle cx="17" cy="26" r="10" fill="#ffd23a"/><circle cx="35" cy="26" r="10" fill="#ff6fb5"/></svg>`,`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#ff6fb5" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#ff6fb5"/></svg>`],k:['x1.7','x2','x1.7']}
+ {id:'fw',n:'Салют',tag:'КАКОЙ САЛЮТ ВЗОРВЁТСЯ',c:'255,111,181',sw:['#ffd23a','#ffffff','#ff6fb5'],o:['Золотой','Оба','Розовый'],ic:[`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#ffd23a" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#ffd23a"/></svg>`,`<svg viewBox="0 0 52 52"><circle cx="17" cy="26" r="10" fill="#ffd23a"/><circle cx="35" cy="26" r="10" fill="#ff6fb5"/></svg>`,`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" fill="#ff6fb5" opacity=".3"/><circle cx="26" cy="26" r="11" fill="#ff6fb5"/></svg>`],k:['x1.7','x2','x1.7']}
 ];
 
 /* хаос-шафл: случайные перестановки с размытием */
@@ -12948,6 +12948,7 @@ const EMB=`:host{position:absolute;inset:0;display:block;overflow:visible;pointe
 .st.g-rps>.bg{-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent)}
 .st.g-race.full{margin:0;left:0;top:0;transform:none}
 .ov{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,6,16,.97) 0,rgba(8,6,16,.9) 28%,rgba(8,6,16,.6) 44%,rgba(8,6,16,.15) 58%,rgba(8,6,16,0) 66%,rgba(8,6,16,.3) 86%,rgba(8,6,16,.96) 100%)}
+.ov.ov-pop,.ov.ov-fw{background:linear-gradient(180deg,rgba(8,6,16,.95) 0,rgba(8,6,16,.8) 20%,rgba(8,6,16,.35) 32%,rgba(8,6,16,0) 40%,rgba(8,6,16,0) 72%,rgba(8,6,16,.3) 86%,rgba(8,6,16,.96) 100%)}
 .st .hud,.st[data-lock]::after{display:none!important}`;
 const DUR={coin:2600,rps:2500,shell:2950,scale:2500,race:5400,race2:5400,horse:5400,pop:5400,fw:5600};
 const BADGES={coin:[['О','#b8801c','#f2c14e'],['Рб','#3b4a63','#9fb0cc'],['Р','#123a8a','#3d7bff']],
@@ -12964,7 +12965,7 @@ const RULES={coin:'Монетку подбрасывают в момент ти�
  race:'Три машины мчатся к финишу. Угадайте, какая придёт первой: красная, жёлтая или зелёная.',
  horse:'Три лошади на скачках. Угадайте, чей жокей придёт первым: в красном, жёлтом или зелёном.',
  pop:'Два воздушных шара надуваются одновременно. Угадайте, какой лопнет первым — левый, правый или оба сразу.',
- fw:'Две ракеты взлетают одновременно. Угадайте, какой салют раскроется выше — золотой, розовый или оба на одной высоте (двойной залп).'};RULES.race2=RULES.race;
+ fw:'Две ракеты медленно поднимаются в небо. Угадайте, какая взорвётся салютом — золотая, розовая или обе сразу.'};RULES.race2=RULES.race;
 const sleepQ=ms=>new Promise(r=>setTimeout(r,ms));
 /* высота сцены подстраивается так, чтобы кнопка «Оплатить» всегда была видна над нижним меню */
 function qgxFitStage(root){
@@ -13267,56 +13268,69 @@ function horseScene(st,W0,H0){
   });
 }
 
-/* ================= Шары: пиксель-арт в духе аркад 80-х (лабиринт, точки, неон) =================
+/* ================= Шары: пиксель-арт в духе 8/16-битных игр (закатное небо, холмы, деревья) =================
    Два шара надуваются; какой лопнет первым — левый, правый или оба сразу. */
 function popScene(st,W0,H0){
-  const PX=3;let W,H,bw,bh,buf,b,maze=null;
+  const PX=3;let W,H,bw,bh,buf,b,bgl=null,clouds=[];
   const COL=[{b:'#ff3f6c',l:'#ff9ab6',d:'#a8143e',o:'#3a0414'},{b:'#22c8ff',l:'#a6ecff',d:'#0a6fa8',o:'#04233a'}];
   let parts=[],pops=[0,0],shake=0,flashA=0,rs=[0,0];
-  function lay(w,h){W=w;H=h;bw=Math.ceil(W/PX);bh=Math.ceil(H/PX);buf=document.createElement('canvas');buf.width=bw;buf.height=bh;b=buf.getContext('2d');b.imageSmoothingEnabled=false;maze=mkMaze()}
-  /* лабиринт: детерминированный, из «двойных» неоновых стенок, с пустой ареной в центре */
-  function mkMaze(){
-    const c=document.createElement('canvas');c.width=bw;c.height=bh;const m=c.getContext('2d');m.imageSmoothingEnabled=false;
-    m.fillStyle='#04041a';m.fillRect(0,0,bw,bh);
-    const cell=10,cols=Math.ceil(bw/cell),rows=Math.ceil(bh/cell);let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-    const ay0=Math.floor(bh*.34/cell),ay1=Math.ceil(bh*.8/cell);
-    const wall=(x0,y0,x1,y1)=>{m.fillStyle='#2b37ff';m.fillRect(x0,y0,x1-x0,y1-y0);m.fillStyle='#04041a';m.fillRect(x0+1,y0+1,x1-x0-2,y1-y0-2);m.fillStyle='#4a5cff';m.fillRect(x0+1,y0+1,x1-x0-2,1)};
-    const dots=[];
-    for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){
-      const inArena=r>=ay0&&r<ay1&&k>0&&k<cols-1;if(inArena)continue;
-      const x0=k*cell,y0=r*cell,v=rnd();
-      if(v<.28)wall(x0+2,y0+2,x0+cell-2,y0+cell-2);
-      else if(v<.42)wall(x0+2,y0+3,x0+cell*2-2,y0+cell-3);
-      else if(v<.52)wall(x0+3,y0+2,x0+cell-3,y0+cell*2-2);
-      else dots.push([x0+cell/2,y0+cell/2,rnd()<.06]);
-    }
-    /* рамка арены */
-    const ax0=cell-3,ax1=(cols-1)*cell+3,ayA=ay0*cell-3,ayB=ay1*cell+3;
-    m.fillStyle='#2b37ff';m.fillRect(ax0,ayA,ax1-ax0,1);m.fillRect(ax0,ayB,ax1-ax0,1);m.fillRect(ax0,ayA,1,ayB-ayA);m.fillRect(ax1,ayA,1,ayB-ayA+1);
-    m.fillRect(ax0+3,ayA+3,ax1-ax0-6,1);m.fillRect(ax0+3,ayB-3,ax1-ax0-6,1);m.fillRect(ax0+3,ayA+3,1,ayB-ayA-6);m.fillRect(ax1-3,ayA+3,1,ayB-ayA-5);
-    return {c,dots};
+  /* пиксельный шрифт 5×7 (кириллица для подписи) */
+  const F={'К':'10001100101010011000101001001010001','А':'01110100011000111111100011000110001','О':'01110100011000110001100011000101110',
+    'Й':'00100100011001110101110011000110001','Ш':'10101101011010110101101011010111111','Р':'11110100011000111110100001000010000',
+    'Л':'00111010010100101001010010100111001','П':'11111100011000110001100011000110001','Н':'10001100011000111111100011000110001',
+    'Е':'11111100001000011110100001000011111','Т':'11111001000010000100001000010000100','?':'01110100010000100110001000000000100',
+    '!':'00100001000010000100001000000000100','Б':'11111100001000011110100011000111110','P':'11110100011000111110100001000010000',' ':'000000000000000000000000000000000000'};
+  function ptext(s,cx,cy,sc,col,sh){const w=s.length*6*sc-sc;let px=Math.round(cx-w/2);
+    for(const ch of s){const g=F[ch]||F[' '];for(let r=0;r<7;r++)for(let k=0;k<5;k++)if(g[r*5+k]==='1'){if(sh){b.fillStyle=sh;b.fillRect(px+k*sc+sc,cy+r*sc+sc,sc,sc)}b.fillStyle=col;b.fillRect(px+k*sc,cy+r*sc,sc,sc)}px+=6*sc}}
+  function lay(w,h){W=w;H=h;bw=Math.ceil(W/PX);bh=Math.ceil(H/PX);buf=document.createElement('canvas');buf.width=bw;buf.height=bh;b=buf.getContext('2d');b.imageSmoothingEnabled=false;bgl=mkBg();
+    clouds=[[.12,.3,1],[.58,.22,.8],[.86,.34,.9]].map(([x,y,s])=>({x:x*bw,y:y*bh,s}))}
+  /* статичный фон: полосатое закатное небо с дизерингом, солнце, горы, холмы, деревья, земля */
+  function mkBg(){
+    const c=document.createElement('canvas');c.width=bw;c.height=bh;const m=c.getContext('2d');
+    let seed=9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const hor=Math.round(bh*.66),SKY=['#120c3a','#231356','#3b1a6e','#5e2382','#8a2e86','#bf4580','#e8687a','#ff9a72','#ffc77a'];
+    const band=hor/SKY.length;
+    for(let i=0;i<SKY.length;i++){const y0=Math.round(i*band),y1=Math.round((i+1)*band);m.fillStyle=SKY[i];m.fillRect(0,y0,bw,y1-y0);
+      if(i<SKY.length-1){m.fillStyle=SKY[i+1];for(let x=0;x<bw;x+=2)m.fillRect(x+(y1%2),y1-1,1,1);for(let x=1;x<bw;x+=4)m.fillRect(x,y1-2,1,1)}}
+    for(let k=0;k<40;k++){const y=rnd()*hor*.45;m.fillStyle=rnd()<.3?'#fff6c8':'#c8b8ff';m.fillRect(Math.floor(rnd()*bw),Math.floor(y),1,1)}
+    /* солнце с ретро-полосами */
+    const sx=Math.round(bw*.5),sy=hor-2,sr=Math.round(bw*.16);
+    for(let y=-sr;y<=0;y++)for(let x=-sr;x<=sr;x++){if(x*x+y*y>sr*sr)continue;const yy=sy+y;if(y>-sr*.55&&(yy%4===0))continue;m.fillStyle=y<-sr*.6?'#fff3a0':y<-sr*.3?'#ffd36a':'#ffae5a';m.fillRect(sx+x,yy,1,1)}
+    /* дальние горы */
+    m.fillStyle='#4a2466';let hgt=bh*.06;for(let x=0;x<bw;x++){hgt+= (rnd()-.5)*2.2;hgt=Math.max(bh*.02,Math.min(bh*.11,hgt));m.fillRect(x,Math.round(hor-hgt),1,Math.round(hgt)+1)}
+    m.fillStyle='#6a2f78';for(let x=0;x<bw;x+=1){if(rnd()<.5)continue}
+    /* ближние холмы: два плана */
+    const hill=(base,amp,f,ph,col,top)=>{for(let x=0;x<bw;x++){const y=Math.round(base-amp*Math.sin(x*f+ph)-amp*.5*Math.sin(x*f*2.3+ph*1.7));m.fillStyle=col;m.fillRect(x,y,1,bh-y);m.fillStyle=top;m.fillRect(x,y,1,1)}};
+    hill(bh*.72,bh*.035,.07,1,'#1f5a3a','#2f7a4a');
+    hill(bh*.79,bh*.025,.05,3,'#2e8b3a','#6be06a');
+    /* земля с камушками */
+    const gy=Math.round(bh*.86);m.fillStyle='#6b3d1f';m.fillRect(0,gy,bw,bh-gy);m.fillStyle='#4d2a14';
+    for(let k=0;k<60;k++)m.fillRect(Math.floor(rnd()*bw),gy+1+Math.floor(rnd()*(bh-gy)),1+Math.floor(rnd()*2),1);
+    m.fillStyle='#3a9a44';m.fillRect(0,gy-1,bw,2);m.fillStyle='#6be06a';for(let x=0;x<bw;x+=3)m.fillRect(x,gy-2,1,1);
+    /* деревья в духе Terraria */
+    const tree=(x,y,h)=>{m.fillStyle='#5a3218';m.fillRect(x,y-h,2,h);m.fillStyle='#7a4a24';m.fillRect(x,y-h,1,h);
+      const r=Math.round(h*.45);for(let yy=-r;yy<=r;yy++)for(let xx=-r-1;xx<=r+1;xx++){if(xx*xx*.8+yy*yy>r*r)continue;m.fillStyle=(xx+yy)<-r*.6?'#7ce66a':(xx-yy)>r*.7?'#1d6a2c':'#2f9a3c';m.fillRect(x+1+xx,y-h-r+2+yy,1,1)}};
+    for(const [tx,h] of [[.05,14],[.16,10],[.9,13],[.97,9]])tree(Math.round(bw*tx),Math.round(bh*.8),h);
+    /* кустики и цветы */
+    for(let k=0;k<14;k++){const x=Math.floor(rnd()*bw),y=Math.round(bh*.8+rnd()*bh*.05);m.fillStyle='#2f9a3c';m.fillRect(x,y,3,2);m.fillStyle=rnd()<.5?'#ffe14a':'#ff7ab0';m.fillRect(x+1,y-1,1,1)}
+    return c;
   }
   lay(W0,H0);
-  const C=()=>[[bw*.3,bh*.54],[bw*.7,bh*.54]];
+  const C=()=>[[bw*.3,bh*.6],[bw*.7,bh*.6]];
+  function cloud(x,y,s){const r=Math.round(4*s);b.fillStyle='#ffd6e6';
+    for(const [ox,oy,rr] of [[0,0,r],[r,-1,r+1],[r*2,0,r],[r,1,r]]){for(let yy=-rr;yy<=rr;yy++)for(let xx=-rr;xx<=rr;xx++)if(xx*xx+yy*yy*2<=rr*rr){b.fillStyle=yy>rr*.3?'#e8a3c8':'#ffe6f0';b.fillRect(Math.round(x+ox+xx),Math.round(y+oy+yy),1,1)}}}
   function balloon(cx,cy,r,col,a,wob){
     const rx=Math.max(2,Math.round(r)),ry=Math.round(r*1.18);
     b.globalAlpha=a;
     for(let y=-ry-1;y<=ry+1;y++)for(let xx=-rx-1;xx<=rx+1;xx++){
       const d=(xx*xx)/(rx*rx)+(y*y)/(ry*ry);if(d>1.18)continue;
-      const inside=d<=1;let c;
-      if(!inside){c=col.o}
-      else{const lx=(xx+rx*.38)/rx,ly=(y+ry*.42)/ry,hl=lx*lx+ly*ly;
-        c=hl<.05?'#ffffff':hl<.28?col.l:d>.72&&(xx>0||y>0)?col.d:col.b}
+      let c;if(d>1)c=col.o;else{const lx=(xx+rx*.38)/rx,ly=(y+ry*.42)/ry,hl=lx*lx+ly*ly;c=hl<.05?'#ffffff':hl<.28?col.l:d>.72&&(xx>0||y>0)?col.d:col.b}
       b.fillStyle=c;b.fillRect(Math.round(cx+xx+wob),Math.round(cy+y),1,1);
     }
-    /* узелок */
     b.fillStyle=col.d;b.fillRect(Math.round(cx-1+wob),Math.round(cy+ry+1),3,1);b.fillRect(Math.round(cx+wob),Math.round(cy+ry+2),1,1);
     b.globalAlpha=1;return ry;
   }
-  function string(cx,y0,y1,now,a){b.globalAlpha=a;b.fillStyle='#c9c9ec';for(let y=y0;y<y1;y++){b.fillRect(Math.round(cx+Math.sin(y*.35+now/300)*1.2),y,1,1)}b.globalAlpha=1}
-  const FONT={P:['1110','1001','1110','1000','1000'],O:['0110','1001','1001','1001','0110'],'!':['1','1','1','0','1'],X:['1001','0110','0110','1001','1001'],2:['1110','0001','0110','1000','1111']};
-  function ptext(s,cx,cy,sc,col){let w=0;for(const ch of s)w+=(FONT[ch][0].length+1)*sc;let px=Math.round(cx-w/2);
-    for(const ch of s){const g=FONT[ch];for(let r=0;r<5;r++)for(let k=0;k<g[r].length;k++)if(g[r][k]==='1'){b.fillStyle='#05051a';b.fillRect(px+k*sc+1,cy+r*sc+1,sc,sc);b.fillStyle=col;b.fillRect(px+k*sc,cy+r*sc,sc,sc)}px+=(g[0].length+1)*sc}}
+  function string(cx,y0,y1,now,a){b.globalAlpha=a;b.fillStyle='#f4f0ff';for(let y=y0;y<y1;y++){b.fillRect(Math.round(cx+Math.sin(y*.35+now/300)*1.2),y,1,1)}b.globalAlpha=1}
   function boom(i){const [cx,cy]=C()[i],col=COL[i];pops[i]=1;shake=1;flashA=.35;
     for(let k=0;k<90;k++){const a=Math.random()*6.283,v=25+Math.random()*95;parts.push({x:cx+Math.cos(a)*rs[i]*.8,y:cy+Math.sin(a)*rs[i],vx:Math.cos(a)*v,vy:Math.sin(a)*v-25,c:[col.b,col.l,'#ffffff','#ffe14a'][k%4],l:1,s:Math.random()<.45?2:1})}}
   return NG.loop(st,W0,H0,{
@@ -13325,14 +13339,14 @@ function popScene(st,W0,H0){
     reset(){pops=[0,0];parts=[]},
     draw(x,{W:w,H:h,now,dt,t,R,back,sel,racing,done}){
       if(w!==W||h!==H)lay(w,h);
-      b.drawImage(maze.c,0,0);
-      /* точки лабиринта мерцают */
-      for(const [px,py,big] of maze.dots){if(big){if(Math.floor(now/260)%2){b.fillStyle='#ffd0c8';b.fillRect(px-1,py-1,3,3)}}else{b.fillStyle='#ffb8ae';b.fillRect(px,py,1,1)}}
-      /* звёздочки-пиксели в арене */
-      for(let k=0;k<18;k++){const sx=(k*53)%bw,sy=bh*.36+((k*37)%(bh*.4));if((Math.floor(now/400)+k)%5===0){b.fillStyle='#8890ff';b.fillRect(sx,sy,1,1)}}
-      const ctr=C(),r0=7,rmax=Math.min(bw*.17,24);
+      b.drawImage(bgl,0,0);
+      for(const c of clouds){c.x+=dt*1.5*c.s;if(c.x>bw+12)c.x=-14;cloud(c.x,c.y,c.s)}
+      const ctr=C(),r0=7,rmax=Math.min(bw*.17,20);
       if(R&&t>=R.pt&&!R.pop){R.pop=true;if(R.out!==2)boom(0);if(R.out!==0)boom(1)}
-      const anchorY=Math.round(bh*.76);
+      const anchorY=Math.round(bh*.8);
+      /* надпись-вопрос: видна до момента, когда шары начинают сильно раздуваться */
+      const qa=R?1-NG.ss(.15,.3,t):1;
+      if(qa>0.05&&(!R||t<.3)){b.globalAlpha=qa*(R?1:.8+.2*Math.sin(now/300));ptext('КАКОЙ ШАР ЛОПНЕТ?',bw/2,Math.round(bh*.43),1,'#ffe14a','#5a2a00');b.globalAlpha=1}
       for(let i=0;i<2;i++){
         let r=r0+Math.sin(now/600+i*2)*.4,wob=0;
         if(R){const tt=Math.min(t,R.pt);const steps=Math.floor(tt*12)/12,pulse=Math.max(0,1-((tt*12)%1)*3);
@@ -13340,116 +13354,116 @@ function popScene(st,W0,H0){
           if(t>.55&&t<R.pt)wob=Math.round(Math.sin(now/30+i*3)*NG.ss(.55,R.pt,t)*1.5);
           if(back<1&&!pops[i])r=NG.lerp(r0,r,back)}
         rs[i]=r;
-        const popped=pops[i]&&back>0,grow=!R&&pops[i]===0?1:1;
+        const popped=pops[i]&&back>0;
         let a=1;if(done&&!pops[i])a=.45;
-        if(!popped){const ry=balloon(ctr[i][0],ctr[i][1],r*grow,COL[i],a,wob);string(ctr[i][0]+wob,Math.round(ctr[i][1]+ry+3),anchorY,now,a)}
-        else{/* остатки шара: клочки резинки и висящая нитка */
-          b.fillStyle=COL[i].d;b.fillRect(Math.round(ctr[i][0])-2,Math.round(ctr[i][1]+rs[i]*1.18-1),5,2);b.fillRect(Math.round(ctr[i][0])-1,Math.round(ctr[i][1]+rs[i]*1.18+1),2,2);
+        if(!popped){const ry=balloon(ctr[i][0],ctr[i][1],r,COL[i],a,wob);string(ctr[i][0]+wob,Math.round(ctr[i][1]+ry+3),anchorY,now,a)}
+        else{b.fillStyle=COL[i].d;b.fillRect(Math.round(ctr[i][0])-2,Math.round(ctr[i][1]+rs[i]*1.18-1),5,2);b.fillRect(Math.round(ctr[i][0])-1,Math.round(ctr[i][1]+rs[i]*1.18+1),2,2);
           string(ctr[i][0],Math.round(ctr[i][1]+rs[i]*1.18+3),anchorY,now,1);
-          /* пульсирующее пиксельное кольцо победителя */
-          const rr=Math.round(rmax*1.25+Math.sin(now/180)*2);b.fillStyle=Math.floor(now/200)%2?'#ffe14a':'#fff';
+          const rr=Math.round(rmax*1.2+Math.sin(now/180)*2);b.fillStyle=Math.floor(now/200)%2?'#ffe14a':'#fff';
           for(let k=0;k<48;k++){const an=k/48*6.283;b.fillRect(Math.round(ctr[i][0]+Math.cos(an)*rr),Math.round(ctr[i][1]+Math.sin(an)*rr*1.1),1,1)}}
-        /* стойка-крепление */
-        b.fillStyle='#2b37ff';b.fillRect(Math.round(ctr[i][0])-3,anchorY,7,2);b.fillStyle='#4a5cff';b.fillRect(Math.round(ctr[i][0])-2,anchorY,5,1);
+        /* колышек в земле */
+        b.fillStyle='#3a1d0c';b.fillRect(Math.round(ctr[i][0])-1,anchorY,3,4);b.fillStyle='#8a5a2a';b.fillRect(Math.round(ctr[i][0])-1,anchorY,3,1);
       }
-      if(R&&R.pop&&back>0&&t<R.pt+.25){const s=R.out===1?'X2':'POP!';ptext(s,R.out===1?bw/2:ctr[R.out/2|0][0],Math.round(bh*.36),2,'#ffe14a')}
-      /* частицы-пиксели */
+      if(R&&R.pop&&back>0&&t<R.pt+.3){if(R.out===1)ptext('ОБА!',bw/2,Math.round(ctr[0][1]-8),2,'#ffe14a','#5a2a00');else ptext('POP!',ctr[R.out/2|0][0],Math.round(ctr[0][1]-8),2,'#ffe14a','#5a2a00')}
       for(const p of parts){p.vy+=90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*.9;if(p.l>0){b.globalAlpha=Math.min(1,p.l*1.4);b.fillStyle=p.c;b.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}}
       b.globalAlpha=1;parts=parts.filter(p=>p.l>0);
-      /* апскейл без сглаживания + тряска + скан-линии */
       x.imageSmoothingEnabled=false;const sh=shake>0?Math.round((Math.random()-.5)*6*shake):0;shake=Math.max(0,shake-dt*3);
-      x.fillStyle='#04041a';x.fillRect(0,0,W,H);x.drawImage(buf,sh,sh*.5,bw*PX,bh*PX);
-      x.fillStyle='rgba(0,0,0,.18)';for(let y=0;y<H;y+=PX)x.fillRect(0,y+PX-1,W,1);
+      x.fillStyle='#120c3a';x.fillRect(0,0,W,H);x.drawImage(buf,sh,sh*.5,bw*PX,bh*PX);
       if(flashA>0){x.fillStyle=`rgba(255,255,255,${flashA})`;x.fillRect(0,0,W,H);flashA=Math.max(0,flashA-dt*2)}
-      if(!R&&sel>=0){const cx=sel===1?W/2:ctr[sel/2|0][0]*PX;NG.pick(x,cx,(ctr[0][1]-rs[0]*1.18-12)*PX-22,true)}
+      if(!R&&sel>=0){const cx=sel===1?W/2:ctr[sel/2|0][0]*PX;NG.pick(x,cx,(ctr[0][1]-rs[0]*1.18-4)*PX-28,true)}
     }
   });
 }
 
-/* ================= Салют: ночное небо в аниме-стилистике, две ракеты =================
-   Какой салют раскроется выше: золотой, розовый — или оба на одной высоте (двойной залп). */
+/* ================= Салют: ночное небо в аниме-стилистике, две пусковые установки =================
+   Ракеты медленно поднимаются; взрывается золотая, розовая или обе (вторая гаснет и падает). */
 function fwScene(st,W0,H0){
-  const FC=[{c:['#ffd23a','#fff0a8','#ffb020'],g:'255,210,60'},{c:['#ff6fb5','#ffd1e8','#c86bff'],g:'255,111,181'}];
-  let W,H,bgc=null,stars=[],parts=[],sky=0,skyC='255,255,255',bok=[],rk=[],amb=0;
+  const FC=[{c:['#ffd23a','#fff0a8','#ffb020'],g:'255,210,60',n:'ЗОЛОТОЙ'},{c:['#ff6fb5','#ffd1e8','#c86bff'],g:'255,111,181',n:'РОЗОВЫЙ'}];
+  let W,H,bgc=null,stars=[],parts=[],sky=0,skyC='255,255,255',bok=[],amb=0;
   function lay(w,h){W=w;H=h;bgc=document.createElement('canvas');bgc.width=W;bgc.height=H;paint(bgc.getContext('2d'));
     let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;stars=Array.from({length:70},()=>({x:r()*W,y:r()*H*.7,s:r()*1.3+.3,p:r()*6}));
-    bok=Array.from({length:7},()=>({x:r()*W,y:H*(.35+r()*.4),r:14+r()*26,c:r()<.5?'255,180,120':'200,150,255',v:4+r()*6}))}
+    bok=Array.from({length:7},()=>({x:r()*W,y:H*(.35+r()*.35),r:14+r()*26,c:r()<.5?'255,180,120':'200,150,255',v:4+r()*6}))}
   function paint(x){
-    let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070624');g.addColorStop(.38,'#1a1150');g.addColorStop(.66,'#4a1f6a');g.addColorStop(.82,'#7a2f6e');g.addColorStop(1,'#1a0d26');
+    let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070624');g.addColorStop(.38,'#1a1150');g.addColorStop(.62,'#4a1f6a');g.addColorStop(.76,'#7a2f6e');g.addColorStop(1,'#1a0d26');
     x.fillStyle=g;x.fillRect(0,0,W,H);
-    /* луна с ореолом */
-    const mx=W*.8,my=H*.4,mr=Math.min(38,W*.1);
+    const mx=W*.82,my=H*.4,mr=Math.min(34,W*.09);
     let rg=x.createRadialGradient(mx,my,mr*.6,mx,my,mr*4);rg.addColorStop(0,'rgba(255,230,250,.35)');rg.addColorStop(1,'rgba(255,230,250,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
     rg=x.createRadialGradient(mx-mr*.3,my-mr*.3,1,mx,my,mr);rg.addColorStop(0,'#fffaf2');rg.addColorStop(1,'#ffd9ec');x.fillStyle=rg;x.beginPath();x.arc(mx,my,mr,0,7);x.fill();
     x.fillStyle='rgba(230,180,215,.22)';for(const [a,b,c] of [[-.35,.2,.16],[.3,-.3,.1]]){x.beginPath();x.arc(mx+a*mr,my+b*mr,c*mr,0,7);x.fill()}
-    /* лёгкие облака-полосы */
     x.fillStyle='rgba(255,170,220,.08)';for(const [cy,cw] of [[.5,.7],[.56,.5],[.62,.8]]){x.beginPath();x.ellipse(W*.5,H*cy,W*cw,6,0,0,7);x.fill()}
-    /* силуэт: крыши, пагода, дома с окнами */
     const base=H*.75;x.fillStyle='#0b0716';
     x.beginPath();x.moveTo(0,H);x.lineTo(0,base-10);
-    const roofs=[[0,.14,22],[.12,.26,30],[.24,.36,18],[.62,.76,26],[.74,.88,34],[.86,1.02,20]];
-    for(const [a,b2,hh] of roofs){x.lineTo(W*a,base-hh*.4);x.quadraticCurveTo(W*(a+b2)/2,base-hh*1.3,W*b2,base-hh*.4)}
+    for(const [a,b2,hh] of [[0,.14,22],[.12,.26,30],[.24,.36,18],[.62,.76,26],[.74,.88,34],[.86,1.02,20]]){x.lineTo(W*a,base-hh*.4);x.quadraticCurveTo(W*(a+b2)/2,base-hh*1.3,W*b2,base-hh*.4)}
     x.lineTo(W,H);x.fill();
-    /* пагода */
     const px=W*.5;for(let k=0;k<4;k++){const y=base-12-k*18,w=46-k*9;x.beginPath();x.moveTo(px-w,y);x.quadraticCurveTo(px,y-12,px+w,y);x.lineTo(px+w*.7,y+4);x.lineTo(px-w*.7,y+4);x.fill();x.fillRect(px-w*.55,y+4,w*1.1,14)}
     x.fillRect(px-1.5,base-96,3,22);
-    /* окна */
     let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;
     for(let k=0;k<26;k++){const wx=r()*W,wy=base-4+r()*20;if(Math.abs(wx-px)<40)continue;x.fillStyle=r()<.5?'rgba(255,200,120,.8)':'rgba(255,150,90,.7)';x.fillRect(wx,wy,3,4)}
-    /* гирлянда фонариков */
     x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=1;x.beginPath();x.moveTo(-10,base-30);x.quadraticCurveTo(W*.25,base-6,W*.5,base-26);x.quadraticCurveTo(W*.75,base-6,W+10,base-30);x.stroke();
     for(let k=1;k<14;k++){const tt=k/14,lx=tt*W,ly=tt<.5?NG.lerp(base-30,base-26,tt*2)+Math.sin(tt*2*Math.PI)*14:NG.lerp(base-26,base-30,(tt-.5)*2)+Math.sin((tt-.5)*2*Math.PI)*14;
       const gg=x.createRadialGradient(lx,ly+5,0,lx,ly+5,12);gg.addColorStop(0,'rgba(255,90,60,.55)');gg.addColorStop(1,'rgba(255,90,60,0)');x.fillStyle=gg;x.fillRect(lx-12,ly-7,24,24);
       x.fillStyle=k%3?'#ff4a3a':'#ffb03a';x.beginPath();x.ellipse(lx,ly+5,3.2,4.2,0,0,7);x.fill()}
   }
   lay(W0,H0);
-  const LX=()=>[W*.3,W*.7];
+  const LX=()=>[W*.27,W*.73];
   const SPR={};const spr=c=>{if(SPR[c])return SPR[c];const k=document.createElement('canvas');k.width=k.height=32;const q=k.getContext('2d'),g=q.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#ffffff');g.addColorStop(.12,'#ffffff');g.addColorStop(.28,c);g.addColorStop(.55,c+'55');g.addColorStop(1,c+'00');q.fillStyle=g;q.fillRect(0,0,32,32);return SPR[c]=k};
   const star4=(x,cx,cy,r)=>{x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.fill()};
-  function burst(i,cx,cy,big,mix){const F=FC[i],n=big?150:90,v=big?190:120;
-    sky=Math.max(sky,big?.22:.12);skyC=F.g;
-    for(let k=0;k<n;k++){const a=Math.random()*6.283,sp=v*(k%3?(.92+Math.random()*.12):(.35+.6*Math.sqrt(Math.random())));parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:mix&&k%2?FC[1-i].c[0]:F.c[k%4===0?1:0],l:1,dl:big?.4:.55,h:[],w:big?2:1.6,cr:big&&Math.random()<.4})}
-    /* внутреннее кольцо другого оттенка */
-    for(let k=0;k<(big?44:26);k++){const a=k/(big?44:26)*6.283,sp=v*.42;parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:F.c[2],l:1,dl:.55,h:[],w:1.6})}
+  /* пусковая установка: ящик с подписью, металлическая труба с цветными полосами, свечение у жерла */
+  function launcher(x,cx,gy,i,now,lit,loaded){
+    const F=FC[i],pul=.55+.45*Math.sin(now/400+i*2);
+    x.save();x.translate(cx,gy);x.scale(1.4,1.4);x.translate(-cx,-gy);
+    x.save();x.globalCompositeOperation='lighter';const rg=x.createRadialGradient(cx,gy-30,0,cx,gy-30,46);rg.addColorStop(0,`rgba(${F.g},${.34*lit*pul})`);rg.addColorStop(1,`rgba(${F.g},0)`);x.fillStyle=rg;x.fillRect(cx-46,gy-76,92,92);x.restore();
+    /* ящик */
+    x.fillStyle='#2a1a3a';x.beginPath();x.roundRect(cx-26,gy-14,52,18,3);x.fill();x.strokeStyle=F.c[0];x.globalAlpha=.75;x.lineWidth=1.2;x.stroke();x.globalAlpha=1;
+    x.fillStyle=F.c[0];x.font='900 8px "Roboto Flex",Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(F.n,cx,gy-4.5);
+    /* труба */
+    const tg=x.createLinearGradient(cx-8,0,cx+8,0);tg.addColorStop(0,'#3a3046');tg.addColorStop(.35,'#9a90b0');tg.addColorStop(.6,'#5a506a');tg.addColorStop(1,'#241c30');
+    x.fillStyle=tg;x.fillRect(cx-8,gy-44,16,30);
+    x.fillStyle=F.c[0];x.fillRect(cx-8,gy-38,16,3);x.fillRect(cx-8,gy-24,16,3);
+    x.fillStyle='#0b0716';x.beginPath();x.ellipse(cx,gy-44,8,2.6,0,0,7);x.fill();
+    /* носик ракеты в трубе */
+    if(loaded){x.fillStyle=F.c[0];x.beginPath();x.moveTo(cx-5,gy-44);x.lineTo(cx,gy-54);x.lineTo(cx+5,gy-44);x.fill();x.fillStyle=F.c[1];x.beginPath();x.moveTo(cx-1.5,gy-46);x.lineTo(cx,gy-52);x.lineTo(cx+.5,gy-46);x.fill()}
+    x.restore();
   }
+  function burst(i,cx,cy,mix){const F=FC[i],n=150,v=185;
+    sky=Math.max(sky,.2);skyC=F.g;
+    for(let k=0;k<n;k++){const a=Math.random()*6.283,sp=v*(k%3?(.92+Math.random()*.12):(.35+.6*Math.sqrt(Math.random())));parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:mix&&k%2?FC[1-i].c[0]:F.c[k%4===0?1:0],l:1,dl:.4,h:[],w:2,cr:Math.random()<.4})}
+    for(let k=0;k<44;k++){const a=k/44*6.283,sp=v*.42;parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:F.c[2],l:1,dl:.55,h:[],w:1.6})}
+  }
+  function fizzle(i,cx,cy){for(let k=0;k<14;k++)parts.push({x:cx,y:cy,vx:(Math.random()-.5)*26,vy:(Math.random()-.5)*20,c:'#8a7a9a',l:.7,dl:.9,h:[],w:1.4});
+    parts.push({x:cx,y:cy,vx:(Math.random()-.5)*10,vy:-10,c:FC[i].c[2],l:1,dl:.5,h:[],w:1.8,fall:1})}
   return NG.loop(st,W0,H0,{
     size:(w,h)=>lay(w,h),
-    start(R){const hi=H*.4,lo=H*.54,mid=H*.47;R.apex=R.out===1?[mid,mid]:R.out===0?[hi,lo]:[lo,hi];R.burst=false;R.lt=.14;R.bt=.62;R.f=[Math.random()*6,Math.random()*6];rk=[]},
+    start(R){R.ap=H*.43;R.lt=.12;R.bt=.74;R.done=false;R.sw=[Math.random()*6,Math.random()*6]},
     reset(){parts=[]},
     draw(x,{W:w,H:h,now,dt,t,R,back,sel,racing,done}){
       if(w!==W||h!==H)lay(w,h);
       x.drawImage(bgc,0,0,W,H);
-      /* мерцающие звёзды и боке */
       for(const s of stars){const a=.35+.35*Math.sin(now/700+s.p);x.fillStyle=`rgba(255,255,255,${a})`;x.fillRect(s.x,s.y,s.s,s.s)}
       x.save();x.globalCompositeOperation='lighter';
-      for(const o of bok){o.y-=o.v*dt;if(o.y<H*.3)o.y=H*.8;const rg=x.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);rg.addColorStop(0,`rgba(${o.c},.10)`);rg.addColorStop(1,`rgba(${o.c},0)`);x.fillStyle=rg;x.fillRect(o.x-o.r,o.y-o.r,o.r*2,o.r*2)}
+      for(const o of bok){o.y-=o.v*dt;if(o.y<H*.3)o.y=H*.72;const rg=x.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);rg.addColorStop(0,`rgba(${o.c},.10)`);rg.addColorStop(1,`rgba(${o.c},0)`);x.fillStyle=rg;x.fillRect(o.x-o.r,o.y-o.r,o.r*2,o.r*2)}
       x.restore();
-      /* вспышка неба */
       if(sky>0){x.fillStyle=`rgba(${skyC},${sky})`;x.fillRect(0,0,W,H);sky=Math.max(0,sky-dt*.6)}
-      /* редкие далёкие салюты в покое */
-      amb-=dt;if(!R&&amb<=0){amb=1.4+Math.random()*1.4;const i=Math.random()<.5?0:1,cx=W*(.15+Math.random()*.7),cy=H*(.4+Math.random()*.12);
-        for(let k=0;k<26;k++){const a=k/26*6.283;parts.push({x:cx,y:cy,vx:Math.cos(a)*40,vy:Math.sin(a)*40,c:FC[i].c[1],l:.55,dl:.8,h:[],w:1.1})}}
-      const lx=LX(),ground=H*.735;
-      /* пусковые трубки */
-      for(let i=0;i<2;i++){x.fillStyle='#1b1030';x.fillRect(lx[i]-5,ground-16,10,16);x.fillStyle=FC[i].c[0];x.fillRect(lx[i]-5,ground-16,10,2.5);
-        if(!R||t<R.lt){if(Math.random()<.5){parts.push({x:lx[i]+(Math.random()-.5)*3,y:ground-17,vx:(Math.random()-.5)*30,vy:-20-Math.random()*30,c:FC[i].c[1],l:.35,dl:2.5,h:[],w:1})}}}
-      if(R&&back>0){
+      amb-=dt;if(!R&&amb<=0){amb=1.6+Math.random()*1.6;const i=Math.random()<.5?0:1,cx=W*(.15+Math.random()*.7),cy=H*(.42+Math.random()*.1);
+        for(let k=0;k<26;k++){const a=k/26*6.283;parts.push({x:cx,y:cy,vx:Math.cos(a)*36,vy:Math.sin(a)*36,c:FC[i].c[1],l:.5,dl:.8,h:[],w:1.1})}}
+      const lx=LX(),gy=H*.765;
+      const flying=R&&back>0&&t>=R.lt;
+      for(let i=0;i<2;i++){const dim=done&&R.out!==1&&i!==(R.out===0?0:1)?.45:1;x.globalAlpha=dim;launcher(x,lx[i],gy,i,now,!R||!flying?1:.5,!flying);x.globalAlpha=1;
+        /* искры фитиля перед стартом */
+        if(R&&t<R.lt&&Math.random()<.8)parts.push({x:lx[i]+(Math.random()-.5)*4,y:gy-70,vx:(Math.random()-.5)*40,vy:-30-Math.random()*40,c:FC[i].c[1],l:.4,dl:2.4,h:[],w:1})}
+      if(flying){
         const lt=R.lt,bt=R.bt;
-        if(t>=lt&&t<bt){for(let i=0;i<2;i++){const p=NG.ss(lt,bt,t),ap=R.apex[i];
-          /* по пути ракеты меняются лидерством, финальная высота — к моменту раскрытия */
-          const noise=Math.sin((t*2.4+R.f[i])*6.283)*H*.045*(1-NG.ss(.45,bt,t));
-          const y=NG.lerp(ground-16,ap,1-Math.pow(1-p,2.2))+noise,xx=lx[i]+Math.sin(t*20+i)*1.5;
-          x.save();x.globalCompositeOperation='lighter';const rg=x.createRadialGradient(xx,y,0,xx,y,10);rg.addColorStop(0,`rgba(${FC[i].g},.9)`);rg.addColorStop(1,`rgba(${FC[i].g},0)`);x.fillStyle=rg;x.fillRect(xx-10,y-10,20,20);x.restore();
-          x.drawImage(spr(FC[i].c[0]),xx-12,y-12,24,24);x.fillStyle='#fff';x.beginPath();x.arc(xx,y,2.2,0,7);x.fill();
-          for(let k=0;k<2;k++)parts.push({x:xx+(Math.random()-.5)*2,y:y+4,vx:(Math.random()-.5)*14,vy:30+Math.random()*30,c:FC[i].c[k],l:.5,dl:2,h:[],w:1.3})}}
-        if(t>=bt&&!R.burst){R.burst=true;for(let i=0;i<2;i++){const win=R.out===1||i===(R.out===0?0:1);burst(i,lx[i],R.apex[i],win,R.out===1)}}
-        /* после раскрытия у победителя — падающее золото/сакура «ива» */
-        if(R.burst&&t>bt+.08){const ws=R.out===1?[0,1]:[R.out===0?0:1];for(const i of ws)if(Math.random()<(done?.6:1)){parts.push({x:lx[i]+(Math.random()-.5)*W*.4,y:R.apex[i]+(Math.random()-.5)*H*.14,vx:(Math.random()-.5)*8,vy:8+Math.random()*16,c:FC[i].c[Math.random()<.5?0:1],l:1,dl:.5,h:[],w:1.3,tw:1,sk:Math.random()<.25?1:0})}}
+        if(t<bt){for(let i=0;i<2;i++){const p=NG.ss(0,1,(t-lt)/(bt-lt))*.6+((t-lt)/(bt-lt))*.4;
+            const y=NG.lerp(gy-74,R.ap,p),xx=lx[i]+Math.sin(t*9+R.sw[i])*3*p;
+            x.save();x.globalCompositeOperation='lighter';x.drawImage(spr(FC[i].c[0]),xx-14,y-14,28,28);x.restore();
+            x.fillStyle=FC[i].c[1];x.beginPath();x.moveTo(xx-3,y+4);x.lineTo(xx,y-5);x.lineTo(xx+3,y+4);x.fill();
+            for(let k=0;k<3;k++)parts.push({x:xx+(Math.random()-.5)*3,y:y+5,vx:(Math.random()-.5)*16,vy:28+Math.random()*30,c:FC[i].c[k%2],l:.55,dl:1.8,h:[],w:1.3})}}
+        else if(!R.done){R.done=true;for(let i=0;i<2;i++){const win=R.out===1||i===(R.out===0?0:1);if(win)burst(i,lx[i],R.ap,R.out===1);else fizzle(i,lx[i],R.ap)}}
+        if(R.done&&t>bt+.08){const ws=R.out===1?[0,1]:[R.out===0?0:1];for(const i of ws)if(Math.random()<(done?.6:1))parts.push({x:lx[i]+(Math.random()-.5)*W*.4,y:R.ap+(Math.random()-.5)*H*.14,vx:(Math.random()-.5)*8,vy:8+Math.random()*16,c:FC[i].c[Math.random()<.5?0:1],l:1,dl:.5,h:[],w:1.3,tw:1,sk:Math.random()<.25?1:0})}
       }
-      /* частицы со шлейфами */
       x.save();x.globalCompositeOperation='lighter';
       const drag=Math.exp(-dt*1.25);
-      for(const p of parts){p.h.push(p.x,p.y);if(p.h.length>18)p.h.splice(0,2);p.vx*=drag;p.vy=p.vy*drag+34*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*p.dl;
+      for(const p of parts){p.h.push(p.x,p.y);if(p.h.length>18)p.h.splice(0,2);p.vx*=drag;p.vy=p.vy*drag+(p.fall?90:34)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*p.dl;
         if(p.l<=0)continue;const a=Math.min(1,p.l*1.5)*(p.tw?(.45+.55*Math.abs(Math.sin(now/60+p.x))):1);
         x.strokeStyle=p.c;x.lineWidth=p.w;x.lineCap='round';
         for(let k=2;k<p.h.length;k+=2){x.globalAlpha=a*(k/p.h.length)*.85;x.beginPath();x.moveTo(p.h[k-2],p.h[k-1]);x.lineTo(p.h[k],p.h[k+1]);x.stroke()}
@@ -13457,7 +13471,7 @@ function fwScene(st,W0,H0){
         if(p.sk){x.fillStyle='#fff';star4(x,p.x,p.y,p.w*3.2*a)}
         if(p.cr&&p.l<.5&&Math.random()<.12){p.cr=false;for(let k=0;k<6;k++)parts.push({x:p.x,y:p.y,vx:(Math.random()-.5)*70,vy:(Math.random()-.5)*70,c:'#fff7d6',l:.4,dl:2.2,h:[],w:1.1,sk:1})}}
       x.restore();x.globalAlpha=1;parts=parts.filter(p=>p.l>0);if(parts.length>1600)parts.splice(0,parts.length-1600);
-      if(!R&&sel>=0){const cx=sel===1?W/2:lx[sel/2|0];NG.pick(x,cx,ground-52)}
+      if(!R&&sel>=0){const cx=sel===1?W/2:lx[sel/2|0];NG.pick(x,cx,gy-118)}
     }
   });
 }
@@ -13478,7 +13492,7 @@ function qgxMount(root,gid){
     const gs=$('#game'),opts=root.querySelector('.qf-opts');host.insertAdjacentHTML('afterend','<i class="qgx-host qgx-ph"></i>');host.remove();host.className='qgx-bg';gs.classList.add('qgx-full');gs.prepend(host);
     const W=gs.offsetWidth||390,H=Math.round(Math.max(360,raceH()));
     host.style.height=H+'px';st.classList.add('full');st.style.width='100%';st.style.height='100%';st.dataset.w=W;st.dataset.h=H;
-    st.insertAdjacentHTML('afterend','<div class="ov"></div>');
+    st.insertAdjacentHTML('afterend',`<div class="ov ov-${gid}"></div>`);
     if(FS[gid])sc2=FS[gid](st,W,H);
     else if(window.__raceMount)window.__raceMount(st);else(window.__raceQ=window.__raceQ||[]).push(st);
   }else{
