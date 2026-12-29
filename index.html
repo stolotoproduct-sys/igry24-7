@@ -3740,11 +3740,11 @@ div.pp-row{cursor:default}
 .p2-leg{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px;font-size:12px;line-height:16px;color:#ffffff99}.p2-leg span{display:flex;align-items:center;gap:6px}
 .p2-leg i{width:12px;height:12px;border-radius:50%}.p2-leg i.hit{background:#d9a441}.p2-leg i.mine{background:#ffffff59}.p2-leg i.drawn{box-shadow:inset 0 0 0 1.5px #d9a441}
 /* Покер: единый стол 412 px по макету 3762:86860 — карты тиража, билеты игрока и фишки на одном сукне; размер не меняется */
-#game[data-g="pk2"] .p2-table.one{height:436px;gap:0;padding:14px 0 24px;box-sizing:border-box}
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one{height:436px;gap:0;padding:14px 0 24px;box-sizing:border-box}
 .p2-table.one>*{flex:none}
-#game[data-g="pk2"] .p2-table.one .p2-board{margin-top:8px}
-#game[data-g="pk2"] .p2-table.one .p2-board .p2c{width:54px;height:84px;border-radius:7px}
-#game[data-g="pk2"] .p2-table.one .p2-dn{margin:5px 0 0;height:12px}
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-board{margin-top:8px}
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-board .p2c{width:54px;height:84px;border-radius:7px}
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-dn{margin:5px 0 0;height:12px}
 .p2-mid{flex:1!important;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center}
 .p2-on{margin-left:8px;padding:0 6px;border-radius:7px;background:#e5342b;color:#fff;font-style:normal;text-transform:none;letter-spacing:0}
 .p2-line{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px}
@@ -3755,13 +3755,13 @@ div.pp-row{cursor:default}
 .p2-table.one .p2-stack span{height:18px;line-height:18px;font-size:11px;padding:0 6px;bottom:-6px}
 .p2-pick{width:100%;display:flex;flex-direction:column;align-items:center}.p2-pick .rp-felt{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:16px;font-weight:600;color:#ffffff8c}
 /* трансляция: тот же размер стола и то же место карт тиража */
-#game[data-g="pk2"] .p2-table.live{height:436px;padding:14px 0 16px;gap:10px;box-sizing:border-box}
-#game[data-g="pk2"] .p2-table.live .p2-board{margin-top:-2px}#game[data-g="pk2"] .p2-table.live .p2-board .p2c{width:54px;height:84px;border-radius:7px}
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-table.live{height:436px;padding:14px 0 16px;gap:10px;box-sizing:border-box}
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-table.live .p2-board{margin-top:-2px}#game:is([data-g="pk2"],[data-g="fish"]) .p2-table.live .p2-board .p2c{width:54px;height:84px;border-radius:7px}
 .p2-table.live .p2-dn{height:12px}.p2-table.live>.p2-msg{margin:auto}
 .p2-table.live .p2-tixh{min-height:28px;margin:0}.p2-table.live .p2-hint{padding:0 12px;letter-spacing:-.1px;font-weight:500;min-height:32px;text-wrap:balance}
-html:not(.desk) #game.p2-game[data-g="pk2"] .is-live>.p2-legal.pk-legal{margin-top:120px!important}   /* юр. текст ниже кнопки, а не из-под неё */
-#game[data-g="pk2"] .p2-foot>button{height:48px}
-#game[data-g="pk2"] #p2ResHost{z-index:60}   /* шторка результата поверх нижнего меню */
+html:not(.desk) #game.p2-game:is([data-g="pk2"],[data-g="fish"]) .is-live>.p2-legal.pk-legal{margin-top:120px!important}   /* юр. текст ниже кнопки, а не из-под неё */
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-foot>button{height:48px}
+#game:is([data-g="pk2"],[data-g="fish"]) #p2ResHost{z-index:60}   /* шторка результата поверх нижнего меню */
 /* переходы: выбор билетов ↔ трансляция */
 .p2-pick,.p2-inl>.p2-foot,.p2-inl>:is(.p2-table,.p2-top)~*,.p2-table.one .p2-mid,.p2-table.live>:not(.p2-board,.p2-cap2,.rp-felt),.p2-foot>button{transition:opacity .3s ease,transform .45s cubic-bezier(.4,0,.2,1)}
 .p2-inl.p2-bye{pointer-events:none}
@@ -3771,16 +3771,55 @@ html:not(.desk) #game.p2-game[data-g="pk2"] .is-live>.p2-legal.pk-legal{margin-t
 .p2-inl.p2-arr .p2-pick,.p2-inl.p2-arr>.p2-table~:not(.p2-legal),.p2-inl.p2-arr .p2-mid,.p2-foot.p2-arr>button{animation:p2soft .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes p2soft{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){.p2-inl.p2-arr *,.p2-mid.p2-in,.p2-foot.p2-arr>button{animation:none!important}}
-html #game.p2-game[data-g="pk2"] .p2-table.one .p2-qsub{margin:8px 0 0!important;font-size:13px;line-height:16px;color:#fffc}.p2-table.one .p2-qsub b{color:#ffe08a}
-html #game.p2-game[data-g="pk2"] .p2-table.one .p2-qty{width:100%;max-width:400px;margin:10px 0 0!important;padding:0 28px;box-sizing:border-box}
-html #game.p2-game[data-g="pk2"] .p2-table.one .p2-step{width:100%;max-width:400px;margin:14px 0 0!important;padding:0 24px;box-sizing:border-box}
+html #game.p2-game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-qsub{margin:8px 0 0!important;font-size:13px;line-height:16px;color:#fffc}.p2-table.one .p2-qsub b{color:#ffe08a}
+html #game.p2-game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-qty{width:100%;max-width:400px;margin:10px 0 0!important;padding:0 28px;box-sizing:border-box}
+html #game.p2-game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-step{width:100%;max-width:400px;margin:14px 0 0!important;padding:0 24px;box-sizing:border-box}
 /* низкие экраны (iPhone SE): стол компактнее, чтобы «Оплатить» не уходила под меню */
-@media (max-height:700px){html:not(.desk) #game[data-g="pk2"] .p2-table.one{height:384px;padding:8px 0 18px}html:not(.desk) #game[data-g="pk2"] .p2-table.live{height:384px;padding:8px 0 8px;gap:6px}
-html:not(.desk) #game[data-g="pk2"] .p2-table.one .p2-board{margin-top:4px}html:not(.desk) #game[data-g="pk2"] .p2-table.live .p2-board{margin-top:-2px}
-html:not(.desk) #game[data-g="pk2"] .p2-table:is(.one,.live) .p2-board .p2c{width:42px;height:62px;border-radius:5px}html:not(.desk) #game[data-g="pk2"] .p2-table:is(.one,.live) .p2-board .rk{font-size:15px;line-height:17px}html:not(.desk) #game[data-g="pk2"] .p2-table:is(.one,.live) .p2-board .fc-wrap .st{inset:15px 0 0;font-size:26px;line-height:26px}
-html:not(.desk) #game.p2-game[data-g="pk2"] .p2-table.one :is(.p2-qsub,.p2-qty){margin-top:4px!important}html:not(.desk) #game.p2-game[data-g="pk2"] .p2-table.one .p2-step{margin-top:9px!important}html:not(.desk) #game.p2-game[data-g="pk2"] .p2-table.one .p2-qty button.on{transform:translateY(-1px) scale(1.04);animation:none}}
-#game[data-g="pk2"] .p2-pay{height:48px;justify-content:center;gap:0}
-#game[data-g="pk2"] .p2-pay>span+b{font-size:16px}#game[data-g="pk2"] .p2-pay>span+b::before{content:'•';margin:0 8px}
+@media (max-height:700px){html:not(.desk) #game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one{height:384px;padding:8px 0 18px}html:not(.desk) #game:is([data-g="pk2"],[data-g="fish"]) .p2-table.live{height:384px;padding:8px 0 8px;gap:6px}
+html:not(.desk) #game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-board{margin-top:4px}html:not(.desk) #game:is([data-g="pk2"],[data-g="fish"]) .p2-table.live .p2-board{margin-top:-2px}
+html:not(.desk) #game:is([data-g="pk2"],[data-g="fish"]) .p2-table:is(.one,.live) .p2-board .p2c{width:42px;height:62px;border-radius:5px}html:not(.desk) #game:is([data-g="pk2"],[data-g="fish"]) .p2-table:is(.one,.live) .p2-board .rk{font-size:15px;line-height:17px}html:not(.desk) #game:is([data-g="pk2"],[data-g="fish"]) .p2-table:is(.one,.live) .p2-board .fc-wrap .st{inset:15px 0 0;font-size:26px;line-height:26px}
+html:not(.desk) #game.p2-game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one :is(.p2-qsub,.p2-qty){margin-top:4px!important}html:not(.desk) #game.p2-game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-step{margin-top:9px!important}html:not(.desk) #game.p2-game:is([data-g="pk2"],[data-g="fish"]) .p2-table.one .p2-qty button.on{transform:translateY(-1px) scale(1.04);animation:none}}
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-pay{height:48px;justify-content:center;gap:0}
+#game:is([data-g="pk2"],[data-g="fish"]) .p2-pay>span+b{font-size:16px}#game:is([data-g="pk2"],[data-g="fish"]) .p2-pay>span+b::before{content:'•';margin:0 8px}
+/* Рыбалка: пруд вместо сукна, рыба с числами на чешуйках */
+.fs-defs{position:absolute;width:0;height:0}
+#game .p2-table.fs{border-color:#0c3350;overflow:hidden;background:linear-gradient(180deg,#2a9fce,#11608f 38%,#0a3a5e 72%,#072a47);box-shadow:0 0 0 2px #e0b45a,0 0 0 3px #00000080,0 12px 30px #000c,inset 0 0 40px #0006}
+#game .p2-table.fs::before{inset:0;border:0;border-radius:22px;background:linear-gradient(100deg,transparent 12%,#ffffff14 14% 22%,transparent 26% 44%,#ffffff10 46% 58%,transparent 62% 78%,#ffffff0d 80% 88%,transparent 90%);-webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
+.p2-table.fs>.fs-w{position:absolute;left:0;right:0;top:0;height:6px;background:radial-gradient(circle at 10px -3px,#ffffff66 9px,transparent 10px) 0 0/20px 8px repeat-x}
+.p2-table.fs>.fs-bb{position:absolute;bottom:-10px;z-index:0;width:var(--s);height:var(--s);border-radius:50%;border:1px solid #ffffff66;opacity:0;animation:fsBub 7s linear var(--d) infinite}
+@keyframes fsBub{10%{opacity:.7}90%{opacity:.4}100%{transform:translate(8px,-420px);opacity:0}}
+.p2-table.fs>.fs-weed{position:absolute;left:0;right:0;bottom:0;z-index:0;width:100%;height:90px;fill:#0f6b5a;opacity:.45}
+.p2-table.fs .p2-cap2{color:#ffffffb3}.p2-table.fs .p2-qsub{color:#fff}.p2-table.fs .p2-step>div{background:#06253d}
+.fs-f{display:block;overflow:visible}.fs-f .bo,.fs-f .fn,.fs-f .tl{fill:url(#fsGa);stroke:#0b2c4a;stroke-width:2;stroke-linejoin:round}
+.fs-f.b :is(.bo,.fn,.tl){fill:url(#fsGb)}.fs-f.c :is(.bo,.fn,.tl){fill:url(#fsGc)}.fs-f.dr :is(.bo,.fn,.tl){fill:url(#fsGd);stroke:#5a1a08}.fs-f.g :is(.bo,.fn,.tl){fill:url(#fsGg);stroke:#7a4a00}
+.fs-f.gh :is(.bo,.fn,.tl){fill:#0a3454;stroke:#ffffff40;stroke-dasharray:4 4}.fs-f.gh :is(.ey,.pu,.mo,.gl,.hl){opacity:.15}
+.fs-f .hl{fill:#ffffff4d}.fs-f .gl{fill:none;stroke:#00000040;stroke-width:2;stroke-linecap:round}.fs-f .ey{fill:#fff}.fs-f .pu{fill:#10202c}.fs-f .mo{fill:none;stroke:#00000080;stroke-width:2.5;stroke-linecap:round}
+.fs-s circle,.fs-s path{fill:#ffffffeb;stroke:#0000001f;stroke-width:1}.fs-s text{font:700 13px "ALS Sirius Pro",sans-serif;text-anchor:middle;fill:#12304a}
+.fs-s.e circle,.fs-s.e path{fill:#00000038;stroke:#ffffff59;stroke-dasharray:3 3}
+.fs-s.hit circle,.fs-s.hit path{fill:#ffd23d;stroke:#fff;stroke-width:2}.fs-s.hit text{fill:#3a2400;font-weight:800}
+.fs-f.g .fs-s:not(.hit){opacity:.62}
+.fs-s.pop{animation:fsPop .45s cubic-bezier(.3,1.7,.5,1)}@keyframes fsPop{0%{transform:scale(.4)}60%{transform:scale(1.3)}}
+.p2-table.fs>.fs-f.dr{flex:none;width:236px;height:127px;margin:0}
+.p2-table.fs.one>.fs-f.dr{width:218px;height:118px;margin-top:4px}
+.fs-f.swim{animation:fsSwim .95s cubic-bezier(.2,.8,.3,1) both}@keyframes fsSwim{from{transform:translateX(-120%) rotate(-6deg)}70%{transform:translateX(3%) rotate(2deg)}}
+.fs-tix{display:flex;gap:10px;width:100%;box-sizing:border-box;overflow-x:auto;padding:4px 16px;scrollbar-width:none;overscroll-behavior-x:contain}.fs-tix::-webkit-scrollbar{display:none}
+.fs-tix.few{justify-content:center}.fs-tix.two{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:start;gap:8px 10px}
+.fs-t{position:relative;flex:none;width:142px}.fs-t .fs-f{width:142px;height:77px}
+.fs-t em{position:absolute;left:50%;top:-4px;z-index:2;transform:translateX(-50%);height:20px;padding:0 9px;border-radius:10px;background:linear-gradient(180deg,#ffe7a3,#d9a441);color:#2a1a00;font:800 12px/20px "ALS Sirius Pro",sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0006}
+.fs-t.win .fs-f{filter:drop-shadow(0 0 8px #ffd23d88)}.fs-t.no{opacity:.5;filter:saturate(.5)}
+.fs-t.cast{animation:fsCast .7s cubic-bezier(.2,.9,.3,1.1) calc(var(--k)*90ms) both}@keyframes fsCast{from{opacity:0;transform:translateY(70px) rotate(-24deg)}50%{opacity:1}}
+.fs-own{margin:0;font-size:12px;line-height:16px;color:#ffffffcc;text-align:center}.p2-table.fs .p2-rt small{white-space:normal}
+#game .p2-table.live.fs .p2-tixh{min-height:24px;font-size:13px;color:#fff}.p2-table.live.fs .p2-tixh b{font-size:17px;color:#ffe08a}.p2-table.live.fs .p2-tixh b.no{color:#fff}.p2-table.live.fs .p2-tixh .r{color:#ffffffb3}
+.p2-table.live.fs .fs-tix{margin:auto 0}
+.is-live.p2-bye .fs-f{opacity:0;transition:opacity .28s ease}
+.fs-logo{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 30%,#2fb0e0,#0a3a5e);box-shadow:inset 0 0 0 2px #e0b45a}.fs-logo .fs-f{width:84%;height:auto}
+.fs-cmp{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}.fs-cmp small{font-size:12px;line-height:16px;color:#ffffff99}.fs-cmp .fs-f{width:210px;height:113px}
+.fs-info ol{margin:0 0 12px;padding:0;list-style:none;counter-reset:f}.fs-info li{counter-increment:f;position:relative;margin-bottom:8px;padding-left:28px;font-size:13px;line-height:18px;color:#ffffffb3}.fs-info li b{color:#fff}.fs-info li::before{content:counter(f);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#2aa7d8;color:#fff;font-weight:800;font-size:12px;line-height:20px;text-align:center}
+.fs-info .fs-cmp{margin-bottom:16px;padding:12px 0;border-radius:16px;background:linear-gradient(180deg,#176a9a,#0a3a5e)}.fs-info .fs-cmp small{color:#fff}
+.fs-pt>div{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #ffffff14;font-size:13px;line-height:18px}.fs-pt span:nth-child(2){flex:1;color:#ffffffcc}.fs-pt b{font-weight:800;white-space:nowrap}.fs-pt b.sp{color:#ffe08a}
+.fs-pt .dots{display:flex;gap:2px;flex:none}.fs-pt .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff24}.fs-pt .dots i.on{background:#ffd23d}.fs-pt .dots i.t{margin-left:3px;border-radius:2px;transform:rotate(45deg) scale(.85)}
+@media (max-height:700px){html:not(.desk) #game .p2-table.fs.one>.fs-f.dr{width:178px;height:96px}html:not(.desk) #game .p2-table.fs.live>.fs-f.dr{width:192px;height:104px}html:not(.desk) .p2-table.one .fs-t,html:not(.desk) .p2-table.one .fs-t .fs-f{width:122px}html:not(.desk) .p2-table.one .fs-t .fs-f{height:66px}html:not(.desk) .fs-cmp .fs-f{width:160px;height:86px}}
+@media (prefers-reduced-motion:reduce){.fs-bb,.fs-f.swim,.fs-t.cast,.fs-s.pop{animation:none!important}}
 /* Покер: карточка архива, шторка тиража, билет и чек — по макетам K44, K20, K43 */
 .p2-ar3{display:flex;justify-content:space-between;gap:12px}.p2-ar3>span{display:flex;flex-direction:column;gap:2px;min-width:0}.p2-ar3 .r{align-items:flex-end;text-align:right}
 .p2-ar3 .n{display:flex;align-items:baseline;gap:8px}.p2-ar3 .n b{font-size:16px;line-height:20px;font-weight:700}.p2-ar3 .n small{font-size:14px;line-height:16px;color:#ffffff99}
@@ -5093,13 +5132,13 @@ html.desk .hlp-x{display:block}
 .p2-table.live{height:388px}
 .p2-table.live .p2-tix .p2-pair{scroll-snap-align:none}
 /* Покер на десктопе: две колонки — слева разделы, справа игра */
-html.desk #scr #game[data-g="pk2"]{--pw:min(1160px,calc(100% - 144px))}
-html.desk #scr #game[data-g="pk2"]>#p2Nav{display:none!important}
+html.desk #scr #game:is([data-g="pk2"],[data-g="fish"]){--pw:min(1160px,calc(100% - 144px))}
+html.desk #scr #game:is([data-g="pk2"],[data-g="fish"])>#p2Nav{display:none!important}
 .p2-dk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start;padding:8px 16px 32px}
 .p2-dk .p2-main>.p2,.p2-dk .p2-main>.p2-foot{max-width:640px;margin-left:auto;margin-right:auto}
 .p2-dkback{display:none}
-html.desk #game[data-g="pk2"] .p2-res{align-items:center;justify-content:center}
-html.desk #game[data-g="pk2"] .p2-sheet{width:440px;max-width:calc(100% - 48px);border-radius:24px;padding:24px 24px 28px;animation:p2modal .28s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+html.desk #game:is([data-g="pk2"],[data-g="fish"]) .p2-res{align-items:center;justify-content:center}
+html.desk #game:is([data-g="pk2"],[data-g="fish"]) .p2-sheet{width:440px;max-width:calc(100% - 48px);border-radius:24px;padding:24px 24px 28px;animation:p2modal .28s cubic-bezier(.2,.8,.2,1);overflow:hidden}
 @keyframes p2modal{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 html.desk #game .p2-dk .p2-main>.p2{gap:24px!important}
 html.desk .p2-dk .p2-main .p2-qsub{margin:0!important}
@@ -5109,8 +5148,8 @@ html.desk .p2-dk{column-gap:24px}
 html.desk .p2-dk .p2-dkback{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff1f;background:#ffffff0d;color:#fff;cursor:pointer}
 html.desk .p2-dk .p2-dkback:hover{background:#ffffff1f}
 html.desk .p2-dk .p2-dkback svg{width:20px;height:20px}
-html.desk #game[data-g="pk2"]>.p2-hdr{display:none!important}
-html.desk #game[data-g="pk2"] .p2-dk{padding-top:24px}
+html.desk #game:is([data-g="pk2"],[data-g="fish"])>.p2-hdr{display:none!important}
+html.desk #game:is([data-g="pk2"],[data-g="fish"]) .p2-dk{padding-top:24px}
 .p2-sbody .p2-info h3{font-size:15px;line-height:20px}
 .p2-sbody .p2-pg h2{font-size:18px;line-height:24px;margin-top:0}
 .p2-sbody .p2-info p{font-size:13px;line-height:18px}
@@ -5717,7 +5756,7 @@ function nextAt(id,from){
 const qLeft=id=>Math.max(0,(QD[id]?QD[id].next:nextAt(id,Date.now()))-Date.now());
 const mmss=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 /* в MVP 1 из классических игр только «Покер 2.0» */
-const secIds=s=>s.id==='classic'&&PCFG.mvp==='1'?s.ids.filter(i=>i==='pk2'):s.ids;
+const secIds=s=>s.id==='classic'&&PCFG.mvp==='1'?s.ids.filter(i=>i==='pk2'||i==='fish'):s.ids;
 const qFixed=()=>SECTIONS.find(x=>x.id==='quick').ids.slice();
 const qSorted=()=>PCFG.sort?QUICK_IDS.slice().sort((a,b)=>qLeft(a)-qLeft(b)):qFixed();
 function qApply(id,tk,out){
@@ -10576,7 +10615,7 @@ function receipt(ref){const [no,i]=ref.split(':').map(Number),d=H().find(x=>x.no
   <p class="cut"><b>Игровая комбинация:</b><br>Поле 1: ${t.nums.join(' ')}<br>Поле 2: ${t.bn}</p>
   <p>Цена: ${fmt(C.price)},00 руб.<br>Терминал: www.stoloto.ru<br>Горячая линия: 8 900 555-00-55<br>Проверить билет: www.stoloto.ru/check-ticket</p><small>Демо-чек прототипа, недействителен</small></div></div>`;
  requestAnimationFrame(()=>host.firstElementChild&&host.firstElementChild.classList.add('show'))}
-function tkHTML(d,t,i,anchor,inSh){const w=d.wins[i];if(C.lot&&!inSh)return `<div class="p2-tk2 k43" role="button" tabindex="0" data-p2-rcp="${d.no}:${i}"${anchor?` id="p2dg${d.no}"`:''}><div class="p2-tk2-l"><b>№ ${String(t.ser).padStart(6,'0')} <span>${hm(AT(d))}</span></b><small>${C.lot} · ${t.cat?C.name(t.cat):'без комбинации'}</small><span class="p2-chip ${w?'win':''}">${w?'Выигрыш '+fmt(w)+' ₽':'Без выигрыша'}</span><span class="p2-tk2-more">Посмотреть чек<i aria-hidden="true">›</i></span></div>${field(d,t)}</div>`;return `<div class="p2-tk2${inSh?' sh':''}"${inSh?'':` role="button" tabindex="0" data-p2-draw="${d.no}"`}${anchor?` id="p2dg${d.no}"`:''}><div class="p2-tk2-l"><b>№${String(t.ser).padStart(6,'0')} <span class="p2-tk2-dot">•</span> ${hm(AT(d))}</b><small>в игре: ${t.cat?C.name(t.cat):(C.none||'без комбинации')}</small><span class="p2-chip ${w?'win':''}">${w?'Выигрыш '+fmt(w)+' ₽':'Без выигрыша'}</span>${inSh?'':'<span class="p2-tk2-more">Подробнее<i aria-hidden="true">›</i></span>'}</div>${field(d,t)}</div>`}
+function tkHTML(d,t,i,anchor,inSh){const w=d.wins[i];if(C.lot&&!inSh)return `<div class="p2-tk2 k43" role="button" tabindex="0" data-p2-rcp="${d.no}:${i}"${anchor?` id="p2dg${d.no}"`:''}><div class="p2-tk2-l"><b>№ ${String(t.ser).padStart(6,'0')} <span>${hm(AT(d))}</span></b><small>${C.lot} · ${t.cat?C.name(t.cat):(C.none||'без комбинации')}</small><span class="p2-chip ${w?'win':''}">${w?'Выигрыш '+fmt(w)+' ₽':'Без выигрыша'}</span><span class="p2-tk2-more">Посмотреть чек<i aria-hidden="true">›</i></span></div>${field(d,t)}</div>`;return `<div class="p2-tk2${inSh?' sh':''}"${inSh?'':` role="button" tabindex="0" data-p2-draw="${d.no}"`}${anchor?` id="p2dg${d.no}"`:''}><div class="p2-tk2-l"><b>№${String(t.ser).padStart(6,'0')} <span class="p2-tk2-dot">•</span> ${hm(AT(d))}</b><small>в игре: ${t.cat?C.name(t.cat):(C.none||'без комбинации')}</small><span class="p2-chip ${w?'win':''}">${w?'Выигрыш '+fmt(w)+' ₽':'Без выигрыша'}</span>${inSh?'':'<span class="p2-tk2-more">Подробнее<i aria-hidden="true">›</i></span>'}</div>${field(d,t)}</div>`}
 /* таблица итогов: угадано → в игре → выигрыш, число выигрышных комбинаций */
 const CATROWS=C.catRows||[[8,'8 + 1'],[7,'8'],[6,'7 + 1'],[5,'7'],[4,'6 + 1'],[3,'6'],[2,'5 + 1'],[1,'5']];
 function drawSheet(no){const d=H().find(x=>x.no===+no);if(!d)return;let host=$('#p2Dsh');if(!host){host=document.createElement('div');host.id='p2Dsh';$('#game').appendChild(host)}
@@ -10957,7 +10996,173 @@ document.addEventListener('click',e=>{if(!root||!e.target.closest('#gBody,#p2Res
 });
 
 window.PK2=P;
+/* общее для «Рыбалки»: та же лотерея, шапка и юр. текст */
+window.PK2K={RP_IMG,LOTS,KBP,ODDS,hdrMount,legal:(pkLegal().match(/<p>«Рапидо[\s\S]*?<\/p>/)||[''])[0]};
 })();
+
+/* ================= Рыбалка (второй вариант показа тиража «Рапидо», рядом с Покером) =================
+   Билет = заброс: у рыбы 8 чешуек (числа 8 из 20) и хвост (число 1 из 4). Рыба тиража одна на всех.
+   Чешуйки рыбы тиража открываются по одной, совпавшие числа на рыбах игрока загораются.
+   Больше совпало — дороже рыба: от 5 чешуек или 4 + хвост. Числа билета известны сразу после оплаты. */
+(function(){
+const ID='fish',PRICE=350,DRAW_MS=40000,QTY=[5,10,15,25,50],MAXQ=50,K=window.PK2K;
+const PZ=K.LOTS.pro[1],KBP=K.KBP;
+const catOf=(k,b)=>+(Object.keys(KBP).find(c=>KBP[c][0]===k&&KBP[c][1]===(b?1:0))||0);
+const prizeOf=(c,sp)=>c>=9?sp:(PZ[c]||0);
+const sc=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'чешуйка':a>=2&&a<=4&&(b<12||b>14)?'чешуйки':'чешуек')};
+const matchTxt=(k,b)=>k||b?(k?sc(k):'')+(k&&b?' + хвост':b?'хвост':''):'нет совпадений';
+const NAME=c=>c?matchTxt(...KBP[c]):'Без улова';
+const rndi=n=>Math.floor(Math.random()*n),shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rndi(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const R20=()=>Array.from({length:20},(_,i)=>i+1),asc=(a,b)=>a-b;
+const pick8=()=>shuf(R20()).slice(0,8).sort(asc);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU'),no5=n=>String(n).padStart(5,'0');
+const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'билет':a>=2&&a<=4&&(b<12||b>14)?'билета':'билетов'};
+const fishW=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'рыба':a>=2&&a<=4&&(b<12||b>14)?'рыбы':'рыб'};
+const money=v=>typeof bpResultMoney==='function'?bpResultMoney(v,ID):fmt(v)+' ₽';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- тираж: настоящие числа, выигрыш считается по совпадениям. «Удача для демонстрации» только подбирает числа тиража ---------- */
+const score=(t,D)=>{const k=t.nums.filter(n=>D.nums.includes(n)).length,b=t.bn===D.bonus;return {k,b,cat:catOf(k,b)}};
+function rollDraw(tk){const luck=(typeof PCFG!=='undefined'&&PCFG.luck)||'real',one=()=>({nums:pick8(),bonus:1+rndi(4)});
+ if(!tk.length||luck==='real')return one();
+ if(luck==='lose'){let best=null;for(let i=0;i<500;i++){const D=one(),s=tk.reduce((a,t)=>a+score(t,D).cat,0);if(!best||s<best.s)best={D,s};if(!s)break}return best.D}
+ const t=tk[rndi(tk.length)];let r=Math.random(),c=1;for(const [x,p] of K.ODDS.win){if((r-=p)<0){c=x;break}}
+ const [k,b]=KBP[c],mine=shuf(t.nums.slice()).slice(0,k),rest=shuf(R20().filter(n=>!t.nums.includes(n))).slice(0,8-k);
+ return {nums:[...mine,...rest].sort(asc),bonus:b?t.bn:1+(t.bn+rndi(3))%4}}
+
+/* ---------- состояние ---------- */
+const P={no:9876,next:Date.now()+DRAW_MS,phase:'buy',qty:0,bought:0,cast:[],rounds:[],sp:12500000,draw:null,view:'buy',trans:false,resOpen:false,tab:'game',hist:[]};
+let root=null,ser=4200;
+const mounted=()=>root&&root.isConnected&&$('#game').dataset.g===ID;
+const FI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.6 12C10 7.4 13.4 6 16 6c3.2 0 5.6 2.7 7 6-1.4 3.3-3.8 6-7 6-2.6 0-6-1.4-8.4-6ZM1 6.500C4 7.5 6.2 9.6 7 12c-.8 2.4-3 4.5-6 5.5.9-3.5.9-7.5 0-11Z"/><circle cx="18" cy="10.6" r="1.3" fill="#7b3fd0"/></svg>';
+const RT=RapidoTabs({P,ID,root:()=>root,hist:()=>P.hist,mounted:()=>mounted(),render:()=>render(),step:DRAW_MS,gameIcon:FI,none:'без улова',
+ name:NAME,rowName:NAME,prize:prizeOf,kb:KBP,spCat:9,catRows:[[9,'8 + 1'],[8,'8'],[7,'7 + 1'],[6,'7'],[5,'6 + 1'],[4,'6'],[3,'5 + 1'],[2,'5'],[1,'4 + 1']],
+ catBase:{9:0,8:0,7:0,6:1,5:4,4:13,3:29,2:88,1:82},rollCat:()=>{let r=Math.random();for(const [c,p] of K.ODDS.real)if((r-=p)<0)return c;return 0},back:'',rules:()=>infoHTML(),
+ price:PRICE,timer:()=>timer(),fmt,plural,visual:'рыбалка',plainArchive:true,lot:'Рапидо Про',get lotImg(){return K.RP_IMG},
+ onTab:t=>{if(t==='game'&&P.view==='live'&&P.draw&&P.draw.paid&&!P.draw.mine)P.view='buy'}});
+const {navHTML,navSync,pageHTML,numify,drawAt,realMode,Q15,hm}=RT;
+if(realMode())P.next=drawAt(P.no);
+const timer=()=>{const s=Math.max(0,Math.ceil((P.next-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const barW=()=>Math.max(0,Math.min(100,(P.next-Date.now())/(realMode()?Q15:DRAW_MS)*100));
+
+/* ---------- рыба: 8 чешуек с числами и хвост ---------- */
+const SX=[66,91,116,141],SY=[37,63];
+function fish(o){const D=o.draw,hit=n=>o.hits&&D&&D.nums.includes(n)&&(!o.shown||o.shown.includes(n)),bh=o.hits&&D&&o.bn===D.bonus&&(!o.shown||o.shownB);
+ const s=(i,n,h)=>{const x=SX[i%4],y=SY[i>>2];return `<g class="fs-s${n?'':' e'}${h?' hit':''}" ${n?`data-n="${n}"`:''} data-i="${i}" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+4.8}">${n||''}</text></g>`};
+ return `<svg class="fs-f ${o.cls||''}" viewBox="0 -8 200 108" role="img" aria-label="${o.label||'Рыба'}"><g class="bd"><path class="fn" d="M86 14C94-6 126-8 142 12Z"/><path class="tl" d="M46 50C32 36 16 20 3 14 10 34 10 66 3 86 16 80 32 64 46 50Z"/><path class="bo" d="M33 50C50 16 90 6 124 8c36 2 60 22 70 42-10 22-34 42-70 42C90 94 50 84 33 50Z"/><path class="hl" d="M58 32C80 14 124 10 156 22 124 18 86 22 58 32Z"/><path class="gl" d="M157 22c8 16 8 40 0 56"/><circle class="ey" cx="173" cy="42" r="7"/><circle class="pu" cx="175" cy="42" r="3.6"/><path class="mo" d="M190 57c-5 4-10 5-15 3"/></g>
+  ${Array.from({length:8},(_,i)=>{const n=o.nums?o.nums[i]:0;return s(i,n,n&&hit(n))}).join('')}<g class="fs-s b${o.bn?'':' e'}${bh?' hit':''}" ${o.bn?`data-b="${o.bn}"`:''} style="transform-origin:21px 50px"><path d="M21 37 34 50 21 63 8 50Z"/><text x="21" y="54.8">${o.bn||''}</text></g></svg>`}
+/* числа рыбы тиража ложатся на чешуйки по возрастанию, открываются вразнобой */
+const drawFish=(d,cls='')=>fish(d?{nums:d.nums.map(n=>d.shownN.includes(n)?n:0),bn:d.shownB?d.bonus:0,cls:'dr '+cls,label:'Рыба тиража'}:{cls:'dr gh',label:'Рыба тиража: числа появятся в тираже'});
+const DEFS=`<svg class="fs-defs" aria-hidden="true"><defs>${[['a','#5cc8f0','#1c6fb8'],['b','#58d6b4','#16827c'],['c','#94a8f8','#4354bd'],['d','#ffb070','#e2512f'],['g','#fff0a8','#e39a18']].map(([k,x,y])=>`<linearGradient id="fsG${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${x}"/><stop offset="1" stop-color="${y}"/></linearGradient>`).join('')}</defs></svg>`;
+const water='<i class="fs-w"></i>'+[12,31,52,70,88].map((x,i)=>`<i class="fs-bb" style="left:${x}%;--d:${i*1.3}s;--s:${4+i%3*2}px"></i>`).join('')+'<svg class="fs-weed" viewBox="0 0 332 90" preserveAspectRatio="none" aria-hidden="true"><path d="M8 90C2 60 22 50 12 20 30 46 18 64 24 90ZM30 90c0-20 12-26 8-44 14 16 4 30 6 44ZM300 90c-8-24 10-34 2-64 18 26 8 46 14 64ZM322 90c-4-16 6-22 2-38 10 14 8 26 8 38Z"/></svg>';
+
+function topHTML(){const live=P.view==='live';
+ return `<div class="p2-top"><button type="button" class="p2-dkback" data-p2-dkback aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><span class="p2-logo fs-logo" role="img" aria-label="Рыбалка">${fish({cls:'g'}).replace(/<g class="fs-s[\s\S]*?<\/g>/g,'')}</span><div class="p2-sp"><div class="l"><small>Суперприз</small><b>${live?'уточняется':fmt(P.sp)+' ₽'}</b></div><i class="sep"></i>
+  <div class="r"><small>Про · № ${no5(live&&P.draw?P.draw.no:P.no)}</small>${live?'<b class="live">Трансляция<em></em></b>':`<b class="p2-tm">${timer()}</b>`}</div>${live?'':`<i class="p2-bar"><b style="width:${barW()}%"></b></i>`}</div></div>`}
+const felt=()=>`<div class="rp-felt">Играем на столе <img src="${K.RP_IMG}" alt=""> Рапидо Про</div>`;
+const own=(t,i,d,fin)=>{const w=fin&&d?t.cat?prizeOf(t.cat,d.sp):0:0;
+ return `<div class="fs-t${fin?w?' win':' no':''}${t.fresh?' cast':''}" style="--k:${Math.min(i,8)}">${w?`<em>${fmt(w)} ₽</em>`:''}${fish({nums:t.nums,bn:t.bn,cls:w?'g':'abc'[t.ser%3],draw:d,hits:!!d,shown:d&&!fin?d.shownN:null,shownB:d&&d.shownB,label:`Билет: ${t.nums.join(' ')} и ${t.bn}`})}</div>`};
+const tix=(L,d,fin,two)=>`<div class="fs-tix${two&&L.length>2?' two':''}${L.length<3?' few':''}" id="p2Tix">${L.map((t,i)=>own(t,i,d,fin)).join('')}</div>`;
+const best=d=>d.tickets.slice().sort((a,b)=>b.cat-a.cat||b.k-a.k||b.b-a.b)[0];
+function liveHead(d){const n=d.tickets.length;if(!d.done){const seen=d.tickets.reduce((m,t)=>Math.max(m,t.nums.filter(x=>d.shownN.includes(x)).length),0);return `<span>Твои рыбы · ${n}</span><span class="r">${seen?'лучшая: '+sc(seen):'сверяем чешуйки'}</span>`}
+ const w=d.tickets.filter(t=>t.cat).length;return d.total?`<span><b>Улов ${money(d.total)}</b></span><span class="r">${w} из ${n}</span>`:`<span><b class="no">В этот раз без улова</b></span><span class="r">лучшая: ${matchTxt(best(d).k,best(d).b)}</span>`}
+function sceneHTML(){const d=P.draw;
+ if(P.view==='live')return `<div class="p2-table live fs">${water}<p class="p2-cap2">Рыба тиража</p>${drawFish(d,d.inn?'':'swim')}
+   ${d.mine?`<div class="p2-tixh">${liveHead(d)}</div>${tix(d.done?d.tickets.slice().sort((a,b)=>b.cat-a.cat):d.tickets,d,d.done,true)}`:`<div class="p2-msg"><b>${d.done?'Тираж состоялся':'Идёт трансляция'}</b><small>${d.done?`${d.nums.join(' ')} и ${d.bonus}`:'Открываем чешуйки рыбы тиража'}</small></div>`}${felt()}</div>`;
+ return `<div class="p2-table one fs">${water}<p class="p2-cap2">Рыба тиража</p>${drawFish(null)}<div class="p2-mid">${midHTML()}</div><div class="p2-pick">${felt()}${buyHTML()}</div></div>`}
+function midHTML(){if(!P.bought)return '<div class="p2-line"><div class="p2-rt c"><b>Забрось удочку</b><small>Чем больше чешуек совпадёт с рыбой тиража,<br>тем больше выигрыш</small></div></div>';
+ return `<p class="fs-own">Твои рыбы в тираже · <b>${P.bought}</b></p>${tix(P.cast.slice().reverse(),null,false)}`}
+const CH='--c:#e2442f;--d:#7a1c12';
+const ICM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',ICP=ICM.replace('M5 12h14','M12 5v14M5 12h14');
+const buyHTML=()=>`<p class="p2-qsub">Один заброс — один билет · ${PRICE} ₽</p><div class="p2-qty">${QTY.map(q=>`<button type="button" class="${P.qty===q?'on':''}" data-p2-q="${q}" style="${CH}">${q}</button>`).join('')}</div>
+ <div class="p2-step"><button type="button" data-p2-s="-1" aria-label="Меньше" ${P.qty<=0?'disabled':''}>${ICM}</button><div><i>0</i><b>Забросы: ${P.qty}</b><i>${MAXQ}</i></div><button type="button" data-p2-s="1" aria-label="Больше" ${P.qty+P.bought>=MAXQ?'disabled':''}>${ICP}</button></div>`;
+function footHTML(){
+ if(P.view==='live'){const d=P.draw;return `<div class="p2-foot">${!d.done?'<button type="button" class="p2-dark" data-fs="skip">Пропустить трансляцию</button>':d.mine&&d.total?'<button type="button" class="p2-gold" data-fs="result">Результат</button>':`<button type="button" class="p2-gold" data-fs="again">${d.mine?'Играть ещё':'К забросам'}</button>`}</div>`}
+ const sum=P.qty*PRICE,v='Оплатить',c=window.PP?PP.cta(ID,sum,P.qty,v):{cls:'',html:`<span>${v}</span><b>${fmt(sum)} ₽</b>`};
+ return `<div class="p2-foot inline"><div class="pp-line">${window.PP?PP.cfgHTML(ID,sum,P.qty):''}<button type="button" class="p2-pay ${c.cls}" data-fs="pay" data-pp-amt="${sum}" data-pp-u="${P.qty}" ${P.qty?'':'disabled'}>${P.qty?c.html:'<span>Оплатить</span>'}</button></div>${window.PP?PP.underHTML(ID,P.qty*(typeof PAY==='function'?PAY():PRICE),P.qty):''}<p class="p2-pnote dim">Выигрыш определяет тираж, не рыбы на экране</p></div>`}
+const legal=()=>`<div class="p2-legal pk-legal"><p class="pk-legal-h"><img class="rp-lg" src="${K.RP_IMG}" alt="Рапидо Про"><b>Это отображение тиража лотереи «Рапидо Про».</b> Рыбы не разыгрываются: на чешуйках и хвосте показаны числа билета и тиража. Выигрыш определяется только результатом тиража, а не действиями игрока.</p>${K.legal}</div>`;
+const XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function resHTML(){const d=P.draw;if(!d||!P.resOpen||!d.mine)return '';const t=best(d),w=d.tickets.filter(x=>x.cat).length;
+ return `<div class="p2-res show" role="dialog" aria-modal="true" aria-labelledby="fsResT"><div class="p2-sheet fs-sheet${d.total?' won':''}"><button type="button" class="p2-x p2-xr" data-fs="close" aria-label="Закрыть">${XI}</button>
+  <p class="p2-rtop">Рапидо Про<br>Тираж № ${no5(d.no)} · ${hm(drawAt(d.no))}</p><small class="p2-cap" id="fsResT">${t.cat>=9?'Суперприз!':'Лучшая рыба'}</small><b class="p2-cn">Совпало: ${matchTxt(t.k,t.b)}</b>
+  <div class="fs-cmp"><small>Рыба тиража</small>${fish({nums:d.nums,bn:d.bonus,cls:'dr',draw:{nums:t.nums,bonus:t.bn},hits:true})}<small>Твоя рыба</small>${fish({nums:t.nums,bn:t.bn,cls:t.cat?'g':'a',draw:d,hits:true})}</div>
+  <div class="p2-sum${d.total?'':' none'}"><small>${d.total?`Улов: ${w} ${fishW(w)} из ${d.tickets.length}`:'В этом тираже'}</small><b>${d.total?money(d.total):'Без выигрыша'}</b></div>
+  <button type="button" class="p2-gold" data-fs="again">Играть ещё</button><button type="button" class="p2-dark" data-fs="tickets">Мои билеты</button></div></div>`}
+function infoHTML(){const D={nums:[2,5,7,9,11,14,16,19],bonus:3},T={nums:[2,5,8,9,11,14,17,20],bn:3};
+ return `<div class="p2-info fs-info"><h3>Как играть?</h3><ol><li><b>Забрось удочку.</b> Один заброс — один билет. На чешуйках рыбы 8 чисел билета (из 20), на хвосте — ещё одно (из 4).</li><li><b>Дождись рыбу тиража.</b> Она одна на всех, её числа открываются в тираже.</li><li><b>Сравни.</b> Чем больше чешуек совпало, тем больше выигрыш.</li></ol>
+  <div class="fs-cmp"><small>Рыба тиража</small>${fish({nums:D.nums,bn:D.bonus,cls:'dr',draw:{nums:T.nums,bonus:T.bn},hits:true})}<small>Твоя рыба: 5 чешуек + хвост = ${fmt(PZ[3])} ₽</small>${fish({nums:T.nums,bn:T.bn,cls:'g',draw:D,hits:true})}</div>
+  <h4 class="p2-pth">Сколько стоит рыба</h4><p class="p2-ptn">Лотерея «Рапидо Про», билет ${PRICE} ₽</p><div class="fs-pt">${[9,8,7,6,5,4,3,2,1].map(c=>{const [k,b]=KBP[c];return `<div><span class="dots" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}<i class="t${b?' on':''}"></i></span><span>${matchTxt(k,b)}</span><b class="${c>8?'sp':''}">${c>8?'Суперприз':fmt(PZ[c])+' ₽'}</b></div>`}).join('')}</div>
+  <p class="p2-note">Выигрыш определяется количеством угаданных чисел по таблице выигрышей лотереи «Рапидо Про». Рыба — отображение билета. Полные условия — в правилах лотереи «Рапидо».</p></div>`}
+
+function render(){if(!mounted())return;const st=root.scrollTop,sb=$('.p2-sbody',root)?.scrollTop||0,tx=$('#p2Tix',root)?.scrollLeft||0,live=P.view==='live',arr=P.arrive;P.arrive=false;
+ const game=()=>`<div class="p2${live?' is-live':' p2-inl'}${arr?' p2-arr':''}">${topHTML()}${sceneHTML()}${live?'':footHTML()}${legal()}</div>${live?footHTML().replace('"p2-foot"',`"p2-foot${arr?' p2-arr':''}"`):''}`;
+ if(document.documentElement.classList.contains('desk')){if(P.tab!=='game'){P.side=P.tab;P.tab='game'}const side=P.side||'rules';P.tab=side;const sh=pageHTML();P.tab='game';
+  root.innerHTML=`${DEFS}<div class="p2-dk"><div class="p2-main">${game()}</div><aside class="p2-side"><div class="p2-stabs" role="tablist">${[['rules','Правила'],['archive','Архив'],['tickets','Мои билеты']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${side===k}" class="${side===k?'on':''}" data-p2-tab="${k}">${t}</button>`).join('')}</div><div class="p2 p2-page p2-sbody">${sh}</div></aside></div>`}
+ else root.innerHTML=DEFS+(P.tab==='game'?game():`<div class="p2 p2-page">${topHTML()}${pageHTML()}</div>`);
+ navSync();root.scrollTop=st;{const t=$('.p2-sbody',root);if(t)t.scrollTop=sb}{const t=$('#p2Tix',root);if(t)t.scrollLeft=tx}
+ const h=$('#p2ResHost');if(h)h.innerHTML=resHTML()}
+window.FS_rerender=()=>{try{if(P.tab==='game'&&P.view==='buy'&&!P.trans)render()}catch(e){}};window.FS_draw=()=>runDraw();
+function tick(){if(!mounted()||P.trans)return;const t=$('.p2-tm',root);if(t){t.textContent=timer();t.classList.toggle('hot',P.next-Date.now()<(realMode()?10000:5000))}const b=$('.p2-bar b',root);if(b)b.style.width=barW()+'%'}
+
+/* ---------- покупка: забросы, рыбы с числами билетов ---------- */
+function buy(){const n=P.qty;if(!n||P.trans||P.view!=='buy')return;if(window.PP)PP.units=n;const prev=bpFunding.get(ID);if(prev)bpFunding.delete(ID);
+ const ok=charge(n*PRICE),r=bpFunding.get(ID);if(prev)bpFunding.set(ID,prev);if(!ok)return;
+ P.rounds.push({round:r,n});P.bought+=n;P.qty=0;for(let i=0;i<n;i++)P.cast.push({nums:pick8(),bn:1+rndi(4),ser:ser++,fresh:1});
+ toast(`${n} ${plural(n)} на тираж № ${no5(P.no)}`);render();const x=$('#p2Tix',root);if(x)x.scrollLeft=0;for(let i=0;i<Math.min(n,4);i++)SFX.card&&SFX.card(i*.12);setTimeout(()=>P.cast.forEach(t=>delete t.fresh),1500)}
+
+/* ---------- тираж ---------- */
+const LEAVE_MS=1700;
+async function runDraw(){
+ const mine=P.bought>0,tk=P.cast.slice(),D=rollDraw(tk),d={no:P.no,mine,nums:D.nums,bonus:D.bonus,sp:P.sp,tickets:tk.map(t=>({...t,fresh:0,open:true,...score(t,D)})),shownN:[],shownB:false,done:false,shown:5,sold:900+rndi(900)};
+ d.spWon=d.tickets.some(t=>t.cat>=9);d.wins=d.tickets.map(t=>prizeOf(t.cat,P.sp));d.total=d.wins.reduce((a,b)=>a+b,0);
+ let k=0;d.parts=P.rounds.map(x=>{const s=d.wins.slice(k,k+x.n).reduce((a,b)=>a+b,0);k+=x.n;return {round:x.round,win:s}});
+ const see=()=>mounted()&&P.tab==='game',nextAt=()=>realMode()?drawAt(P.no):Date.now()+DRAW_MS,hist=()=>{P.hist.unshift(d);if(P.hist.length>20)P.hist.pop()};
+ /* игрок смотрит свой итог, а в новом тираже его билетов нет — тираж идёт в фоне */
+ if(!mine&&P.draw&&P.draw.mine&&P.view==='live'&&see()){P.no++;P.next=nextAt();d.done=true;hist();P.sp+=70;return}
+ const watching=see();P.phase='live';P.resOpen=false;
+ if(watching){P.trans=true;const t=$('.p2-tm',root),b=$('.p2-bar b',root);if(t)t.textContent='0:00';if(b)b.style.width='0%';$('.p2-inl',root)?.classList.add('p2-bye');await wait(450);
+  const m=root&&$('.p2-table.one .p2-mid',root);if(m){m.innerHTML=`<div class="p2-line"><div class="p2-rt c"><b>Клюёт! Тираж № ${no5(d.no)}</b><small>${mine?`Твоих рыб: ${tk.length}`:'Сейчас всплывёт рыба тиража'}</small></div></div>`;m.classList.add('p2-in')}await wait(LEAVE_MS-450)}
+ P.draw=d;P.no++;P.bought=0;P.cast=[];P.rounds=[];P.next=nextAt()-(watching?LEAVE_MS:0);P.trans=false;
+ if(watching||!mine){P.view=watching?'live':'buy';P.arrive=watching;render()}
+ const on=()=>P.view==='live'&&P.draw===d&&see(),hold=async ms=>{const t=Date.now()+ms;while(!d.skip&&Date.now()<t)await wait(40)};
+ setTimeout(()=>d.inn=true,1000);await hold(1200);
+ for(const n of shuf(d.nums.slice())){if(d.skip)break;d.shownN.push(n);if(on())reveal(d,n);await hold(520)}
+ if(!d.skip){await hold(500);d.shownB=true;if(on())reveal(d,0);await hold(1000)}
+ d.shownN=d.nums.slice();d.shownB=d.inn=d.done=true;settle(d);hist();P.phase='buy';
+ if(!mine){if(on()&&!d.skip){render();await hold(2500)}if(P.view==='live'&&P.draw===d)toBuy();return}
+ if(!on()){P.view='buy';toast(d.total?`Рыбалка: улов ${money(d.total)}`:'Рыбалка: в этот раз без улова');return}
+ P.resOpen=!!d.skip;render();const x=$('#p2Tix',root);if(x)x.scrollLeft=0;if(d.total){confetti&&confetti();SFX.win&&SFX.win()}}
+/* открылась чешуйка: число на рыбе тиража, те же числа на рыбах игрока загораются */
+function reveal(d,n){const f=$('.p2-table.live .fs-f.dr',root);if(!f)return;const g=n?$(`.fs-s[data-i="${d.nums.indexOf(n)}"]`,f):$('.fs-s.b',f);if(g){g.classList.remove('e');g.classList.add('pop');$('text',g).textContent=n||d.bonus}
+ const L=$$(n?`#p2Tix [data-n="${n}"]`:`#p2Tix [data-b="${d.bonus}"]`,root);L.forEach(x=>x.classList.add('hit','pop'));if(L.length)SFX.chip&&SFX.chip();else SFX.click&&SFX.click();const h=$('.p2-tixh',root);if(h)h.innerHTML=liveHead(d)}
+function settle(d){if(d.paid)return;d.paid=true;for(const p of d.parts){if(!p.round)continue;bpFunding.set(ID,p.round);if(p.win)pay(p.win,false,ID);bpFinishRound(ID)}if(d.spWon)P.sp=12500000;else P.sp+=70+d.tickets.length*7}
+async function toBuy(){P.resOpen=false;const h=$('#p2ResHost');if(h)h.innerHTML='';if(mounted()&&P.tab==='game'&&P.view==='live'){$('.is-live',root)?.classList.add('p2-bye');$('.p2-foot',root)?.classList.add('p2-bye');await wait(320)}if(P.phase==='live')return;P.view='buy';P.arrive=true;render()}
+setInterval(()=>{if(P.phase==='buy'&&Date.now()>=P.next)runDraw();else tick()},250);
+
+/* ---------- лобби и экран ---------- */
+GAMES[ID]={n:'Рыбалка',img:'c_fish',sub:'Тираж «Рапидо Про» в рыбах',c:'#2aa7d8',bb:'#0e4a70',sec:'classic',bg:'#050505',acc:'linear-gradient(180deg,#f7d98a,#d9a441)',accs:'rgba(70,180,233,.5)'};
+{const s=SECTIONS.find(s=>s.id==='classic');if(s&&!s.ids.includes(ID))s.ids.splice(s.ids.indexOf('pk2')+1,0,ID)}
+IMG.c_fish='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+(async()=>{try{const W=392,H=440,F=(g,x,y,w,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${w/200})"><path fill="url(#${g})" stroke="#0006" stroke-width="2" d="M86 14C94-6 126-8 142 12ZM46 50C32 36 16 20 3 14 10 34 10 66 3 86 16 80 32 64 46 50ZM33 50C50 16 90 6 124 8c36 2 60 22 70 42-10 22-34 42-70 42C90 94 50 84 33 50Z"/><path fill="#fff6" d="M58 32C80 14 124 10 156 22 124 18 86 22 58 32Z"/>${SX.flatMap(a=>SY.map(b=>`<circle cx="${a}" cy="${b}" r="11" fill="#fff5"/>`)).join('')}<circle cx="173" cy="42" r="7" fill="#fff"/><circle cx="175" cy="42" r="3.6" fill="#10202c"/><path d="M190 57c-5 4-10 5-15 3" fill="none" stroke="#0007" stroke-width="2.5" stroke-linecap="round"/></g>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2fb0e0"/><stop offset=".5" stop-color="#12689c"/><stop offset="1" stop-color="#06263f"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset="1" stop-color="#e39a18"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5cc8f0"/><stop offset="1" stop-color="#1c6fb8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#w)"/><path d="M60 0h50L20 440h-110ZM190 0h60l-10 440H120ZM320 0h40l110 440H350Z" fill="#fff" opacity=".07"/>${F('a',30,232,150,-8)}${F('a',232,60,120,10)}${F('g',52,96,290,-10)}</svg>`;
+ const i=new Image();await new Promise((r,j)=>{i.onload=r;i.onerror=j;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(i,0,0);
+ try{await document.fonts.load('700 56px "ALS Sirius Pro"')}catch(e){}x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#000a';x.shadowBlur=12;x.font='800 58px "ALS Sirius Pro",Arial,sans-serif';x.fillText('Рыбалка',W/2,384);
+ IMG.c_fish=c.toDataURL('image/webp',.86);document.querySelectorAll('[data-game="fish"] .im').forEach(e=>e.style.backgroundImage=`url(${IMG.c_fish})`)}catch(e){}})();
+GAME_IMPL[ID]=(r,g)=>{root=r;r.classList.add('p2-body');$('#game').classList.add('p2-game');K.hdrMount();$('#game').insertAdjacentHTML('beforeend','<div id="p2ResHost"></div>'+navHTML());P.tab='game';P.resOpen=false;
+ if(P.view==='live'&&P.draw&&P.draw.paid&&!P.draw.mine)P.view='buy';
+ const pc=G.cleanup;G.cleanup=()=>{$('#game').classList.remove('p2-game');$('#game .p2-hdr')?.remove();r.classList.remove('p2-body');$('#p2ResHost')?.remove();$('#p2Nav')?.remove();$('#p2Dsh')?.remove();root=null;pc&&pc()};render()};
+try{renderLobby()}catch(e){}
+document.addEventListener('wheel',e=>{const t=root&&e.target.closest&&e.target.closest('.fs-tix');if(!t||Math.abs(e.deltaX)>Math.abs(e.deltaY)||t.scrollWidth<=t.clientWidth)return;e.preventDefault();t.scrollLeft+=e.deltaY},{passive:false});
+document.addEventListener('click',e=>{if(!root||!e.target.closest('#gBody,#p2ResHost'))return;
+ if(e.target.closest('[data-p2-dkback]')){$('#gBack').click();return}
+ const q=e.target.closest('[data-p2-q]');if(q){P.qty=Math.min(+q.dataset.p2Q,MAXQ-P.bought);SFX.chip&&SFX.chip();render();return}
+ const s=e.target.closest('[data-p2-s]');if(s){P.qty=Math.max(0,Math.min(MAXQ-P.bought,P.qty+ +s.dataset.p2S));render();return}
+ const a=e.target.closest('[data-fs]');if(!a)return;const k=a.dataset.fs;
+ if(k==='pay')buy();else if(k==='skip'){if(P.draw)P.draw.skip=true}else if(k==='result'){P.resOpen=true;render()}else if(k==='again')toBuy();
+ else if(k==='tickets'){P.resOpen=false;P.view='buy';P.tab='tickets';render()}else if(k==='close'){P.resOpen=false;render()}});
+window.FISH=P;
+})();
+
 
 </script>
 <script>
@@ -11920,8 +12125,8 @@ try{bonusModel.ticket=()=>null}catch(e){}
 try{S.fs=0}catch(e){}
 const gName=g=>(GAMES[g]&&GAMES[g].n)||'';
 /* лимит оплаты бонусами — настраивается по игре (доля цены после промокода) */
-const BONUS_CAP={pk2:1,av2:.3};const capOf=g=>BONUS_CAP[g]!=null?BONUS_CAP[g]:.1;
-const MIN_DEP=100,TG=['pk2','av2'];          /* TG — игры с билетами (Рапидо-формат) */
+const BONUS_CAP={pk2:1,fish:1,av2:.3};const capOf=g=>BONUS_CAP[g]!=null?BONUS_CAP[g]:.1;
+const MIN_DEP=100,TG=['pk2','av2','fish'];          /* TG — игры с билетами (Рапидо-формат) */
 S.stb=685;S.ppBon=false;          /* списание бонусов по умолчанию выключено — игрок включает сам в шторке «Оплата» */
 const SEL={};let PREFER=null;
 /* два варианта флоу для сравнения: side — кнопка «Оплата» слева от «Купить»; check — предчек по нажатию «Купить» */
@@ -12026,7 +12231,7 @@ function host(){const root=$('#gBody'),g=$('#game'),game=g&&g.dataset.g;if(!root
  if(root.classList.contains('qf'))return {root,game,kind:'quick'};
  if(TG.includes(game))return {root,game,kind:'tickets'};return null}
 let SIG='';
-function rerender(h){if(h.kind==='tickets'){if(h.game==='av2'&&window.CR2_rerender)CR2_rerender();if(h.game==='pk2'&&window.P2_rerender)P2_rerender()}else h.root.dispatchEvent(new Event('qf-upd'))}
+function rerender(h){if(h.kind==='tickets'){if(h.game==='av2'&&window.CR2_rerender)CR2_rerender();if(h.game==='pk2'&&window.P2_rerender)P2_rerender();if(h.game==='fish'&&window.FS_rerender)FS_rerender()}else h.root.dispatchEvent(new Event('qf-upd'))}
 const qAmt=root=>parseInt((($('.qv',root)||{}).textContent||'0').replace(/\D/g,''),10)||0;
 function render(){const h=host();if(!h)return;
  const sig=JSON.stringify([h.game,SEL[h.game]||'',S.bal,S.stb,S.ppBon,codes(h.game).map(b=>b.id+':'+left(b))]);
