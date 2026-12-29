@@ -5140,14 +5140,21 @@ html.desk #game[data-g="pk2"] .p2-dk{padding-top:24px}
 .p2-fld i.drawn,.p2-fld .g4 i.drawn{box-shadow:none;border:0;background:#d9a44138;color:#f4cf79}
 .p2-fld .g4 i.hit{background:#d9a441;color:#1a1204}
 .p2-leg i.drawn{box-shadow:none;background:#d9a4414d}
-.p2-lots{display:flex;gap:4px;padding:4px;margin:4px 0 12px;border-radius:12px;background:#ffffff0f}
-.p2-lots button{flex:1;height:32px;border:0;border-radius:9px;background:none;color:#ffffff99;font:700 13px/16px inherit;font-family:inherit;cursor:pointer}
+.p2-lots{position:relative;margin:4px 0 12px;border-radius:12px;background:#ffffff0f;overflow:hidden}
+.p2-lots-s{position:relative;display:flex;gap:4px;padding:4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.p2-lots-s::-webkit-scrollbar{display:none}
+.p2-lots.l .p2-lots-s{--a:28px}.p2-lots.r .p2-lots-s{--b:28px}
+.p2-lots-s{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--a,0px),#000 calc(100% - var(--b,0px)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--a,0px),#000 calc(100% - var(--b,0px)),#0000)}
+.p2-lots button{flex:1 0 auto;height:32px;padding:0 12px;border:0;border-radius:9px;background:none;color:#ffffff99;font-family:inherit;font-size:14px;line-height:16px;font-weight:600;white-space:nowrap;cursor:pointer}
+.p2-doc-r{text-align:left}
 .p2-lots button.on{background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1px #d9a441}
+.p2-grp{margin:8px -8px;padding:2px 8px;border:1px solid #d9a44155;border-radius:12px;background:#d9a4410d}
+.p2-rh em.same{color:#ffffff59}.p2-row.off{opacity:.45}
+.p2c.jk .fc-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.p2c.jk .jt{font-size:6px;line-height:7px;font-weight:800;color:#d98a00}.p2c.jk svg{width:15px;height:15px;fill:#f2b430}
 .p2-pth{margin:0;font-size:14px;line-height:18px;font-weight:800}
 .p2-ptn{margin:2px 0 4px;font-size:11px;line-height:14px;color:#ffffff73}
-.p2-th{align-items:flex-end;gap:8px}.p2-th>span:first-child{flex:1}.p2-th .g{width:56px;text-align:center}.p2-th .v{width:96px;text-align:right}
+.p2-th{align-items:flex-end;gap:8px}.p2-th>span:first-child{flex:1}.p2-th .g{width:72px;text-align:center}.p2-th .v{width:96px;text-align:right}
 .p2-rh{align-items:center}.p2-rh b{flex:1;min-width:0}
-.p2-cat{flex:none;width:56px;height:22px;display:grid;place-items:center;border-radius:11px;background:#ffffff14;font-style:normal;font-size:12px;line-height:16px;font-weight:700;color:#ffffffcc}
+.p2-cat{flex:none;width:72px;white-space:nowrap;height:22px;display:grid;place-items:center;border-radius:11px;background:#ffffff14;font-style:normal;font-size:12px;line-height:16px;font-weight:700;color:#ffffffcc}
 .p2-rh em{flex:none;width:96px;text-align:right;color:#fff}
 
 .p2-main{min-width:0}
@@ -10590,9 +10597,13 @@ function pageHTML(){
    :'';
   return `<div class="p2-pg"><h2>Мои билеты</h2>${cur}<div class="p2-seg" role="tablist"><button type="button" class="${P.tkF!=='win'?'on':''}" data-p2-tkf="all">Все</button><button type="button" class="${P.tkF==='win'?'on':''}" data-p2-tkf="win">С выигрышем</button></div><div class="p2-leg"><span><i class="hit"></i>Совпало</span><span><i class="mine"></i>Твоё, не выпало</span><span><i class="drawn"></i>Выпало</span></div>
   ${mine.length?(()=>{let last='';return mine.map(d=>{const dl=dayL(AT(d)),hd=dl!==last?`<div class="p2-day">${dl}</div>`:'';last=dl;return hd+d.tickets.map((t,i)=>({t,i})).filter(x=>P.tkF!=='win'||d.wins[x.i]).sort((a,b)=>d.wins[b.i]-d.wins[a.i]||a.t.ser-b.t.ser).map(({t,i},k)=>tkHTML(d,t,i,k===0)).join('')}).join('')})():`<p class="p2-pg-sub">${P.tkF==='win'?'Выигрышных билетов пока нет':'Здесь появятся билеты прошедших тиражей'}</p>`}</div>`}
- return `<div class="p2-pg">${C.rules()}<div class="p2-doc"><button type="button" class="p2-doc-r">Полные правила лотереи «Рапидо»<i>›</i></button><button type="button" class="p2-doc-r">Как проверить билет<i>›</i></button><p>Организатор — Минфин России, распространитель — ООО «Столото». Тиражи проводятся с использованием генератора случайных чисел. 18+</p></div></div>`}
+ return `<div class="p2-pg">${C.rules()}<div class="p2-doc"><button type="button" class="p2-doc-r">Полные правила лотереи «${C.lotName&&C.lotName()||'Рапидо'}»<i>›</i></button><button type="button" class="p2-doc-r">Как проверить билет<i>›</i></button>${C.lotName&&C.lotName()?'':'<p>Организатор — Минфин России, распространитель — ООО «Столото». Тиражи проводятся с использованием генератора случайных чисел. 18+</p>'}</div></div>`}
+/* лента вкладок лотерей: выбранная вкладка по центру, края гаснут только там, где есть что листать */
+function lotsEdge(b){const p=b.parentElement;p.classList.toggle('l',b.scrollLeft>2);p.classList.toggle('r',b.scrollLeft<b.scrollWidth-b.clientWidth-2)}
+function lotsSync(from){const b=R()&&$('.p2-lots-s',R());if(!b)return;const on=$('.on',b);if(from!=null)b.scrollLeft=from;if(on)b.scrollTo({left:on.offsetLeft-(b.clientWidth-on.offsetWidth)/2,behavior:from!=null?'smooth':'auto'});lotsEdge(b)}
+document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('p2-lots-s'))lotsEdge(t)},true);
 document.addEventListener('click',e=>{if(!R()||!C.mounted())return;
- const lt=e.target.closest('[data-p2-lot]');if(lt){e.stopPropagation();P.lot=lt.dataset.p2Lot;C.render();return}
+ const lt=e.target.closest('[data-p2-lot]');if(lt){e.stopPropagation();const x=lt.parentElement.scrollLeft;P.lot=lt.dataset.p2Lot;C.render();lotsSync(x);return}
  const h=e.target.closest('[data-p2-home]');if(h){e.stopPropagation();$('#gBack').click();return}
  const mk=e.target.closest('[data-p2-mytk]');if(mk){e.stopPropagation();if(C.leave)C.leave();P.tab='tickets';P.tkF='all';C.render();const g=$('#p2dg'+mk.dataset.p2Mytk);if(g)R().scrollTop=g.offsetTop-8;return}
  const rc=e.target.closest('[data-p2-rcp]');if(rc){e.stopPropagation();receipt(rc.dataset.p2Rcp);return}
@@ -10602,7 +10613,7 @@ document.addEventListener('click',e=>{if(!R()||!C.mounted())return;
  const to=e.target.closest('[data-p2-tkopen]');if(to){e.stopPropagation();P.tkOpen=+to.dataset.p2Tkopen;C.render();return}
  const t=e.target.closest('[data-p2-tab],[data-p2-go]');if(t){e.stopPropagation();if(C.leave)C.leave();P.tab=t.dataset.p2Tab||t.dataset.p2Go;P.resOpen=false;if(C.onTab)C.onTab(P.tab);C.render();R().scrollTop=0;return}},true);
 seedHist();
-return {navHTML,navSync,pageHTML,legalHTML,numify,AT,drawAt,realMode,Q15,drawSheet,hm}};
+return {lotsSync,navHTML,navSync,pageHTML,legalHTML,numify,AT,drawAt,realMode,Q15,drawSheet,hm}};
 
 </script>
 <script>
@@ -10689,9 +10700,9 @@ let root=null;
 const RT=RapidoTabs({P,ID,root:()=>root,hist:()=>P.hist,mounted:()=>mounted(),render:()=>render(),leave:()=>{if(fxBusy)fxBusy()},step:DRAW_MS,
  name:c=>NAME(c),rowName:c=>NAME(c),prize:(c,sp)=>prizeOf(c,sp),kb:KBP,spCat:9,
  catRows:[[9,'8 + 1'],[8,'8'],[7,'7 + 1'],[6,'7'],[5,'6 + 1'],[4,'6'],[3,'5 + 1'],[2,'5'],[1,'4 + 1']],catBase:{9:0,8:0,7:0,6:1,5:4,4:13,3:29,2:88,1:82},rollCat:()=>rollCat(),back:PK2_ART.back,rules:()=>infoHTML(),
- price:PRICE,timer:()=>timer(),fmt:n=>fmt(n),plural:n=>plural(n),visual:'покер на трансляции',plainArchive:true,lot:'Рапидо Про',get lotImg(){return RP_IMG},
+ price:PRICE,timer:()=>timer(),fmt:n=>fmt(n),plural:n=>plural(n),visual:'покер на трансляции',plainArchive:true,lot:'Рапидо Про',lotName:()=>{const L=RULES[P.lot];return L&&!L.rp?L.full:''},get lotImg(){return RP_IMG},
  onTab:t=>{if(t==='game'&&P.view==='live'&&P.draw&&P.draw.paid&&!P.draw.mine)P.view='buy'}});
-const {navHTML,navSync,pageHTML,legalHTML,numify,drawAt,realMode,Q15,hm}=RT;
+const {lotsSync,navHTML,navSync,pageHTML,legalHTML,numify,drawAt,realMode,Q15,hm}=RT;
 if(realMode())P.next=drawAt(P.no);
 
 const mounted=()=>root&&root.isConnected&&$('#game').dataset.g===ID;
@@ -10750,13 +10761,28 @@ function payNote(sum){if(!window.PP||!PP.plan||!sum)return '';const p=PP.plan(ID
 const CHIP={5:'--c:#d32f2f;--d:#7a1515',10:'--c:#1e63d6;--d:#0f3a85',15:'--c:#1f9d55;--d:#0f5a30',25:'--c:#2b2b2e;--d:#000',50:'--c:#7b3fe4;--d:#40188c'};
 const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'билет':a>=2&&a<=4&&(b<12||b>14)?'билета':'билетов'};
 
-function infoHTML(){const lk=P.lot||'pro',[ln,tab]=LOTS[lk];
+/* правила: шесть лотерей (черновик Figma 3956:57370). «Охота», «4 из 20» и «2×2» — пока только таблицы, играть можно на «Рапидо Про».
+   t: категория → [угадано, выигрыш]; 0 — «Джокер»; grp — комбинации, которые лотерея оплачивает одинаково */
+const RP_SUB='Угадано чисел: в 1-й части поля (8 из 20) + во 2-й части поля (1 из 4)';
+const rpT=k=>({...Object.fromEntries(PT.map(([c,,,g])=>[c,[g,c>=9?'Суперприз':fmt(LOTS[k][1][c])]])),0:['—','—']});
+const RULES={drive:{n:'Драйв',full:'Рапидо Драйв',sub:RP_SUB,rp:1},pro:{n:'Про',full:'Рапидо Про',sub:RP_SUB,rp:1},ultra:{n:'Ультра',full:'Рапидо Ультра',sub:RP_SUB,rp:1},
+ hunt:{n:'Охота',full:'Охота',sub:'Угадано чисел: в 1-м поле + во 2-м поле. Зеркальные категории (например, 3+4) выигрывают так же. Выигрыши фиксированные.',
+  t:{9:['4+4','Главный трофей'],8:['4+3','150 000'],7:['4+2','15 000'],6:['4+0','6 000'],5:['3+3','4 500'],4:['4+1','3 000'],3:['3+2','1 500'],2:['3+1 / 3+0','750 / 675'],1:['2+2','450'],0:['2+1 / 2+0','150']}},
+ s420:{n:'4 из 20',full:'Спортлото 4 из 20',sub:'Угадано чисел: в 1-м поле + во 2-м поле. Зеркальные категории выигрывают так же. Выигрыш — доля призового фонда категории.',
+  t:{9:['4+4','11% + Суперприз'],8:['4+3','3%'],7:['4+2','1%'],6:['4+0','1,5%'],5:['3+3','0,5%'],4:['4+1','1%'],3:['3+2','6%'],2:['3+0 / 3+1','9% / 7%'],1:['2+2','10%'],0:['2+1 / 2+0','600 ₽ / 50%']}},
+ x22:{n:'2×2',full:'Проще, чем дважды два',sub:'Угадано чисел: в 1-м поле + во 2-м поле. У лотереи 4 уровня выигрыша — соседние комбинации объединены и платят одинаково.',grp:[[8,7,6],[5,4,3],[2,1,0]],
+  t:{9:['2+2','Суперприз'],8:['2+1','1 000'],7:['2+1','1 000'],6:['2+1','1 000'],5:['2+0, 1+1','40'],4:['2+0, 1+1','40'],3:['2+0, 1+1','40'],2:['1+0','20'],1:['1+0','20'],0:['1+0','20']}}};
+const JOKER='<div class="p2c open xs jk"><div class="fc-wrap"><span class="jt">JOKER</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.9 9.4 9 8.6z"/></svg></div></div>';
+function infoHTML(){const lk=RULES[P.lot]?P.lot:'pro',L=RULES[lk],T=L.t||rpT(lk),rows=[...PT,[0,'Джокер',L.rp?'В Рапидо не используется':'Джокер в руке','',null]];
+ const row=([c,n,d,,ex],i,same)=>{const [g,v]=T[c],off=v==='—';return `<div class="p2-row${off?' off':''}"><div class="p2-rh"><b>${i+1}. ${n}</b><i class="p2-cat">${g}</i><em class="${c>=9?'sp':''}${same?' same':''}">${v}</em></div><div class="p2-rb"><span class="p2-ex">${ex?ex.map(x=>card(x,{open:true,cls:'xs'})).join(''):JOKER}</span><small>${d}</small></div></div>`};
+ let out='',seen=[];rows.forEach((r,i)=>{const g=(L.grp||[]).find(x=>x.includes(r[0]));if(!g){out+=row(r,i);return}if(seen.includes(g))return;seen.push(g);
+  out+=`<div class="p2-grp">${g.map((c,k)=>{const q=rows.findIndex(x=>x[0]===c);return row(rows[q],q,k>0)}).join('')}</div>`});
  return `<div class="p2-info"><h3>Как играть?</h3><p>«Покер» — игровое оформление тиражей лотерей «Рапидо Драйв», «Рапидо Про» и «Рапидо Ультра». Билет — ставка в лотерее: 8 чисел из 20 в 1-й части поля и 1 число из 4 во 2-й. Числа тиража и билета показаны картами: чем больше чисел совпало, тем сильнее комбинация и выше выигрыш.</p>
- <div class="p2-lots" role="tablist">${Object.entries(LOTS).map(([k,[n]])=>`<button type="button" role="tab" aria-selected="${k===lk}" class="${k===lk?'on':''}" data-p2-lot="${k}">${n}</button>`).join('')}</div>
- <h4 class="p2-pth">Таблица выигрышей «Рапидо ${ln}»</h4><p class="p2-ptn">Угадано чисел: в 1-й части поля (8 из 20) + во 2-й части поля (1 из 4)</p>
+ <div class="p2-lots"><div class="p2-lots-s" role="tablist" aria-label="Лотерея">${Object.entries(RULES).map(([k,x])=>`<button type="button" role="tab" aria-selected="${k===lk}" class="${k===lk?'on':''}" data-p2-lot="${k}">${x.n}</button>`).join('')}</div></div>
+ <h4 class="p2-pth">Таблица выигрышей «${L.full}»</h4><p class="p2-ptn">${L.sub}</p>
  <div class="p2-th"><span>Комбинация</span><span class="g">Угадано<br>чисел</span><span class="v">Выигрыш</span></div>
- ${PT.map(([c,n,d,g,ex],i)=>`<div class="p2-row"><div class="p2-rh"><b>${i+1}. ${n}</b><i class="p2-cat">${g}</i><em class="${c>=9?'sp':''}">${c>=9?'Суперприз':fmt(tab[c])}</em></div><div class="p2-rb"><span class="p2-ex">${ex.map(x=>card(x,{open:true,cls:'xs'})).join('')}</span><small>${d}</small></div></div>`).join('')}
- <p class="p2-note">Выигрыш определяется количеством угаданных чисел по таблице выигрышей лотереи, в которой куплен билет. Комбинация карт — отображение категории выигрыша. Числа тиража и билета видны под картами после их открытия. Карты в разных билетах могут повторяться. Полные условия — в правилах лотереи «Рапидо».</p>
+ ${out}
+ <p class="p2-note">Выигрыш определяется количеством угаданных чисел по таблице выигрышей лотереи, в которой куплен билет. Комбинация карт — отображение категории выигрыша. Числа тиража и билета видны под картами после их открытия. Карты в разных билетах могут повторяться. Полные условия — в правилах лотереи «${L.rp?'Рапидо':L.full}».</p>
  </div>`}
 
 /* Логотип «Рапидо Про»: надпись на сукне «Играем на столе Рапидо Про» и в юр. плашке */
@@ -10789,7 +10815,7 @@ function render(){if(!mounted())return;const sc=root.scrollTop,sb=$('.p2-sbody',
   if(P.tab!=='game'){P.side=P.tab;P.tab='game'}const side=P.side||'rules';P.tab=side;const sh=pageHTML();P.tab='game';
   root.innerHTML=`<div class="p2-dk"><div class="p2-main">${gameMk()}</div><aside class="p2-side"><div class="p2-stabs" role="tablist">${[['rules','Правила'],['archive','Архив'],['tickets','Мои билеты']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${side===k}" class="${side===k?'on':''}" data-p2-tab="${k}">${t}</button>`).join('')}</div><div class="p2 p2-page p2-sbody">${sh}</div></aside></div>`}
  else root.innerHTML=P.tab==='game'?gameMk():`<div class="p2 p2-page">${topHTML()}${pageHTML()}</div>`;navSync();root.scrollTop=sc;{const t=$('.p2-sbody',root);if(t)t.scrollTop=sb}{const t=$('#p2Tix',root);if(t)t.scrollLeft=tx}
- const host=$('#p2ResHost');if(host)host.innerHTML=resHTML()}
+ const host=$('#p2ResHost');if(host)host.innerHTML=resHTML();lotsSync()}
 window.P2_rerender=()=>{try{if(P.tab==='game'&&P.view==='buy'&&!P.trans)render()}catch(e){}};window.P2_draw=()=>runDraw();
 function tick(){if(!mounted()||P.trans)return;const t=$('.p2-tm',root);if(t){t.textContent=timer();t.classList.toggle('hot',P.next-Date.now()<(realMode()?10000:5000))}const b=$('.p2-bar b',root);if(b)b.style.width=barW()+'%'}
 
