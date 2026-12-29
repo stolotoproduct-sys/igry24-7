@@ -10700,7 +10700,7 @@ function rowHTML(){const d=P.draw,live=P.phase==='live',b=P.bought;
  const st=b?`<div class="p2-stack"><img src="${PK2_ART.back}" alt=""><img src="${PK2_ART.back}" alt=""><span>×${b}</span></div>`:'';
  const box=(h,sub,btn='',cls='')=>`<div class="p2-rt ${cls}"><b>${h}</b><small>${sub}</small></div>${btn}${st}`;
  if(d&&live)return box(d.mine?`Играют ${d.tickets.length} ${plural(d.tickets.length)}`:'Идёт тираж',d.mine?'Открываем карты тиража':'Открываем карты стола');
- if(d&&d.mine)return box(d.total?`+${fmt(d.total)} ₽`:'Без выигрыша',d.total?`Выигрыш · ${NAME(bestCat(d))}`:`${d.tickets.length} ${plural(d.tickets.length)}`,allOpen(d)?'':`<button type="button" class="p2-open" data-p2="open">${b?'Открыть':'Открыть билеты'}</button>`,d.total?'won':'');
+ if(d&&d.mine)return box(d.total?`+${fmt(d.total)} ₽`:'Без выигрыша',d.total?(b?'':'Выигрыш · ')+NAME(bestCat(d)):`${d.tickets.length} ${plural(d.tickets.length)}`,allOpen(d)?'':`<button type="button" class="p2-open" data-p2="open">${b?'Открыть':'Открыть билеты'}</button>`,d.total?'won':'');
  if(b)return `${st}<div class="p2-rt"><b>Ты в тираже № ${no5(P.no)}</b><small>${b} ${plural(b)} · ${fmt(P.rounds.reduce((a,x)=>a+x.n,0)*PRICE)} ₽</small></div>`;
  return `<div class="p2-rt c">${d?`<b>Тираж состоялся</b><small>Успей купить билеты на следующий</small>`:'<small>Здесь будут результаты розыгрыша</small>'}</div>`}
 /* обновляем только стол: фишки, счётчик и кнопка оплаты не перерисовываются */
